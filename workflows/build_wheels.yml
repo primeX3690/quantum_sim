@@ -1,0 +1,33 @@
+# Builds the closed-source wheels for Linux (manylinux), Windows (.pyd) and macOS with cibuildwheel.
+# Windows users: this is the practical way to get a .pyd wheel without installing Visual Studio locally.
+# Keep the repository PRIVATE: the workflow stages the source and uploads only the compiled wheels as artifacts.
+name: build-wheels
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  wheels:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Stage the namespaced, import-rewritten source tree
+        run: python packaging/build_wheel.py --stage-only
+      - name: Build wheels (Cython + pybind11)
+        uses: pypa/cibuildwheel@v2.21
+        with:
+          package-dir: build/wheel_stage
+          output-dir: wheelhouse
+        env:
+          CIBW_BEFORE_BUILD: pip install cython pybind11 setuptools wheel
+          CIBW_ENVIRONMENT: CYTHON_THREADS=2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.os }}
+          path: wheelhouse/*.whl

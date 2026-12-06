@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>my_quantum_core - web demo</title>
+<style>
+:root{--ink:#0b1220;--teal:#00b8a9;--amber:#f5a623;--mist:#eef3f8;--red:#e4572e;--grey:#6b7c93}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,Calibri,sans-serif;background:var(--mist);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:18px 28px}header h1{margin:0;font:700 24px Cambria,Georgia,serif}header p{margin:4px 0 0;color:#9fd9d3}
+main{max-width:1100px;margin:22px auto;padding:0 16px;display:grid;gap:18px}
+section{background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 2px 8px #0b122014}
+h2{margin:0 0 10px;font:700 18px Cambria,Georgia,serif}
+textarea{width:100%;height:170px;font:14px ui-monospace,Consolas,monospace;padding:10px;border:1px solid #cdd7e3;border-radius:8px}
+button,select,input{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid #cdd7e3;background:#fff}
+button{cursor:pointer}button.primary{background:var(--teal);border-color:var(--teal);color:#06201d;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.gate{padding:4px 9px;font:13px ui-monospace,monospace}
+pre{background:#0b1220;color:#d6f5f1;padding:10px;border-radius:8px;overflow:auto;font-size:13px;margin:8px 0}
+.bar{display:flex;align-items:center;gap:8px;margin:3px 0;font:13px ui-monospace,monospace}.bar .b{height:16px;background:var(--teal);border-radius:3px;min-width:2px}
+.err{color:var(--red);font-weight:600}.ok{color:#0a8f54;font-weight:700}.bad{color:var(--red);font-weight:700}.note{color:var(--grey);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>my_quantum_core</h1><p>Browser demo: runs on the from-scratch engine on your own computer. No cloud, no Qiskit.</p></header>
+<main>
+<section><h2>1. Build or pick a circuit</h2>
+ <div class="row"><label>Preset <select id="preset"></select></label>
+  <label>Shots <input id="shots" type="number" value="1000" min="1" max="100000" style="width:90px"></label>
+  <label>Backend <select id="backend"><option>auto</option><option>statevector</option><option>mps</option></select></label></div>
+ <div class="row" id="gatebtns"><span class="note">Click to append a gate (then edit the qubit numbers):</span></div>
+ <textarea id="circuit" spellcheck="false"></textarea>
+ <div class="row"><button class="primary" id="run">Run circuit</button><span id="cerr" class="err"></span></div>
+ <div id="cout"></div></section>
+<div class="grid2">
+<section><h2>2. Quantum key distribution (BB84)</h2>
+ <div class="row"><label>Qubits <input id="qq" type="number" value="400" min="50" max="5000" style="width:90px"></label>
+ <label><input type="checkbox" id="eve"> Eavesdropper (Eve) on the line</label></div>
+ <button class="primary" id="qrun">Run BB84</button> <span id="qerr" class="err"></span><div id="qout"></div></section>
+<section><h2>3. Quantum teleportation</h2>
+ <div class="row"><label>theta <input id="th" type="number" step="0.1" value="1.2" style="width:80px"></label>
+ <label>phi <input id="ph" type="number" step="0.1" value="0.5" style="width:80px"></label></div>
+ <button class="primary" id="trun">Teleport a qubit</button> <span id="terr" class="err"></span><div id="tout"></div></section>
+</div>
+<section><h2>Engine info</h2><pre id="sys">loading...</pre></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined);
+ const j=await r.json();if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function init(){
+ const p=await api('/api/presets');
+ for(const k of Object.keys(p.presets)){const o=document.createElement('option');o.textContent=k;$('preset').appendChild(o)}
+ $('preset').onchange=()=>{$('circuit').value=p.presets[$('preset').value]};$('preset').onchange();
+ for(const g of ['h','x','z','s','t','cnot','cz','swap']){const b=document.createElement('button');b.className='gate';b.textContent=g;
+  b.onclick=()=>{const n=p.gates[g]||{qubits:1};const q=n.qubits==2?' 0 1':' 0';$('circuit').value=$('circuit').value.replace(/\s*$/,'\n')+g+q+'\n'};$('gatebtns').appendChild(b)}
+ const s=await api('/api/system');$('sys').textContent=JSON.stringify(s,null,2);
+}
+$('run').onclick=async()=>{$('cerr').textContent='';$('cout').innerHTML='running...';
+ try{const r=await api('/api/circuit',{text:$('circuit').value,shots:+$('shots').value,backend:$('backend').value});
+  let h=`<p class="note">${r.n_qubits} qubits, ${r.gates} gates, depth ${r.depth}, backend <b>${r.backend}</b>, ${r.distinct_outcomes} distinct outcomes</p>`;
+  if(r.max_bond_dim)h+=`<p class="note">MPS bond dimension ${r.max_bond_dim}, state memory ${r.mps_memory_kib.toFixed(1)} KiB</p>`;
+  h+=`<pre>${esc(r.drawing)}</pre>`;
+  for(const c of r.counts)h+=`<div class="bar"><span style="width:150px">${esc(c.bits)}</span><span class="b" style="width:${Math.round(c.share*380)}px"></span><span>${c.count} (${(c.share*100).toFixed(1)}%)</span></div>`;
+  $('cout').innerHTML=h}catch(e){$('cout').innerHTML='';$('cerr').textContent=e.message}};
+$('qrun').onclick=async()=>{$('qerr').textContent='';try{const r=await api('/api/qkd',{qubits:+$('qq').value,eavesdropper:$('eve').checked});
+ $('qout').innerHTML=`<p>QBER <b>${(r.qber*100).toFixed(1)}%</b> (alarm above ${(r.qber_threshold*100).toFixed(0)}%) &rarr; `+
+ (r.eavesdropper_detected?'<span class="bad">EAVESDROPPER DETECTED, key discarded</span>':'<span class="ok">channel looks clean</span>')+
+ `</p><p class="note">sifted ${r.sifted_key_length} bits, sample ${r.sample_size}${r.key_preview?', key starts '+r.key_preview:''}</p><p class="note">${esc(r.note)}</p>`}catch(e){$('qout').innerHTML='';$('qerr').textContent=e.message}};
+$('trun').onclick=async()=>{$('terr').textContent='';try{const r=await api('/api/teleport',{theta:+$('th').value,phi:+$('ph').value});
+ $('tout').innerHTML=`<p>Alice sends classical bits <b>${r.m0}${r.m1}</b>; Bob applies X=${r.bob_applies_X}, Z=${r.bob_applies_Z}.</p><p>Fidelity with the original qubit: <b>${r.fidelity.toFixed(6)}</b></p>`}catch(e){$('tout').innerHTML='';$('terr').textContent=e.message}};
+init().catch(e=>{$('sys').textContent='Could not load: '+e.message});
+</script></body></html>

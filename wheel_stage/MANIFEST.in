@@ -1,0 +1,3 @@
+include LICENSE.txt THIRD_PARTY_NOTICES.txt README_WHEEL.md
+graft third_party
+prune build

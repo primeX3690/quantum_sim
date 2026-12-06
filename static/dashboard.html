@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my_quantum_core dashboard</title>
+<style>
+:root{--bg:#0f1420;--panel:#171e2e;--panel2:#1d2639;--line:#2a3550;--fg:#e6ebf5;--mut:#8b97b3;--acc:#5aa9ff;--ok:#4cd08b;--bad:#ff6b6b}
+@media (prefers-color-scheme: light){:root{--bg:#f3f5fa;--panel:#fff;--panel2:#eef1f8;--line:#d5dbea;--fg:#1a2233;--mut:#5d6985;--acc:#1f6fe0;--ok:#188a52;--bad:#c9352f}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+header h1{font-size:16px;margin:0}header .sp{flex:1}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+textarea{width:100%;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;min-height:170px}
+button{cursor:pointer}button.primary{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.5;cursor:wait}
+nav{display:flex;gap:4px;padding:8px 16px 0;flex-wrap:wrap}nav button{border-bottom-left-radius:0;border-bottom-right-radius:0}nav button.on{background:var(--panel);border-bottom-color:var(--panel);color:var(--acc)}
+main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:14px;padding:14px 16px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h2{font-size:14px;margin:0 0 8px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.row.one{grid-template-columns:1fr}
+label{display:block;font-size:12px;color:var(--mut)}label input,label select{width:100%;margin-top:2px;color:var(--fg)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}td,th{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top;word-break:break-word}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mut{color:var(--mut)}.pill{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font-size:12px}
+svg text{fill:var(--mut);font-size:10px}.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>my_quantum_core</h1><span class="pill" id="status">connecting...</span><span class="sp"></span>
+  <label style="display:flex;gap:6px;align-items:center">API key <input id="apikey" type="password" placeholder="only if the server needs one" style="width:190px"></label>
+</header>
+<nav id="tabs"></nav>
+<main>
+  <section class="card" id="form"></section>
+  <section>
+    <div class="card" id="out"><h2>Result</h2><div class="mut">Choose a tab, set parameters and press Run. Nothing is stored on the server except background jobs (in memory).</div></div>
+  </section>
+</main>
+<script>
+"use strict";
+/* ---------- pure helpers (also exercised by tests) ---------- */
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fmt(v){if(typeof v==="number"){if(Number.isInteger(v))return String(v);var a=Math.abs(v);return (a!==0&&(a<1e-3||a>=1e6))?v.toExponential(4):String(+v.toPrecision(7));}
+  if(typeof v==="boolean")return v?'<span class="ok">true</span>':'<span class="bad">false</span>';if(v===null||v===undefined)return '<span class="mut">n/a</span>';
+  if(Array.isArray(v))return esc(JSON.stringify(v.length>12?v.slice(0,12).concat(["... "+v.length+" items"]):v));if(typeof v==="object")return esc(JSON.stringify(v));return esc(v);}
+function scalarRows(obj){var rows=[];Object.keys(obj).forEach(function(k){var v=obj[k];
+  if(v!==null&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).length>8)return;
+  if(Array.isArray(v)&&v.length>12&&typeof v[0]==="number")return;rows.push([k,v]);});return rows;}
+function barChart(counts,topN){var ks=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];}).slice(0,topN||16);
+  if(!ks.length)return "";var W=560,H=210,pl=34,pb=44,max=Math.max.apply(null,ks.map(function(k){return counts[k];})),bw=(W-pl-8)/ks.length,s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="histogram">';
+  ks.forEach(function(k,i){var h=(H-pb-12)*counts[k]/max,x=pl+i*bw+2,y=H-pb-h;
+    s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(bw-4,2).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="var(--acc)" rx="2"><title>'+esc(k)+': '+counts[k]+'</title></rect>';
+    s+='<text transform="translate('+(x+bw/2-2).toFixed(1)+','+(H-pb+8)+') rotate(60)">'+esc(k.length>10?k.slice(0,9)+"…":k)+'</text>';});
+  s+='<text x="2" y="12">'+max+'</text><line x1="'+pl+'" y1="'+(H-pb)+'" x2="'+W+'" y2="'+(H-pb)+'" stroke="var(--line)"/></svg>';return s;}
+function lineChart(xs,series,opt){opt=opt||{};var W=560,H=230,pl=52,pb=28,pt=10,pr=10,all=[];series.forEach(function(s){s.y.forEach(function(v){if(v!==null&&isFinite(v)&&(!opt.log||v>0))all.push(opt.log?Math.log10(v):v);});});
+  if(!all.length)return "";var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all);if(hi===lo){hi=lo+1;}
+  var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs)||1,cols=["var(--acc)","var(--ok)","#e0a030","var(--bad)"];
+  function px(x){return pl+(x-x0)/((x1-x0)||1)*(W-pl-pr);}function py(v){var t=opt.log?Math.log10(v):v;return pt+(1-(t-lo)/(hi-lo))*(H-pt-pb);}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="line chart">';
+  for(var g=0;g<=4;g++){var gv=lo+(hi-lo)*g/4,gy=pt+(1-g/4)*(H-pt-pb);s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--line)"/><text x="2" y="'+(gy+3)+'">'+(opt.log?"1e"+gv.toFixed(1):(+gv.toPrecision(4)))+'</text>';}
+  s+='<text x="'+pl+'" y="'+(H-8)+'">'+esc(opt.xlabel||"")+'  '+x0+' → '+x1+'</text>';
+  series.forEach(function(se,i){var d="";se.y.forEach(function(v,j){if(v===null||!isFinite(v)||(opt.log&&v<=0))return;d+=(d?"L":"M")+px(xs[j]).toFixed(1)+" "+py(v).toFixed(1);});
+    s+='<path d="'+d+'" fill="none" stroke="'+cols[i%cols.length]+'" stroke-width="2"/><text x="'+(pl+8+i*130)+'" y="'+(pt+10)+'" style="fill:'+cols[i%cols.length]+'">'+esc(se.name)+'</text>';});
+  return s+'</svg>';}
+function toCSV(obj){var out=["key,value"],tables=[];function walk(p,v){
+  if(v&&typeof v==="object"&&!Array.isArray(v)){var ks=Object.keys(v);if(ks.length>6&&ks.every(function(k){return typeof v[k]==="number";})){tables.push([p,ks.map(function(k){return [k,v[k]];})]);}else ks.forEach(function(k){walk(p?p+"."+k:k,v[k]);});}
+  else if(Array.isArray(v)&&v.length>4&&v.every(function(x){return typeof x==="number";})){tables.push([p,v.map(function(x,i){return [i,x];})]);}
+  else out.push((p||"")+","+JSON.stringify(v===undefined?null:v).replace(/^"|"$/g,""));}
+  walk("",obj);tables.forEach(function(t){out.push("");out.push("# "+t[0]);t[1].forEach(function(r){out.push(r.join(","));});});return out.join("\n");}
+/* ---------- UI ---------- */
+var PRESET_QASM='OPENQASM 3.0;\ninclude "stdgates.inc";\nqubit[3] q;\nbit[3] c;\nh q[0];\ncx q[0], q[1];\ncx q[1], q[2];\nc = measure q;\n';
+var TABS={
+ qasm:{title:"Circuit / OpenQASM",run:runQasm,html:function(){return '<h2>OpenQASM 2.0 / 3.0</h2><label>Program<textarea id="qasm">'+esc(PRESET_QASM)+'</textarea></label><div class="row"><label>Shots<input id="shots" type="number" value="1024" min="1" max="100000"></label><label>Seed (optional)<input id="seed" type="number"></label></div>'+
+   '<h2>Hardware noise</h2><div class="row"><label>Profile<select id="np"><option value="">none (ideal)</option><option>ibm_fez</option><option>ibm_marrakesh</option><option>ionq_forte_enterprise</option><option>qpiai_indus_25q</option><option>noisy_nisq</option></select></label><label>Method<select id="nm"><option>auto</option><option>density</option><option>trajectory</option></select></label></div>'+
+   '<div class="row"><label>1q gate error<input id="e1" placeholder="e.g. 0.001"></label><label>2q gate error<input id="e2" placeholder="e.g. 0.01"></label><label>T1 (µs)<input id="t1"></label><label>T2 (µs)<input id="t2"></label><label>Readout P(1|0)<input id="r01"></label><label>Readout P(0|1)<input id="r10"></label></div>';}},
+ qkd:{title:"QKD",run:runQkd,html:function(){return '<h2>Quantum key distribution</h2><div class="row"><label>Protocol<select id="qp"><option value="decoy">Decoy-state BB84</option><option value="bb84">BB84 (weak pulses)</option><option value="b92">B92</option><option value="e91">E91 (entanglement)</option></select></label><label>Pulses / pairs<input id="qn" type="number" value="1000000"></label>'+
+   '<label>Channel<select id="qc"><option value="fiber">Optical fiber</option><option value="satellite">Satellite → ground</option></select></label><label>Fiber length (km)<input id="qkm" type="number" value="50"></label>'+
+   '<label>Attack<select id="qa"><option value="none">none</option><option value="intercept_resend">intercept-resend</option><option value="pns">photon-number splitting</option></select></label><label>Satellite zenith (°)<input id="qz" type="number" value="30"></label></div>'+
+   '<div class="row"><button id="curve">Key rate vs distance</button><button id="mitm">Man-in-the-middle demo</button></div>';},
+   after:function(){$("curve").onclick=runCurve;$("mitm").onclick=runMitm;}},
+ chem:{title:"Chemistry",run:runChem,html:function(){return '<h2>Molecular ground-state energy (VQE)</h2><div class="row"><label>Molecule<select id="cm"><option>H2</option><option>LiH</option><option>H2O</option></select></label><label>Ansatz<select id="ca"><option value="uccsd">UCCSD (chemistry)</option><option value="hea">Hardware-efficient</option></select></label></div><p class="mut">Cached STO-3G Hamiltonians at equilibrium geometry (H2 4 qubits, LiH 10, H2O 12). Result is compared with the exact (FCI) energy.</p>'+
+   '<h2>Custom Pauli Hamiltonian</h2><label>H = Σ c·P<textarea id="ph" style="min-height:90px">-0.81 I + 0.17 Z0 - 0.22 Z1 + 0.12 Z0 Z1 + 0.045 X0 X1</textarea></label><div class="row"><label>Trotter time (optional)<input id="tt"></label><button id="phrun">Analyse Hamiltonian</button></div>';},
+   after:function(){$("phrun").onclick=runHam;}},
+ mat:{title:"Materials",run:runMat,html:function(){return '<h2>Spin lattice ground state (DMRG)</h2><div class="row"><label>Model<select id="mm"><option value="heisenberg">Heisenberg XXZ</option><option value="ising">Transverse-field Ising</option></select></label><label>Sites (chain)<input id="mn" type="number" value="40"></label>'+
+   '<label>Lx (2D, optional)<input id="mlx" type="number"></label><label>Ly (2D, optional)<input id="mly" type="number"></label><label>J<input id="mj" type="number" value="1" step="any"></label><label>Δ (anisotropy)<input id="md" type="number" value="1" step="any"></label><label>Field h<input id="mh" type="number" value="0" step="any"></label><label>Bond dimension χ<input id="mchi" type="number" value="32"></label></div><p class="mut">Matrix-product-state DMRG: 100+ sites at modest χ for 1D systems. Critical Ising: set h=1.</p>';}},
+ opt:{title:"Optimisation",run:runOpt,html:function(){return '<h2>QAOA</h2><div class="row"><label>Problem<select id="op"><option value="maxcut">Max-Cut (graph)</option><option value="tsp">Route (TSP, 5 cities)</option><option value="portfolio">Portfolio selection</option><option value="unit_commitment">Power unit commitment</option></select></label><label>QAOA layers p<input id="opp" type="number" value="3" min="1" max="6"></label></div>'+
+   '<label>Data (JSON; leave as is for a built-in example)<textarea id="od" style="min-height:130px"></textarea></label><button id="oex">Load example for selected problem</button>';},
+   after:function(){$("oex").onclick=loadExample;loadExample();}}
+};
+var cur="qasm",last=null,runToken=0;
+function $(id){return document.getElementById(id);}
+function val(id){var e=$(id);return e?e.value:"";}
+function num(id){var v=val(id);return v===""?undefined:Number(v);}
+function headers(){var h={"Content-Type":"application/json"},k=val("apikey");if(k)h["X-API-Key"]=k;return h;}
+async function api(path,body,method){var r=await fetch(path,{method:method||(body?"POST":"GET"),headers:headers(),body:body?JSON.stringify(body):undefined});
+  var j=null;try{j=await r.json();}catch(e){}if(!r.ok)throw new Error((j&&(j.detail&&(typeof j.detail==="string"?j.detail:JSON.stringify(j.detail))))||("HTTP "+r.status));return j;}
+async function pollJob(r){if(!r||!r.job_id)return r;var tok=runToken;show('<h2>Result</h2><div class="mut">Job '+esc(r.job_id)+' queued...</div>');
+  for(var i=0;i<900;i++){var j=await api("/jobs/"+r.job_id);if(tok!==runToken)throw new Error("cancelled");if(j.status==="done")return j.result;if(j.status==="error")throw new Error(j.error);
+    show('<h2>Result</h2><div class="mut">Job '+esc(r.job_id)+': '+esc(j.status)+' ('+i+'s)</div>');await new Promise(function(f){setTimeout(f,1000);});}throw new Error("job timed out in the browser; poll /jobs/"+r.job_id);}
+function show(html){$("out").innerHTML=html;}
+function render(title,res,extra){last=res;var h='<h2>'+esc(title)+'</h2>'+(extra||"");var rows=scalarRows(res);
+  h+='<table>'+rows.map(function(r){return '<tr><td class="mut">'+esc(r[0])+'</td><td>'+fmt(r[1])+'</td></tr>';}).join("")+'</table>';
+  h+='<p><button id="dj">Download JSON</button> <button id="dc">Download CSV</button></p>';show(h);$("dj").onclick=function(){dl("result.json",JSON.stringify(res,null,2),"application/json");};$("dc").onclick=function(){dl("result.csv",toCSV(res),"text/csv");};}
+function dl(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+function err(e){show('<h2>Result</h2><div class="bad">'+esc(e.message||e)+'</div>');}
+async function guarded(btn,fn){var tok=++runToken;btn.disabled=true;try{await fn();}catch(e){if(tok===runToken)err(e);}btn.disabled=false;}
+function drop(o){Object.keys(o).forEach(function(k){if(o[k]===undefined||o[k]===""||(typeof o[k]==="number"&&isNaN(o[k])))delete o[k];});return o;}
+async function runQasm(){var noise=drop({profile:val("np")||undefined,depolarizing_1q:num("e1"),depolarizing_2q:num("e2"),t1_us:num("t1"),t2_us:num("t2"),readout_p01:num("r01"),readout_p10:num("r10"),method:val("nm")});
+  var hasNoise=Object.keys(noise).some(function(k){return k!=="method";});
+  var body=drop({qasm:val("qasm"),shots:num("shots"),seed:num("seed")});if(hasNoise)body.noise=noise;var r=await api("/v3/qasm/run",body);
+  var c=r.counts,extra=barChart(c,16);render("Measurement counts",r,extra);}
+async function runQkd(){var p=val("qp"),body=drop({protocol:p,pulses:num("qn"),attack:val("qa"),channel:{type:val("qc"),km:num("qkm"),zenith_deg:num("qz")}});
+  var r=await pollJob(await api("/v3/qkd/run",body));render("QKD: "+p,r);}
+async function runCurve(){runToken++;var out=await Promise.all(["decoy","bb84"].map(function(p){return api("/v3/qkd/curve?protocol="+p+"&max_km=200&points=41");}));
+  var xs=out[0].distance_km;last={decoy:out[0],bb84:out[1]};show('<h2>Secret key per pulse vs fibre length</h2>'+lineChart(xs,[{name:"decoy-state",y:out[0].key_per_pulse},{name:"plain BB84",y:out[1].key_per_pulse}],{log:true,xlabel:"km"})+
+   '<p>Reach: decoy <b>'+out[0].max_distance_km+' km</b>, plain BB84 <b>'+out[1].max_distance_km+' km</b></p><p><button id="dj">Download JSON</button></p>');$("dj").onclick=function(){dl("keyrate.json",JSON.stringify(last,null,2),"application/json");};}
+async function runMitm(){runToken++;var a=await api("/v3/qkd/mitm",{authenticated:false}),b=await api("/v3/qkd/mitm",{authenticated:true});render("Man-in-the-middle",{without_authentication:a,with_authentication:b});}
+async function runChem(){var r=await pollJob(await api("/v3/chemistry/vqe",{molecule:val("cm"),ansatz:val("ca")}));
+  var h=r.history||[],extra=h.length>2?lineChart(h.map(function(_,i){return i;}),[{name:"energy (Ha)",y:h}],{xlabel:"evaluation"}):"";render("VQE "+r.molecule,r,extra);}
+async function runHam(){var body=drop({hamiltonian:val("ph"),trotter_time:num("tt")});render("Hamiltonian analysis",await api("/v3/chemistry/hamiltonian",body));}
+async function runMat(){var body=drop({model:val("mm"),n:num("mn"),lx:num("mlx"),ly:num("mly"),J:num("mj"),delta:num("md"),h:num("mh"),chi:num("mchi")});
+  var r=await pollJob(await api("/v3/materials/dmrg",body));var ent=r.entanglement_entropy||[],extra=ent.length>2?lineChart(ent.map(function(_,i){return i;}),[{name:"entanglement entropy per bond",y:ent}],{xlabel:"bond"}):"";
+  var sz=r.sz||[];if(sz.length>2)extra+=lineChart(sz.map(function(_,i){return i;}),[{name:"<Sz> per site",y:sz}],{xlabel:"site"});render("DMRG ground state",r,extra);}
+var EX={maxcut:{edges:[[0,1],[1,2],[2,3],[3,4],[4,0],[0,2]]},tsp:{distances:[[0,2,9,10,7],[2,0,6,4,3],[9,6,0,8,5],[10,4,8,0,6],[7,3,5,6,0]]},
+  portfolio:{mu:[0.12,0.10,0.07,0.15,0.05,0.09],sigma:[[0.10,0.02,0.01,0.03,0,0.01],[0.02,0.08,0.01,0.02,0,0.01],[0.01,0.01,0.05,0.01,0,0],[0.03,0.02,0.01,0.12,0,0.02],[0,0,0,0,0.02,0],[0.01,0.01,0,0.02,0,0.06]],risk_aversion:0.5,budget:3},
+  unit_commitment:{costs:[10,14,8,20,12,9],capacities:[50,80,40,120,60,45],demand:200}};
+function loadExample(){$("od").value=JSON.stringify(EX[val("op")]);$("op").onchange=loadExample;}
+async function runOpt(){var d;try{d=JSON.parse(val("od"));}catch(e){throw new Error("data is not valid JSON");}var body=Object.assign({problem:val("op"),p:num("opp")},d);
+  var r=await pollJob(await api("/v3/optimize/qaoa",body));render("QAOA: "+r.problem,r);}
+function mount(t){cur=t;runToken++;var T=TABS[t];$("tabs").querySelectorAll("button").forEach(function(b){b.className=b.dataset.t===t?"on":"";});
+  $("form").innerHTML=T.html()+'<p><button class="primary" id="run">Run</button></p>';if(T.after)T.after();$("run").onclick=function(){guarded($("run"),T.run);};}
+Object.keys(TABS).forEach(function(k){var b=document.createElement("button");b.textContent=TABS[k].title;b.dataset.t=k;b.onclick=function(){mount(k);};$("tabs").appendChild(b);});
+mount("qasm");
+api("/v3/status").then(function(s){$("status").textContent="online · C++ core: "+(s.backends.cpp_core.available?"on":"off")+" · "+(s.auth_required?"key required":"open");}).catch(function(e){$("status").textContent=String(e.message).indexOf("401")>=0||String(e.message).indexOf("API-Key")>=0?"enter API key":"offline";});
+</script>
+</body>
+</html>

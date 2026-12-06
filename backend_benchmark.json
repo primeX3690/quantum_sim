@@ -1,0 +1,73 @@
+{
+  "reps": 5,
+  "tolerance": 1e-10,
+  "rows": [
+    {
+      "workload": "100-qubit GHZ (MPS) + 1000 shots",
+      "numpy_ms": 569.8452770000131,
+      "cpp_ms": 3.6605579998649773,
+      "speedup": 155.67169732620883,
+      "numpy_peak_kib": 36484,
+      "cpp_peak_kib": 38292,
+      "numpy_delta_kib": 4,
+      "cpp_delta_kib": 788,
+      "cpp_threads": 1
+    },
+    {
+      "workload": "BB84 400 qubits",
+      "numpy_ms": 6.442108000101143,
+      "cpp_ms": 0.06498599987025955,
+      "speedup": 99.13070527440381,
+      "numpy_peak_kib": 36420,
+      "cpp_peak_kib": 38660,
+      "numpy_delta_kib": 0,
+      "cpp_delta_kib": 0,
+      "cpp_threads": 1
+    },
+    {
+      "workload": "BB84 400 qubits + Eve",
+      "numpy_ms": 12.84136699996452,
+      "cpp_ms": 0.0726999999187683,
+      "speedup": 176.63503458477146,
+      "numpy_peak_kib": 36384,
+      "cpp_peak_kib": 38444,
+      "numpy_delta_kib": 0,
+      "cpp_delta_kib": 0,
+      "cpp_threads": 1
+    },
+    {
+      "workload": "BB84 5,000 qubits",
+      "numpy_ms": 79.64869099987482,
+      "cpp_ms": 0.37318899990168575,
+      "speedup": 213.42722057953947,
+      "numpy_peak_kib": 36608,
+      "cpp_peak_kib": 38732,
+      "numpy_delta_kib": 28,
+      "cpp_delta_kib": 76,
+      "cpp_threads": 1
+    },
+    {
+      "workload": "BB84 5,000 qubits + Eve",
+      "numpy_ms": 161.77158199980113,
+      "cpp_ms": 0.27317599983689433,
+      "speedup": 592.1881208319559,
+      "numpy_peak_kib": 36608,
+      "cpp_peak_kib": 38812,
+      "numpy_delta_kib": 20,
+      "cpp_delta_kib": 112,
+      "cpp_threads": 1
+    },
+    {
+      "workload": "MPS brickwork 24q, chi<=96 (extra)",
+      "numpy_ms": 5788.189287000023,
+      "cpp_ms": 988.5257720000027,
+      "speedup": 5.855375197036347,
+      "numpy_peak_kib": 48364,
+      "cpp_peak_kib": 46772,
+      "numpy_delta_kib": 96,
+      "cpp_delta_kib": 7124,
+      "cpp_threads": 1
+    }
+  ],
+  "note": "best of 5 (brickwork: 1 run), fresh process per backend, C++ threads: 1. Peak RAM = whole-process peak RSS (interpreter + NumPy ~40 MB dominate small workloads); 'delta' columns in the JSON/MD report = peak above the post-warm-up baseline. Speed-up of the BB84 rows comes mostly from replacing the per-photon Python loop by one batched C++ call."
+}

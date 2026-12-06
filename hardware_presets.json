@@ -1,0 +1,86 @@
+{
+  "_meta": {
+    "schema_version": 1,
+    "statement": "Noise presets calibrated from official public hardware datasheets and IBM Quantum backend telemetry.",
+    "units": {
+      "t1_us": "microseconds",
+      "t2_us": "microseconds",
+      "gate_time_1q_ns": "nanoseconds",
+      "gate_time_2q_ns": "nanoseconds",
+      "error_1q": "average gate infidelity (probability-like, 0..1)",
+      "error_2q": "average gate infidelity (probability-like, 0..1)",
+      "readout_error": "symmetric assignment (bit-flip) probability per qubit"
+    },
+    "note": "Values below are the verified figures supplied by the project owner and are used EXACTLY as written. Do not round or 'improve' them; tests/test_hardware_presets.py pins every number."
+  },
+  "presets": {
+    "ibm_fez": {
+      "vendor": "IBM Quantum",
+      "processor": "Heron r2",
+      "technology": "superconducting",
+      "qubits": 156,
+      "t1_us": 147.53,
+      "t2_us": 100.76,
+      "gate_time_1q_ns": 32.0,
+      "gate_time_2q_ns": 68.0,
+      "two_qubit_gate": "CZ",
+      "error_1q": 3.105e-4,
+      "error_2q": 2.471e-3,
+      "readout_error": 1.117e-2,
+      "statistic": "median",
+      "connectivity": "heavy-hex",
+      "source": "IBM Quantum Platform Official Telemetry (ibm_fez, Heron r2)"
+    },
+    "ibm_marrakesh": {
+      "vendor": "IBM Quantum",
+      "processor": "Heron r2",
+      "technology": "superconducting",
+      "qubits": 156,
+      "t1_us": 176.51,
+      "t2_us": 89.75,
+      "gate_time_1q_ns": 32.0,
+      "gate_time_2q_ns": 68.0,
+      "two_qubit_gate": "CZ",
+      "error_1q": 3.0e-4,
+      "error_2q": 2.5e-3,
+      "readout_error": 1.15e-2,
+      "statistic": "median",
+      "connectivity": "heavy-hex",
+      "source": "IBM Quantum Platform Official Telemetry (ibm_marrakesh, Heron r2)"
+    },
+    "ionq_forte_enterprise": {
+      "vendor": "IonQ",
+      "processor": "Forte Enterprise",
+      "technology": "trapped-ion",
+      "qubits": 36,
+      "t1_us": 10000000.0,
+      "t2_us": 1000000.0,
+      "gate_time_1q_ns": 135000.0,
+      "gate_time_2q_ns": 600000.0,
+      "two_qubit_gate": "MS/ZZ",
+      "error_1q": 2.0e-4,
+      "error_2q": 4.0e-3,
+      "readout_error": 5.0e-3,
+      "statistic": "datasheet",
+      "connectivity": "all-to-all",
+      "source": "IonQ Official Hardware Datasheet (Forte Enterprise)"
+    },
+    "qpiai_indus_25q": {
+      "vendor": "QpiAI",
+      "processor": "Indus 25-Qubit",
+      "technology": "superconducting",
+      "qubits": 25,
+      "t1_us": 30.0,
+      "t2_us": 25.0,
+      "gate_time_1q_ns": 40.0,
+      "gate_time_2q_ns": 150.0,
+      "two_qubit_gate": "native 2Q",
+      "error_1q": 3.0e-3,
+      "error_2q": 4.0e-2,
+      "readout_error": 3.5e-2,
+      "statistic": "datasheet",
+      "connectivity": "planar-grid",
+      "source": "QpiAI Official Release Specifications (Indus 25-Qubit)"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "cores_visible": 1,
+  "openmp_threads": 1,
+  "results": [
+    {
+      "op": "1-qubit gate, n=16",
+      "numpy_ms": 1.5002299999764546,
+      "c_ctypes_ms": 0.4407609999930173,
+      "cpp_ms": 0.33431100001735103,
+      "speedup_vs_numpy": 4.4875280798376105
+    },
+    {
+      "op": "CNOT, n=16",
+      "numpy_ms": 0.9725090000074488,
+      "c_ctypes_ms": 0.5429730000230393,
+      "cpp_ms": 0.47432200000230296,
+      "speedup_vs_numpy": 2.0503139217719757
+    },
+    {
+      "op": "3-qubit gate, n=16",
+      "numpy_ms": 1.8484940000007555,
+      "c_ctypes_ms": null,
+      "cpp_ms": 1.1158439999974235,
+      "speedup_vs_numpy": 1.656588196920917
+    },
+    {
+      "op": "1-qubit gate, n=20",
+      "numpy_ms": 15.983511000001727,
+      "c_ctypes_ms": 4.421535000005861,
+      "cpp_ms": 5.03159799998798,
+      "speedup_vs_numpy": 3.17662718683804
+    },
+    {
+      "op": "CNOT, n=20",
+      "numpy_ms": 18.13536299999896,
+      "c_ctypes_ms": 6.640500000003158,
+      "cpp_ms": 6.904538000014782,
+      "speedup_vs_numpy": 2.6265860221147506
+    },
+    {
+      "op": "3-qubit gate, n=20",
+      "numpy_ms": 24.269706000012548,
+      "c_ctypes_ms": null,
+      "cpp_ms": 12.18252600000369,
+      "speedup_vs_numpy": 1.992173544304785
+    },
+    {
+      "op": "1-qubit gate, n=22",
+      "numpy_ms": 83.18909400000507,
+      "c_ctypes_ms": 30.013704999987567,
+      "cpp_ms": 34.232860999992454,
+      "speedup_vs_numpy": 2.430094697607174
+    },
+    {
+      "op": "CNOT, n=22",
+      "numpy_ms": 69.58408700000973,
+      "c_ctypes_ms": 38.367199000020946,
+      "cpp_ms": 36.19973200000004,
+      "speedup_vs_numpy": 1.9222265789152708
+    },
+    {
+      "op": "3-qubit gate, n=22",
+      "numpy_ms": 98.33946700001661,
+      "c_ctypes_ms": null,
+      "cpp_ms": 55.901457000004484,
+      "speedup_vs_numpy": 1.7591574938737058
+    },
+    {
+      "op": "expectation of 60 Pauli strings, n=20",
+      "numpy_ms": 9301.577687000019,
+      "c_ctypes_ms": null,
+      "cpp_ms": 130.12540299999387,
+      "speedup_vs_numpy": 71.48164364955286
+    },
+    {
+      "op": "SVD 256x256 (MPS bond update)",
+      "numpy_ms": 19.925402000012582,
+      "c_ctypes_ms": null,
+      "cpp_ms": 64.40143800000442,
+      "speedup_vs_numpy": 0.30939374366161226
+    }
+  ]
+}

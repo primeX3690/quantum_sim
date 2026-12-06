@@ -1,0 +1,9 @@
+my-quantum-core (binary distribution) -- PROPRIETARY LICENCE  [TEMPLATE: have a lawyer review before use]
+
+Copyright (c) 2026 Raghavendra Pratap Singh. All rights reserved.
+
+This wheel contains compiled software. You are granted a non-exclusive, non-transferable licence to install and use it
+for the purposes agreed in writing with the copyright holder (e.g. evaluation, teaching, research collaboration).
+You may NOT: (a) decompile, disassemble or otherwise attempt to derive the source code, (b) redistribute or sublicense
+the wheel, (c) remove this notice. The software is provided "AS IS", without warranty of any kind. Third-party components
+are covered by their own licences, listed in THIRD_PARTY_NOTICES.txt.

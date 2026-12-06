@@ -1,0 +1,9 @@
+Third-party components compiled into / shipped with my-quantum-core
+
+* Eigen 3.4 (header-only C++ linear algebra) -- Mozilla Public License 2.0. Compiled into the C++ extension unmodified.
+  Source: https://eigen.tuxfamily.org  (also vendored, unmodified, in the project's third_party/eigen).
+* pybind11 -- BSD-3-Clause. https://github.com/pybind/pybind11
+* Cython runtime (code emitted into the compiled modules) -- Apache-2.0. https://cython.org
+* NumPy -- BSD-3-Clause (installed as a dependency, not bundled).
+* GNU OpenMP runtime (libgomp) -- GPL-3.0 WITH GCC Runtime Library Exception. Only present in the wheel if you run
+  `auditwheel repair`, which bundles it; dynamic linking under the runtime exception permits proprietary use.
