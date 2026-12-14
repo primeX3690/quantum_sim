@@ -1,0 +1,730 @@
+{
+  "version": "3.5.0",
+  "environment": {
+    "generated_utc": "2026-12-13 00:50:33Z",
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logical_cores": 1,
+    "cpp_core": {
+      "available": true,
+      "status": "C++ core loaded (OpenMP, 1 thread(s))",
+      "threads": 1,
+      "features": [
+        "statevector",
+        "pauli",
+        "mps",
+        "noise",
+        "bb84",
+        "stabilizer",
+        "damping",
+        "crosstalk",
+        "fusion",
+        "lindblad"
+      ],
+      "version": "3.4.0"
+    },
+    "cuda_backend": {
+      "available": false,
+      "status": "unavailable (CuPy not installed)",
+      "tested_on_hardware": false,
+      "kernel_logic_verified_on_cpu_shim": true,
+      "fallback_engine": "C++ core",
+      "engine_for_run_circuit": "C++ core"
+    },
+    "scipy (validation reference only)": "1.18.1",
+    "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "os": "Ubuntu 24.04.5 LTS (kernel 6.18.44-fc-v1607)",
+    "physical_cores": 1,
+    "ram_gb": 3.9
+  },
+  "file_hashes": {
+    "core_engine/native_cpp/qcore_stabilizer.hpp": "c1a00943eae78049ce373a30f79fb2779065d387b705adc32b594d4b2dd07cb4",
+    "core_engine/native_cpp/qcore_noise.hpp": "0f95bae6a2350d32a233640262ba30dbbf8fa3208c7c194b2bb31ede86b58e0b",
+    "core_engine/native_cpp/qcore_cpp.cpp": "f62b1896d23209393cc6aa5a92f233ea80c1368ba783efb3a686c1c418edccb1",
+    "core_engine/native_cuda/qcore_cuda.cu": "bfe723f7fd3388ca2c8dbf7413fd40131a9121720a56dcebeebc93afa3bfe324",
+    "core_engine/cuda_backend.py": "e87a08a582bf0400f192f41f4bdd3dfc2372c478727d16ee0274991b7f708421",
+    "core_engine/stabilizer.py": "8bfc541e5646bbea95375349c3796be39eaa8368aadbfe14f2543bf865b3977c",
+    "core_engine/dynamic.py": "f2949268c4541837fd09a55a8cb2869ec66cc6c9264e52a2180758e4fcee2534",
+    "core_engine/circuit.py": "d155dfc0b56f868365ebb790aea4b49b952742e8dc187d2debf100191de2a54c",
+    "core_engine/mps_engine.py": "9b9309be1844e8602c8db52f6fd8503fd285618dc17dcaa6c2b0ed5e9cf25f47",
+    "core_engine/measurement_channel.py": "624de2974eb1614b318adb2570852c8fadef32e03a4c95f055a7778cb19130a2",
+    "algorithms/surface_code.py": "c459dbf15db2e6383265c7f80f4a167917e6e4542744d087f65ddca1cf224d4b",
+    "algorithms/error_correction.py": "e3df92d73972e4493230dba39acfe1b8b42b039e6f6c067f9fa3bd140deec9a8",
+    "qasm/openqasm.py": "d9a3e010692c029287667b1cd99b478c4d9a7d8808ee1752e5119ca7dd42f288",
+    "noise_channel/calibration_noise.py": "7e58ddb03e256bf645cabb5d325e81a5e7e96537829feda6e2e563d8264b321a",
+    "noise_channel/hardware_presets.json": "150849674ecaa177c8cdaeb615045496068c5eb8b68a938339236a941b6a1f5c",
+    "noise_channel/cached_ibm_calibration.json": "346355a08e079ad8562c118a9468f41e481c0765bb6da4d49f178ad286bb85ec",
+    "validation/lab_checks.py": "ddd78e64824a4319294dd0d9ea2f657503d0915f366ff86b5055bb7a1c7de677",
+    "validation/make_validation_report.py": "e37a14e06e7393e39bba374ef03b8e6f6511c11ae34ff3a0b7ef3eb571bf9647",
+    "validation/release_checks.py": "7a6cd52b7cde80af260f836dd3f87874da357cfd770bfe9020c19831df49091d",
+    "core_engine/native_cpp/qcore_fusion.hpp": "6e70fa77da930841d2bba69dc3587c4e81423e396126a4d0ad1a1b8e4f835836",
+    "core_engine/fusion.py": "ad4a00f48c096daef9bbc497850768db52ece70f1f1de2a0af324ce05b6f67bc",
+    "sensing/signal_processor.py": "1a5bf0afed03f7a64b738dbbf553261caaabaf274eb1a023b23e97c22ce29c14",
+    "public_api/quantum_core/cli.py": "3c9d0595d0b71509b430eee81ca0c1c99cfe32e11bd787b335beda9f2d38a9d9",
+    "public_api/quantum_core/runner.py": "ce1435544ac710ca343dc139704c2e28d5f13eea1cd50c6e826b9a00aa0048e4"
+  },
+  "scripts": [
+    {
+      "script": "validation/reference_cross_check.py",
+      "returncode": 0,
+      "seconds": 0.66,
+      "stdout_tail": "[PASS] Grover                                           4/4   worst amp err 3.33e-16\n[PASS] Grover (public run_grover output, 6-decimal rounding)   4/4   worst amp err 5.00e-07\n[PASS] Deutsch-Jozsa                                    3/3   worst amp err 1.55e-15\n------------------------------------------------------------------------\n78/78 checks passed (tolerance 1e-09); worst amplitude error (strict checks) 1.38e-13\nwrote /home/claude/w/validation/results/reference_cross_check.json",
+      "stderr_tail": ""
+    },
+    {
+      "script": "validation/algorithm_cross_check.py",
+      "returncode": 0,
+      "seconds": 17.24,
+      "stdout_tail": "   ok  exact ground energy vs closed-form 2x2 block eigenvalue: err 2.22e-16\n   ok  energy_of(params) vs <psi|H|psi> matrix expectation (25 random params): err 3.33e-15\n   ok  from-scratch Adam+parameter-shift energy (5 seeds, worst) vs exact: err 1.34e-08\n   ok  from-scratch optimizer vs independent scipy BFGS on independent ansatz: err 2.36e-09\n   ok  electronic + nuclear repulsion (0.719969 Ha) vs published H2 total energy: err 5.32e-08\n34/34 passed; wrote /home/claude/w/validation/results/algorithm_cross_check.json",
+      "stderr_tail": ""
+    },
+    {
+      "script": "validation/external_reference_comparison.py",
+      "returncode": 0,
+      "seconds": 0.0,
+      "stdout_tail": "4 sizes, all within the published bound",
+      "stderr_tail": ""
+    }
+  ],
+  "external_reference": [
+    {
+      "n_qubits": 10,
+      "our_actual_max_bond_dim": 2,
+      "our_mps_memory_bytes": 1152,
+      "full_statevector_bytes": 16384,
+      "our_speedup_x": 14.222222222222221,
+      "chi_implied_from_our_memory": 1.897,
+      "published_upper_bound_bytes_at_our_chi": 1280,
+      "within_published_upper_bound": true,
+      "published_laptop_chi_budget_at_this_n": 229.0,
+      "our_chi_within_laptop_budget": true
+    },
+    {
+      "n_qubits": 16,
+      "our_actual_max_bond_dim": 2,
+      "our_mps_memory_bytes": 1920,
+      "full_statevector_bytes": 1048576,
+      "our_speedup_x": 546.1333333333333,
+      "chi_implied_from_our_memory": 1.936,
+      "published_upper_bound_bytes_at_our_chi": 2048,
+      "within_published_upper_bound": true,
+      "published_laptop_chi_budget_at_this_n": 181.0,
+      "our_chi_within_laptop_budget": true
+    },
+    {
+      "n_qubits": 20,
+      "our_actual_max_bond_dim": 2,
+      "our_mps_memory_bytes": 2432,
+      "full_statevector_bytes": 16777216,
+      "our_speedup_x": 6898.526315789473,
+      "chi_implied_from_our_memory": 1.949,
+      "published_upper_bound_bytes_at_our_chi": 2560,
+      "within_published_upper_bound": true,
+      "published_laptop_chi_budget_at_this_n": 161.9,
+      "our_chi_within_laptop_budget": true
+    },
+    {
+      "n_qubits": 24,
+      "our_actual_max_bond_dim": 2,
+      "our_mps_memory_bytes": 2944,
+      "full_statevector_bytes": 268435456,
+      "our_speedup_x": 91180.52173913043,
+      "chi_implied_from_our_memory": 1.958,
+      "published_upper_bound_bytes_at_our_chi": 3072,
+      "within_published_upper_bound": true,
+      "published_laptop_chi_budget_at_this_n": 147.8,
+      "our_chi_within_laptop_budget": true
+    }
+  ],
+  "reference_cross_check_summary": {
+    "title": "my_quantum_core vs independent NumPy reference",
+    "reference": "textbook full-unitary NumPy simulator (validation/reference_cross_check.py)",
+    "is_qiskit_comparison": false,
+    "numpy_version": "2.5.4",
+    "python_version": "3.12.3",
+    "total_checks": 78,
+    "passed": 78,
+    "worst_amp_error": 1.3802356332940307e-13,
+    "worst_infidelity": 1.3800072196090696e-13,
+    "tolerance": 1e-09,
+    "wall_seconds": 0.5486776969999596
+  },
+  "algorithm_cross_check_summary": {
+    "title": "QFT and VQE vs independent implementations",
+    "total_checks": 34,
+    "passed": 34,
+    "wall_seconds": 17.106341886000052,
+    "numpy_version": "2.5.4",
+    "python_version": "3.12.3"
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "section": "A. Stabilizer (Clifford tableau) simulator",
+      "title": "Every tableau stabilizer generator has <P> = +1 on the dense statevector",
+      "status": "PASS",
+      "measured": 1.2212453270876722e-15,
+      "reference": 0.0,
+      "tolerance": 1e-10,
+      "unit": "max |1-<P>|",
+      "how": "40 random Clifford circuits (2-7 qubits, 50 gates), 167 generators, dense reference = core_engine statevector",
+      "note": ""
+    },
+    {
+      "id": "A2",
+      "section": "A. Stabilizer (Clifford tableau) simulator",
+      "title": "Sampled joint measurement distribution vs exact dense probabilities",
+      "status": "PASS",
+      "measured": 0.014000000000000049,
+      "reference": 0.0,
+      "tolerance": 0.03,
+      "unit": "total-variation distance",
+      "how": "20000 shots each; statistical floor ~0.01",
+      "note": ""
+    },
+    {
+      "id": "A3",
+      "section": "A. Stabilizer (Clifford tableau) simulator",
+      "title": "C++ tableau and independent NumPy tableau give bit-identical records (noise included)",
+      "status": "PASS",
+      "measured": 1.0,
+      "reference": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "how": "300 shots, same SplitMix64 stream, 7 qubits, 80 random ops",
+      "note": ""
+    },
+    {
+      "id": "A4",
+      "section": "A. Stabilizer (Clifford tableau) simulator",
+      "title": "GHZ-100 prepare + full readout (1 shot)",
+      "status": "PASS",
+      "measured": 0.22379099993941054,
+      "reference": null,
+      "tolerance": null,
+      "unit": "ms",
+      "how": "best of 5; requirement: 100+ qubits in milliseconds",
+      "note": "GHZ-256: 1.55 ms"
+    },
+    {
+      "id": "B1",
+      "section": "B. Rotated surface code + decoders",
+      "title": "Stabilizers commute; logical X/Z commute with stabilizers and anticommute with each other (d=3,5,7)",
+      "status": "PASS",
+      "measured": 1.0,
+      "reference": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "how": "GF(2) parity-check algebra; d^2-1 stabilizers each",
+      "note": ""
+    },
+    {
+      "id": "B2",
+      "section": "B. Rotated surface code + decoders",
+      "title": "Noiseless syndrome extraction (full circuit on the tableau): zero detection events, zero logical flips",
+      "status": "PASS",
+      "measured": 0.0,
+      "reference": 0.0,
+      "tolerance": 0.0,
+      "unit": "events",
+      "how": "d=3 and d=5, d rounds, 300 shots each",
+      "note": ""
+    },
+    {
+      "id": "B3d3",
+      "section": "B. Rotated surface code + decoders",
+      "title": "d=3: every X-error pattern of weight <= 1 is corrected by MWPM (exhaustive)",
+      "status": "PASS",
+      "measured": 0.0,
+      "reference": 0.0,
+      "tolerance": 0.0,
+      "unit": "failures",
+      "how": "10 patterns enumerated",
+      "note": ""
+    },
+    {
+      "id": "B3d5",
+      "section": "B. Rotated surface code + decoders",
+      "title": "d=5: every X-error pattern of weight <= 2 is corrected by MWPM (exhaustive)",
+      "status": "PASS",
+      "measured": 0.0,
+      "reference": 0.0,
+      "tolerance": 0.0,
+      "unit": "failures",
+      "how": "326 patterns enumerated",
+      "note": ""
+    },
+    {
+      "id": "B4",
+      "section": "B. Rotated surface code + decoders",
+      "title": "MWPM total weight equals exhaustive-search minimum",
+      "status": "PASS",
+      "measured": 0.0,
+      "reference": 0.0,
+      "tolerance": 0.0,
+      "unit": "mismatches",
+      "how": "random defect sets (1-8 defects) on the d=5, 3-round space-time graph",
+      "note": ""
+    },
+    {
+      "id": "B5",
+      "section": "B. Rotated surface code + decoders",
+      "title": "Code-capacity (perfect syndrome, independent X noise): logical error falls with distance below threshold",
+      "status": "PASS",
+      "measured": 1.0,
+      "reference": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "how": "MWPM; columns d=3,5,7",
+      "note": "p=0.02: 0.0083, 0.0018, 0.0004; p=0.05: 0.0380, 0.0232, 0.0169; p=0.08: 0.0813, 0.0761, 0.0732"
+    },
+    {
+      "id": "B6",
+      "section": "B. Rotated surface code + decoders",
+      "title": "Circuit-level memory (depolarizing gates, resets, measurement flips; d rounds), weighted MWPM: d=5 beats d=3 below threshold",
+      "status": "PASS",
+      "measured": 1.0,
+      "reference": 1.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "how": "full syndrome-extraction circuit on the Clifford tableau, 12000 shots per point",
+      "note": "weighted MWPM: p=0.001: d3=0.0011, d5=0.0002; p=0.002: d3=0.0025, d5=0.0008; p=0.004: d3=0.0109, d5=0.0068; p=0.006: d3=0.0219, d5=0.0203; p=0.008: d3=0.0385, d5=0.0437; clusters that needed the greedy fallback: 24"
+    },
+    {
+      "id": "B6b",
+      "section": "B. Rotated surface code + decoders",
+      "title": "Non-uniform (hook-aware) weights vs unit weights on IDENTICAL shots: logical error-rate reduction factor",
+      "status": "PASS",
+      "measured": 2.9770992366412217,
+      "reference": null,
+      "tolerance": null,
+      "unit": "x (worst of d=3,5 at p=0.002,0.004)",
+      "how": "same circuits, same seeds; only the matching weights differ",
+      "note": "uniform -> weighted: p=0.001: d3 0.0068->0.0011, d5 0.0022->0.0002; p=0.002: d3 0.0151->0.0025, d5 0.0056->0.0008; p=0.004: d3 0.0325->0.0109, d5 0.0238->0.0068; p=0.006: d3 0.0522->0.0219, d5 0.0524->0.0203; p=0.008: d3 0.0729->0.0385, d5 0.0918->0.0437"
+    },
+    {
+      "id": "B8",
+      "section": "B. Rotated surface code + decoders",
+      "title": "d=5 circuit-level fault model: every single fault and 3000 random fault pairs decoded correctly",
+      "status": "PASS",
+      "measured": 0.0,
+      "reference": 0.0,
+      "tolerance": 0.0,
+      "unit": "mis-decoded",
+      "how": "faults enumerated by exact Pauli-frame propagation through the Clifford circuit (no sampling)",
+      "note": "4210 elementary faults -> 189 distinct mechanisms, 69 edges beyond the unit-weight graph (hook / mid-round faults), undecomposed=0, undetectable logical probability=0.0"
+    },
+    {
+      "id": "B9",
+      "section": "B. Rotated surface code + decoders",
+      "title": "Non-uniform per-qubit noise (30% of qubits at 12%, rest 1%), d=5 code capacity: weighted vs unit-weight MWPM",
+      "status": "PASS",
+      "measured": 0.0051,
+      "reference": 0.007566666666666667,
+      "tolerance": null,
+      "unit": "logical error rate (unit-weight rate given as 'reference')",
+      "how": "30000 shots, same errors",
+      "note": ""
+    },
+    {
+      "id": "B7",
+      "section": "B. Rotated surface code + decoders",
+      "title": "d=3 lookup decoder (noiseless measurement), p=0.002, 1 round",
+      "status": "PASS",
+      "measured": 0.0,
+      "reference": null,
+      "tolerance": null,
+      "unit": "logical error rate",
+      "how": "100% of syndromes covered by the table",
+      "note": ""
+    },
+    {
+      "id": "C-inverse",
+      "section": "C. Readout error mitigation",
+      "title": "GHZ-4 with asymmetric readout error, inverse: TV distance to the ideal distribution",
+      "status": "PASS",
+      "measured": 0.002002118474373433,
+      "reference": 0.19729249999999998,
+      "tolerance": null,
+      "unit": "TV (raw error given as 'reference')",
+      "how": "calibrated from 2 simulated calibration circuits (200k shots); error rates 2-10%",
+      "note": ""
+    },
+    {
+      "id": "C-ibu",
+      "section": "C. Readout error mitigation",
+      "title": "GHZ-4 with asymmetric readout error, ibu: TV distance to the ideal distribution",
+      "status": "PASS",
+      "measured": 0.0029291192162122404,
+      "reference": 0.19729249999999998,
+      "tolerance": null,
+      "unit": "TV (raw error given as 'reference')",
+      "how": "calibrated from 2 simulated calibration circuits (200k shots); error rates 2-10%",
+      "note": ""
+    },
+    {
+      "id": "C-exact",
+      "section": "C. Readout error mitigation",
+      "title": "Exact inversion of the expected (infinite-shot) distribution",
+      "status": "PASS",
+      "measured": 5.551115123125783e-17,
+      "reference": 0.0,
+      "tolerance": 1e-09,
+      "unit": "max |p_mitigated - p_true|",
+      "how": "no sampling noise: isolates the algebra",
+      "note": ""
+    },
+    {
+      "id": "C-zz",
+      "section": "C. Readout error mitigation",
+      "title": "<Z0 Z1> of GHZ-4 after mitigation",
+      "status": "PASS",
+      "measured": 1.0026432806324113,
+      "reference": 1.0,
+      "tolerance": 0.01,
+      "unit": "",
+      "how": "analytic value 1; unmitigated value is lower",
+      "note": ""
+    },
+    {
+      "id": "D1",
+      "section": "D. Dynamic circuits and OpenQASM",
+      "title": "Teleportation with classical feed-forward (QASM3 `if`): P(out=1) vs sin^2(theta/2)",
+      "status": "PASS",
+      "measured": 0.0014927528522376,
+      "reference": 0.0,
+      "tolerance": 0.01,
+      "unit": "max abs error",
+      "how": "5 angles, exact branching + 200000 shots; Bob's qubit after if-corrections",
+      "note": ""
+    },
+    {
+      "id": "D2",
+      "section": "D. Dynamic circuits and OpenQASM",
+      "title": "Same teleportation circuit on the MPS backend (Monte-Carlo trajectories)",
+      "status": "PASS",
+      "measured": 0.27366666666666667,
+      "reference": 0.27320193928721137,
+      "tolerance": 0.03,
+      "unit": "P(out=1)",
+      "how": "6000 trajectories; statistical error ~0.006",
+      "note": "method=monte-carlo"
+    },
+    {
+      "id": "D3",
+      "section": "D. Dynamic circuits and OpenQASM",
+      "title": "Mid-circuit reset of an entangled qubit: c[0] is always 0",
+      "status": "PASS",
+      "measured": 0.0,
+      "reference": 0.0,
+      "tolerance": 0.0,
+      "unit": "violating shots",
+      "how": "Bell pair, reset q[0], measure",
+      "note": ""
+    },
+    {
+      "id": "D4",
+      "section": "D. Dynamic circuits and OpenQASM",
+      "title": "Export -> re-import round trip: to_qasm3(), to_qasm2(), to_qasm2(strict=True)",
+      "status": "PASS",
+      "measured": 2.220446049250313e-15,
+      "reference": 0.0,
+      "tolerance": 1e-10,
+      "unit": "max (1 - |overlap|)",
+      "how": "60 round trips of random circuits, all gate types, statevector overlap",
+      "note": ""
+    },
+    {
+      "id": "D5",
+      "section": "D. Dynamic circuits and OpenQASM",
+      "title": "Dynamic circuit (measure/reset/if) QASM3 round trip preserves the classical distribution",
+      "status": "PASS",
+      "measured": 0.0,
+      "reference": 0.0,
+      "tolerance": 0.01,
+      "unit": "TV distance",
+      "how": "100000 shots each, exact branching",
+      "note": ""
+    },
+    {
+      "id": "D6",
+      "section": "D. Dynamic circuits and OpenQASM",
+      "title": "Noisy dynamic circuit (gate errors + T1/T2 + readout, mid-circuit measurement) vs exact density-matrix reference",
+      "status": "PASS",
+      "measured": 0.00650624800135283,
+      "reference": 0.0,
+      "tolerance": 0.04,
+      "unit": "TV distance",
+      "how": "20000 quantum trajectories vs run_noisy_kraus(method='density') on the equivalent unitary circuit; 'noisy_nisq' profile",
+      "note": ""
+    },
+    {
+      "id": "D7",
+      "section": "D. Dynamic circuits and OpenQASM",
+      "title": "Feed-forward latency: idle qubit |1> waiting for a mid-circuit measurement result decays as exp(-t/T1)",
+      "status": "PASS",
+      "measured": 0.90155,
+      "reference": 0.9048374180359595,
+      "tolerance": 0.01,
+      "unit": "",
+      "how": "T1 = 30 us, latency 3 us, 20000 trajectories",
+      "note": ""
+    },
+    {
+      "id": "E1",
+      "section": "E. T1/T2 damping and ZZ crosstalk from calibration data",
+      "title": "T1 relaxation: <Z>(t) of |1> vs 1 - 2 exp(-t/T1)",
+      "status": "PASS",
+      "measured": 4.440892098500626e-16,
+      "reference": 0.0,
+      "tolerance": 1e-12,
+      "unit": "max abs error",
+      "how": "per-qubit T1/T2 from cached_ibm_calibration.json (5 qubits), t = 0.1-250 us",
+      "note": "cached_ibm_calibration.json (cached reference values, not a live pull)"
+    },
+    {
+      "id": "E2",
+      "section": "E. T1/T2 damping and ZZ crosstalk from calibration data",
+      "title": "T2 dephasing: <X>(t) of |+> vs exp(-t/T2)",
+      "status": "PASS",
+      "measured": 1.1102230246251565e-16,
+      "reference": 0.0,
+      "tolerance": 1e-12,
+      "unit": "max abs error",
+      "how": "same qubits and times",
+      "note": ""
+    },
+    {
+      "id": "E3",
+      "section": "E. T1/T2 damping and ZZ crosstalk from calibration data",
+      "title": "Amplitude+phase damping channel equals the independent thermal_relaxation channel (superoperator)",
+      "status": "PASS",
+      "measured": 2.220446049250313e-16,
+      "reference": 0.0,
+      "tolerance": 1e-12,
+      "unit": "max |S1 - S2|",
+      "how": "3 (T1, T2, t) combinations incl. T2 > T1 and T2 < T1",
+      "note": ""
+    },
+    {
+      "id": "E4",
+      "section": "E. T1/T2 damping and ZZ crosstalk from calibration data",
+      "title": "ZZ crosstalk (C++ kernel): conditional Ramsey phase vs 2*pi*xi*t",
+      "status": "PASS",
+      "measured": 1.1102230246251565e-16,
+      "reference": 0.0,
+      "tolerance": 1e-12,
+      "unit": "rad",
+      "how": "3 (xi, t) pairs; qubit A Ramsey with qubit B in |0> then |1>",
+      "note": ""
+    },
+    {
+      "id": "E5",
+      "section": "E. T1/T2 damping and ZZ crosstalk from calibration data",
+      "title": "ZZ model end-to-end through run_noisy_kraus: fidelity of |++> vs cos^2(phi/4)",
+      "status": "PASS",
+      "measured": 0.975528258147576,
+      "reference": 0.9755282581475768,
+      "tolerance": 1e-12,
+      "unit": "",
+      "how": "density-matrix engine, xi = 2 MHz, 50 ns",
+      "note": ""
+    },
+    {
+      "id": "E6",
+      "section": "E. T1/T2 damping and ZZ crosstalk from calibration data",
+      "title": "Preset numbers are used exactly as written in hardware_presets.json",
+      "status": "INFO",
+      "measured": null,
+      "reference": null,
+      "tolerance": null,
+      "unit": "",
+      "how": "",
+      "note": "ibm_fez: T1=147.53 us, T2=100.76 us, 1q err=0.0003105, 2q err=0.002471, readout=0.01117. ZZ={(0, 1): 30.0, (1, 2): 30.0} kHz is USER-SUPPLIED (neither JSON file contains ZZ data)."
+    },
+    {
+      "id": "F1",
+      "section": "F. CUDA backend",
+      "title": "Every CUDA kernel in qcore_cuda.cu, compiled unchanged on the CPU, matches NumPy",
+      "status": "PASS",
+      "measured": 0.0,
+      "reference": 0.0,
+      "tolerance": 0.0,
+      "unit": "failing test groups",
+      "how": "6 groups; 4 (grid, block) shapes each incl. 1x1 and 3x5 to force the grid-stride loops",
+      "note": ""
+    },
+    {
+      "id": "F2",
+      "section": "F. CUDA backend",
+      "title": "cuda_backend.py (fusion, dispatch, device sampling, Kraus, measurement, fallback) vs reference",
+      "status": "PASS",
+      "measured": 0.0,
+      "reference": 0.0,
+      "tolerance": 0.0,
+      "unit": "failing tests",
+      "how": "10 tests against a CuPy stand-in running the CPU-compiled kernels",
+      "note": ""
+    },
+    {
+      "id": "F3",
+      "section": "F. CUDA backend",
+      "title": "Execution on a real NVIDIA GPU",
+      "status": "NOT RUN",
+      "measured": null,
+      "reference": null,
+      "tolerance": null,
+      "unit": "",
+      "how": "",
+      "note": "unavailable (CuPy not installed). Fallback engine in use: C++ core. Run `python -c \"from core_engine import cuda_backend as g; g.self_test()\"` on a GPU machine."
+    },
+    {
+      "id": "H1",
+      "section": "H. Multi-gate fusion",
+      "title": "Fused C++ execution equals gate-by-gate application on random circuits",
+      "status": "PASS",
+      "measured": 1.507912809346807e-16,
+      "reference": 0.0,
+      "tolerance": 1e-10,
+      "unit": "max |amp diff|",
+      "how": "30 circuits, 3-10 qubits",
+      "note": ""
+    },
+    {
+      "id": "I1",
+      "section": "I. Quantum sensing (NV diamond, simulation)",
+      "title": "Bayesian Ramsey estimator scatter vs Cramer-Rao bound",
+      "status": "PASS",
+      "measured": 1.174801614406896,
+      "reference": 1.0,
+      "tolerance": 0.3,
+      "unit": "std/CRB",
+      "how": "300 Monte-Carlo repeats, detuning 50 kHz, 2000000 shots per setting",
+      "note": ""
+    },
+    {
+      "id": "J1",
+      "section": "J. Noisy dynamic circuits",
+      "title": "Mid-circuit readout error rate equals the preset value",
+      "status": "PASS",
+      "measured": 0.011125,
+      "reference": 0.0135,
+      "tolerance": 0.006451199016461979,
+      "unit": "P(c0=1)",
+      "how": "|0> measured, 8000 shots, 5 sigma",
+      "note": ""
+    },
+    {
+      "id": "J2",
+      "section": "J. Noisy dynamic circuits",
+      "title": "Noiseless feed-forward: branch not taken gives only 00",
+      "status": "PASS",
+      "measured": 200.0,
+      "reference": 200.0,
+      "tolerance": 0.0,
+      "unit": "shots",
+      "how": "",
+      "note": ""
+    },
+    {
+      "id": "K1",
+      "section": "K. IonQ and IBM noise profiles",
+      "title": "ibm_fez: GHZ-5 state fidelity under the preset",
+      "status": "PASS",
+      "measured": 0.9849018822124551,
+      "reference": null,
+      "tolerance": null,
+      "unit": "fidelity",
+      "how": "exact density matrix; sanity range (0.8, 1). This checks the model, NOT a real device",
+      "note": "IBM Quantum Platform Official Telemetry (ibm_fez, Heron r2)"
+    },
+    {
+      "id": "K2",
+      "section": "K. IonQ and IBM noise profiles",
+      "title": "ibm_sherbrooke: GHZ-5 state fidelity under the preset",
+      "status": "PASS",
+      "measured": 0.9506677244297395,
+      "reference": null,
+      "tolerance": null,
+      "unit": "fidelity",
+      "how": "exact density matrix; sanity range (0.8, 1). This checks the model, NOT a real device",
+      "note": "Historical snapshot 2024-08-01 (arXiv:2410.00916); 533 ns ECR from arXiv:2309.02863; 57 ns SX is nominal; device retired"
+    },
+    {
+      "id": "K3",
+      "section": "K. IonQ and IBM noise profiles",
+      "title": "ionq_aria: GHZ-5 state fidelity under the preset",
+      "status": "PASS",
+      "measured": 0.9791141864131974,
+      "reference": null,
+      "tolerance": null,
+      "unit": "fidelity",
+      "how": "exact density matrix; sanity range (0.8, 1). This checks the model, NOT a real device",
+      "note": "IonQ published Aria figures (ionq.com/resources/ionq-aria-practical-performance; Azure Quantum IonQ page); T1 lower bound of 10-100 s"
+    },
+    {
+      "id": "K4",
+      "section": "K. IonQ and IBM noise profiles",
+      "title": "ionq_forte: GHZ-5 state fidelity under the preset",
+      "status": "PASS",
+      "measured": 0.9778972769938192,
+      "reference": null,
+      "tolerance": null,
+      "unit": "fidelity",
+      "how": "exact density matrix; sanity range (0.8, 1). This checks the model, NOT a real device",
+      "note": "IonQ Forte page (ionq.com/quantum-systems/forte) errors; 130/970 us durations from arXiv:2502.06471 and 2506.07866"
+    }
+  ],
+  "pytest": {
+    "returncode": 0,
+    "seconds": 192.2,
+    "summary": "356 passed, 1 skipped, 1 warning in 191.79s (0:03:11)",
+    "ignored": [
+      "tests/test_api_endpoints.py",
+      "tests/test_api_v3.py",
+      "tests/test_webapp.py (web stack, not part of the engine)"
+    ]
+  },
+  "benchmarks_v33": [
+    {
+      "bench": "stabilizer GHZ-100 prepare+readout, 1 shot",
+      "seconds": 0.00023923499998090847
+    },
+    {
+      "bench": "stabilizer GHZ-256 prepare+readout, 1 shot",
+      "seconds": 0.0014723869999215822
+    },
+    {
+      "bench": "stabilizer GHZ-1000 prepare+readout, 1 shot",
+      "seconds": 0.05539609799996015
+    },
+    {
+      "bench": "surface code d=3: 2000 shots x 3 rounds, sampling + MWPM decode (p=0.002)",
+      "seconds": 0.059581478999916726
+    },
+    {
+      "bench": "surface code d=5: 2000 shots x 5 rounds, sampling + MWPM decode (p=0.002)",
+      "seconds": 1.1287211310000203
+    },
+    {
+      "bench": "CPU-fallback engine (C++ core), 18 qubits, 2880 gates, fusion=off",
+      "seconds": 2.0041529439999977
+    },
+    {
+      "bench": "CPU-fallback engine (C++ core), 18 qubits, 2880 gates, fusion=on",
+      "seconds": 0.6602552484999933
+    }
+  ],
+  "performance_report": {
+    "script": "benchmarks/performance_report.py",
+    "returncode": 0,
+    "seconds": 4.91,
+    "stdout_tail": "running bench_kernels ...\nwrote: /home/claude/w/reports/performance\n  chart: reports/performance/charts/demo13_mps_memory.png\n  chart: reports/performance/charts/demo13_demo18_times.png\n  chart: reports/performance/charts/dense_scaling.png\n  chart: reports/performance/charts/mps_complexity.png",
+    "stderr_tail": ""
+  },
+  "overall": "PASS",
+  "failed": [],
+  "wall_seconds": 295.1
+}

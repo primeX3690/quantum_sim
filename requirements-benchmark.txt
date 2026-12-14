@@ -1,0 +1,6 @@
+# ONLY for benchmark_vs_oss.py (comparison baselines). The engine itself never imports these.
+qiskit
+qiskit-aer
+qutip
+matplotlib
+psutil

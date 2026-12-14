@@ -1,0 +1,452 @@
+{
+  "meta": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "machine": "x86_64",
+    "system": "Linux",
+    "logical_cpus": 1,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qutip": "5.3.1",
+    "simd": "avx2"
+  },
+  "circuits": [
+    {
+      "n": 16,
+      "workload": "qaoa",
+      "qcore": {
+        "status": "ok",
+        "seconds": 0.007680993000121816,
+        "peak_mb": 170.87890625,
+        "delta_mb": 0.0,
+        "gates": 368,
+        "info": {
+          "input_gates": 368,
+          "fused_blocks": 49,
+          "memory_passes": 6,
+          "pass_reduction": 0.9836956521739131,
+          "block_bits": 14,
+          "simd": "avx2"
+        }
+      },
+      "aer": {
+        "status": "ok",
+        "seconds": 0.03727094800001396,
+        "peak_mb": 170.87890625,
+        "delta_mb": 0.0,
+        "gates": 368,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 1.0000000000000002
+      },
+      "aer_blocking": {
+        "status": "ok",
+        "seconds": 0.03842863400018359,
+        "peak_mb": 170.87890625,
+        "delta_mb": 0.0,
+        "gates": 368,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 1.0
+      },
+      "qutip": {
+        "status": "not run above 12 qubits"
+      }
+    },
+    {
+      "n": 16,
+      "workload": "qft",
+      "qcore": {
+        "status": "ok",
+        "seconds": 0.006400990999964051,
+        "peak_mb": 170.87890625,
+        "delta_mb": 0.0,
+        "gates": 160,
+        "info": {
+          "input_gates": 160,
+          "fused_blocks": 62,
+          "memory_passes": 4,
+          "pass_reduction": 0.975,
+          "block_bits": 14,
+          "simd": "avx2"
+        }
+      },
+      "aer": {
+        "status": "ok",
+        "seconds": 0.03013009799997235,
+        "peak_mb": 170.87890625,
+        "delta_mb": 0.0,
+        "gates": 160,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 1.0000000000000002
+      },
+      "aer_blocking": {
+        "status": "ok",
+        "seconds": 0.030375390000017433,
+        "peak_mb": 170.87890625,
+        "delta_mb": 0.0,
+        "gates": 160,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 0.9999999999999999
+      },
+      "qutip": {
+        "status": "not run above 12 qubits"
+      }
+    },
+    {
+      "n": 16,
+      "workload": "random",
+      "qcore": {
+        "status": "ok",
+        "seconds": 0.012051749999955064,
+        "peak_mb": 168.7734375,
+        "delta_mb": 0.0,
+        "gates": 470,
+        "info": {
+          "input_gates": 470,
+          "fused_blocks": 77,
+          "memory_passes": 11,
+          "pass_reduction": 0.9765957446808511,
+          "block_bits": 14,
+          "simd": "avx2"
+        }
+      },
+      "aer": {
+        "status": "ok",
+        "seconds": 0.07963350899990473,
+        "peak_mb": 168.7734375,
+        "delta_mb": 0.0,
+        "gates": 470,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 0.9999999999999998
+      },
+      "aer_blocking": {
+        "status": "ok",
+        "seconds": 0.0801935259999027,
+        "peak_mb": 168.7734375,
+        "delta_mb": 0.0,
+        "gates": 470,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 0.9999999999999998
+      },
+      "qutip": {
+        "status": "not run above 12 qubits"
+      }
+    },
+    {
+      "n": 20,
+      "workload": "qaoa",
+      "qcore": {
+        "status": "ok",
+        "seconds": 0.1652158409999629,
+        "peak_mb": 201.00390625,
+        "delta_mb": 0.0,
+        "gates": 460,
+        "info": {
+          "input_gates": 460,
+          "fused_blocks": 61,
+          "memory_passes": 10,
+          "pass_reduction": 0.9782608695652174,
+          "block_bits": 14,
+          "simd": "avx2"
+        }
+      },
+      "aer": {
+        "status": "ok",
+        "seconds": 0.6393398410000373,
+        "peak_mb": 201.00390625,
+        "delta_mb": 0.0,
+        "gates": 460,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 0.9999999999999998
+      },
+      "aer_blocking": {
+        "status": "ok",
+        "seconds": 0.6086124210000889,
+        "peak_mb": 201.00390625,
+        "delta_mb": 0.0,
+        "gates": 460,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 0.9999999999999997
+      },
+      "qutip": {
+        "status": "not run above 12 qubits"
+      }
+    },
+    {
+      "n": 20,
+      "workload": "qft",
+      "qcore": {
+        "status": "ok",
+        "seconds": 0.1505918880000081,
+        "peak_mb": 200.87890625,
+        "delta_mb": 0.0,
+        "gates": 240,
+        "info": {
+          "input_gates": 240,
+          "fused_blocks": 84,
+          "memory_passes": 6,
+          "pass_reduction": 0.975,
+          "block_bits": 14,
+          "simd": "avx2"
+        }
+      },
+      "aer": {
+        "status": "ok",
+        "seconds": 0.5265864909999891,
+        "peak_mb": 200.87890625,
+        "delta_mb": 0.0,
+        "gates": 240,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 1.0000000000000007
+      },
+      "aer_blocking": {
+        "status": "ok",
+        "seconds": 0.48633914700008063,
+        "peak_mb": 200.87890625,
+        "delta_mb": 0.0,
+        "gates": 240,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 1.0000000000000004
+      },
+      "qutip": {
+        "status": "not run above 12 qubits"
+      }
+    },
+    {
+      "n": 20,
+      "workload": "random",
+      "qcore": {
+        "status": "ok",
+        "seconds": 0.2528570120000495,
+        "peak_mb": 170.87890625,
+        "delta_mb": 0.0,
+        "gates": 590,
+        "info": {
+          "input_gates": 590,
+          "fused_blocks": 99,
+          "memory_passes": 17,
+          "pass_reduction": 0.9711864406779661,
+          "block_bits": 14,
+          "simd": "avx2"
+        }
+      },
+      "aer": {
+        "status": "ok",
+        "seconds": 1.5483494029999747,
+        "peak_mb": 170.87890625,
+        "delta_mb": 0.0,
+        "gates": 590,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 0.9999999999999998
+      },
+      "aer_blocking": {
+        "status": "ok",
+        "seconds": 1.3171169469999313,
+        "peak_mb": 170.87890625,
+        "delta_mb": 0.0,
+        "gates": 590,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 1.0000000000000002
+      },
+      "qutip": {
+        "status": "not run above 12 qubits"
+      }
+    },
+    {
+      "n": 22,
+      "workload": "qaoa",
+      "qcore": {
+        "status": "ok",
+        "seconds": 0.7610386640001252,
+        "peak_mb": 297.00390625,
+        "delta_mb": 0.0,
+        "gates": 506,
+        "info": {
+          "input_gates": 506,
+          "fused_blocks": 68,
+          "memory_passes": 12,
+          "pass_reduction": 0.9762845849802372,
+          "block_bits": 14,
+          "simd": "avx2"
+        }
+      },
+      "aer": {
+        "status": "ok",
+        "seconds": 2.935828792999928,
+        "peak_mb": 297.00390625,
+        "delta_mb": 0.0,
+        "gates": 506,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 1.0000000000000002
+      },
+      "aer_blocking": {
+        "status": "ok",
+        "seconds": 2.70191558800002,
+        "peak_mb": 297.00390625,
+        "delta_mb": 0.0,
+        "gates": 506,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 0.9999999999999999
+      },
+      "qutip": {
+        "status": "not run above 12 qubits"
+      }
+    },
+    {
+      "n": 22,
+      "workload": "qft",
+      "qcore": {
+        "status": "ok",
+        "seconds": 0.7102741520000109,
+        "peak_mb": 297.00390625,
+        "delta_mb": 0.0,
+        "gates": 286,
+        "info": {
+          "input_gates": 286,
+          "fused_blocks": 95,
+          "memory_passes": 6,
+          "pass_reduction": 0.9790209790209791,
+          "block_bits": 14,
+          "simd": "avx2"
+        }
+      },
+      "aer": {
+        "status": "ok",
+        "seconds": 2.632027988000118,
+        "peak_mb": 297.00390625,
+        "delta_mb": 0.0,
+        "gates": 286,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 1.0
+      },
+      "aer_blocking": {
+        "status": "ok",
+        "seconds": 2.293160802000102,
+        "peak_mb": 297.00390625,
+        "delta_mb": 0.0,
+        "gates": 286,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 1.0000000000000004
+      },
+      "qutip": {
+        "status": "not run above 12 qubits"
+      }
+    },
+    {
+      "n": 22,
+      "workload": "random",
+      "qcore": {
+        "status": "ok",
+        "seconds": 1.2274661569999807,
+        "peak_mb": 201.00390625,
+        "delta_mb": 0.0,
+        "gates": 650,
+        "info": {
+          "input_gates": 650,
+          "fused_blocks": 110,
+          "memory_passes": 22,
+          "pass_reduction": 0.9661538461538461,
+          "block_bits": 14,
+          "simd": "avx2"
+        }
+      },
+      "aer": {
+        "status": "ok",
+        "seconds": 7.0559416500000225,
+        "peak_mb": 201.00390625,
+        "delta_mb": 0.0,
+        "gates": 650,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 0.9999999999999999
+      },
+      "aer_blocking": {
+        "status": "ok",
+        "seconds": 5.815788813000154,
+        "peak_mb": 224.5078125,
+        "delta_mb": 23.50390625,
+        "gates": 650,
+        "info": {
+          "fusion": true
+        },
+        "fidelity": 0.9999999999999998
+      },
+      "qutip": {
+        "status": "not run above 12 qubits"
+      }
+    }
+  ],
+  "lindblad": {
+    "status": "ok",
+    "problems": [
+      {
+        "problem": "qubit, driven + T1/T2 (rotating frame, 20 us)",
+        "qcore_seconds": 0.0011384360000192828,
+        "qcore_max_error": 4.783865569235601e-07,
+        "qutip": {
+          "python function coefficient": {
+            "seconds": 0.013944399000138219,
+            "max_error": 3.447537522127675e-08,
+            "speedup": 12.248733349878279
+          },
+          "sampled array coefficient": {
+            "seconds": 0.012458352000066952,
+            "max_error": 7.711153743317212e-08,
+            "speedup": 10.94339251381363
+          }
+        }
+      },
+      {
+        "problem": "NV spin-1, lab-frame GHz drive (100 ns)",
+        "qcore_seconds": 0.011202060999949026,
+        "qcore_max_error": 2.0833641184436757e-06,
+        "qutip": {
+          "python function coefficient": {
+            "seconds": 0.11973671199984892,
+            "max_error": 1.4465780062811184e-05,
+            "speedup": 10.688810925096174
+          },
+          "sampled array coefficient": {
+            "seconds": 0.07314303599991945,
+            "max_error": 5.3966254384141266e-06,
+            "speedup": 6.529426683201625
+          }
+        }
+      }
+    ],
+    "qutip_version": "5.3.1"
+  }
+}

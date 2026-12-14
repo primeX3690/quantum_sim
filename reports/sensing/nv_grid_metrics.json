@@ -1,0 +1,83 @@
+{
+  "seed": 1,
+  "samples": 1500,
+  "valid_samples": 1482,
+  "sample_rate_hz": 5000.0,
+  "load_current_rms_error_a": 0.0990295331701551,
+  "fault_current_rms_error_a": 0.10927543839772827,
+  "true_fault_peak_a": 4665.605339908202,
+  "measured_fault_peak_a": 4665.714837228854,
+  "fault_detection_latency_ms": 0.40000000000001146,
+  "lock_loss_events": [
+    {
+      "sample": 0,
+      "time_s": 0.0002,
+      "chi2": 565.8845203156723
+    },
+    {
+      "sample": 601,
+      "time_s": 0.12040000000000001,
+      "chi2": 15.80775878436101
+    },
+    {
+      "sample": 604,
+      "time_s": 0.12100000000000001,
+      "chi2": 68.03119237650415
+    },
+    {
+      "sample": 607,
+      "time_s": 0.12160000000000001,
+      "chi2": 111.30568589639915
+    },
+    {
+      "sample": 610,
+      "time_s": 0.12220000000000002,
+      "chi2": 20.77981874625951
+    },
+    {
+      "sample": 1023,
+      "time_s": 0.2048,
+      "chi2": 245.27989751498188
+    }
+  ],
+  "false_alarms_before_fault": 0,
+  "thd_measured": 0.05381134268967024,
+  "thd_true": 0.05385164807134504,
+  "harmonics": {
+    "1": {
+      "measured_a": 565.6771458260222,
+      "true_a": 565.685424949238
+    },
+    "3": {
+      "measured_a": 22.615513143954264,
+      "true_a": 22.627416997969522
+    },
+    "5": {
+      "measured_a": 16.96477781352659,
+      "true_a": 16.97056274847714
+    },
+    "7": {
+      "measured_a": 11.283578726564599,
+      "true_a": 11.313708498984761
+    }
+  },
+  "field_rms_error_nt": 247.48521397132836,
+  "posterior_std_nt": 189.68278577706482,
+  "cramer_rao_std_nt": 189.23762290212272,
+  "rms_error_over_crb": 1.307801325000433,
+  "sensitivity_posterior_nt_rthz": 2.682519681946355,
+  "sensitivity_crb_nt_rthz": 2.676224128194274,
+  "spin_projection_limit_pt_rthz_1e12_spins": 0.026566652422576026,
+  "temperature_end_true_k": 302.49983333333336,
+  "temperature_end_measured_k": 302.5096948747301,
+  "calibration": {
+    "bias_t": 0.014994771555141699,
+    "zfs_hz": 2870065794.614043,
+    "tesla_per_amp": 2.499105126004107e-06,
+    "pulse_fit": {
+      "t2_star_s": 9.000000000000003e-07,
+      "amp_error": 0.029999999999999957,
+      "reduced_chi2": 0.9785391833907983
+    }
+  }
+}

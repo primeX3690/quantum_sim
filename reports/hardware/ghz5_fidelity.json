@@ -1,0 +1,66 @@
+{
+  "statement": "Noise presets calibrated from official public hardware datasheets and IBM Quantum backend telemetry.",
+  "circuit": "H(0) + CNOT chain, 5 qubits",
+  "rows": [
+    {
+      "preset": "ibm_fez",
+      "processor": "IBM Quantum Heron r2",
+      "connectivity": "heavy-hex",
+      "t_ns": 304.0,
+      "F_ghz": 0.9849018822124551,
+      "purity": 0.970061897660379,
+      "P_ghz": 0.9352048003146055,
+      "H_fid": 0.9352038202093006,
+      "P_ghz_sampled_20k": 0.9351,
+      "engine_diff_F": 4.440892098500626e-16,
+      "engine_diff_P": 1.1102230246251565e-16,
+      "numpy_s": 0.0437946509999847,
+      "cpp_s": 0.017562591000000793
+    },
+    {
+      "preset": "ibm_marrakesh",
+      "processor": "IBM Quantum Heron r2",
+      "connectivity": "heavy-hex",
+      "t_ns": 304.0,
+      "F_ghz": 0.9845889215076806,
+      "purity": 0.9694490993688611,
+      "P_ghz": 0.9338280615540273,
+      "H_fid": 0.933827378105435,
+      "P_ghz_sampled_20k": 0.9339,
+      "engine_diff_F": 4.440892098500626e-16,
+      "engine_diff_P": 2.220446049250313e-16,
+      "numpy_s": 0.021505954999952337,
+      "cpp_s": 0.017205689999968854
+    },
+    {
+      "preset": "ionq_forte_enterprise",
+      "processor": "IonQ Forte Enterprise",
+      "connectivity": "all-to-all",
+      "t_ns": 2535000.0,
+      "F_ghz": 0.9794063918345206,
+      "purity": 0.9592891504688379,
+      "P_ghz": 0.9608461102371635,
+      "H_fid": 0.9608460949377077,
+      "P_ghz_sampled_20k": 0.9615,
+      "engine_diff_F": 2.220446049250313e-16,
+      "engine_diff_P": 0.0,
+      "numpy_s": 0.02139982700003884,
+      "cpp_s": 0.016623460000005252
+    },
+    {
+      "preset": "qpiai_indus_25q",
+      "processor": "QpiAI Indus 25-Qubit",
+      "connectivity": "planar-grid",
+      "t_ns": 640.0,
+      "F_ghz": 0.8025213222692926,
+      "purity": 0.6479119252894938,
+      "P_ghz": 0.7104220463019097,
+      "H_fid": 0.7103474624955571,
+      "P_ghz_sampled_20k": 0.71435,
+      "engine_diff_F": 0.0,
+      "engine_diff_P": 0.0,
+      "numpy_s": 0.021550219999994624,
+      "cpp_s": 0.01637969000000794
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# docker compose run --rm qsim run circuit.qasm --backend cpp --shots 1024
+# Files in the current directory are visible to the container as /work.
+services:
+  qsim:
+    build: .
+    image: qsim:latest
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /work
+    volumes:
+      - ./:/work
+    network_mode: none

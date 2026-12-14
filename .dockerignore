@@ -1,0 +1,12 @@
+**/__pycache__
+**/*.so
+**/*.pyc
+.git
+.pytest_cache
+build
+dist
+tests
+performance
+reports/performance
+reports/sensing
+audit.patch

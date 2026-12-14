@@ -30,7 +30,8 @@ from core_engine import cpp_backend as cpp
 from noise_channel import kraus as K
 from noise_channel.hardware_presets import CALIBRATION_STATEMENT, load_presets
 
-PRESETS = ["ibm_fez", "ibm_marrakesh", "ionq_forte_enterprise", "qpiai_indus_25q"]
+PRESETS = ["ibm_fez", "ibm_marrakesh", "ionq_forte_enterprise", "qpiai_indus_25q",
+           "ionq_aria", "ionq_forte", "ibm_sherbrooke"]
 N = 5
 
 

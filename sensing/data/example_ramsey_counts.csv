@@ -1,0 +1,8 @@
+# SYNTHETIC example (not hardware data). True detuning 1.3 MHz, Rabi 20 MHz, bright/dark = 1000/700 photons per shot, T2* = 1 us
+tau_s,phase_rad,counts,shots
+3.000e-08,0.000000,1421529,2000
+3.000e-08,1.570796,1810934,2000
+1.200e-07,0.000000,1567811,2000
+1.200e-07,1.570796,1966199,2000
+4.000e-07,0.000000,1946526,2000
+4.000e-07,1.570796,1634410,2000

@@ -1,0 +1,9 @@
+numpy>=1.24
+scipy>=1.10
+fastapi>=0.100
+uvicorn>=0.23
+psutil>=5.9
+pybind11>=2.11      # to build the C++ core (also needs g++ >= 9)
+pytest>=7
+httpx>=0.24         # API tests
+matplotlib>=3.7     # optional: charts of the sensor demo and the benchmark

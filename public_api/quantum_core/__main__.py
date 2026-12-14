@@ -1,3 +1,4 @@
-from quantum_core.cli import main
+import sys
+from public_api.quantum_core.cli import main
 
-raise SystemExit(main())
+sys.exit(main())
