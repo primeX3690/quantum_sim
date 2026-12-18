@@ -5,7 +5,7 @@
     python build_cpp.py --force      # delete ALL compiled binaries first, then rebuild
     python build_cpp.py --no-kernels # skip the C kernel library
 
-Needs g++ >= 9 and pybind11 (Eigen is bundled in ./eigen).
+Needs g++ >= 9 and pybind11 (Eigen is bundled in ./third_party/eigen).
 
 A binary is STALE when it is older than any source it was built from (qkernels.c, qk_impl.h, the .cpp/.hpp
 files) or when it is a ".failed" marker left by an earlier failed build. Stale binaries used to stay in use
@@ -95,7 +95,7 @@ def build():
     tmp = out + ".new"
     cxx = os.environ.get("CXX", "g++")
     cmd = [cxx, "-O3", "-std=c++17", "-fPIC", "-shared", "-fopenmp", "-DNDEBUG", "-Wall", "-Wextra",
-           "-I", pybind11.get_include(), "-I", sysconfig.get_paths()["include"], "-I", os.path.join(HERE, "eigen"),
+           "-I", pybind11.get_include(), "-I", sysconfig.get_paths()["include"], "-I", os.path.join(HERE, "third_party", "eigen"),
            os.path.join(NATIVE_CPP, "qcore_cpp.cpp"), "-o", tmp]
     cmd[1:1] = ["-fcx-limited-range", "-ffp-contract=fast"]     # plain complex multiply, fused multiply-add
     if sys.platform == "win32":

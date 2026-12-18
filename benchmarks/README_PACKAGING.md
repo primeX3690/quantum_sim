@@ -2,7 +2,7 @@
 
 Verified end to end on the build sandbox (Linux x86-64, Python 3.12): staged -> Cython + pybind11 compiled -> wheel (3.9 MB plain / 4.1 MB manylinux-repaired, 45 binary modules, 4 readable .py files) -> installed into a CLEAN venv -> `quantum_core` loads the C++ core, runs OpenQASM/BB84/MPS/VQE through the public API only, and matches the NumPy reference to 1e-12.
 
-Goal: clients/universities run `pip install my_quantum_core-3.2.0-*.whl` and get the full engine, while the wheel contains
+Goal: clients/universities run `pip install my_quantum_core-3.6.0-*.whl` and get the full engine, while the wheel contains
 **no readable Python or C++ source** except a ~100-line public API (`quantum_core/__init__.py`, `_api.py`, `cli.py`, `__main__.py`).
 
 ## What goes in the wheel
@@ -21,7 +21,7 @@ Internal packages live under `quantum_core._impl.*` (namespaced), so names like 
 
 ```bash
 python -m pip install -U pip setuptools wheel cython pybind11 numpy psutil   # build tools
-python packaging/build_wheel.py --no-isolation --repair                      # -> dist_protected/my_quantum_core-3.2.0-cp312-cp312-manylinux_2_38_x86_64.whl
+python packaging/build_wheel.py --no-isolation --repair                      # -> dist_protected/my_quantum_core-3.6.0-cp312-cp312-manylinux_2_38_x86_64.whl
 python packaging/verify_wheel.py dist_protected/*.whl                        # clean-venv install + smoke test + "no source inside" checks
 # --repair (manylinux tag, bundles libgomp) needs: python -m pip install auditwheel patchelf
 ```
@@ -47,7 +47,7 @@ A wheel is platform-specific: the Linux wheel will not install on Windows. Build
 # one-time: install "Build Tools for Visual Studio" (Desktop development with C++), then:
 py -m pip install -U pip setuptools wheel cython pybind11 numpy psutil
 py packaging\build_wheel.py --no-isolation
-py packaging\verify_wheel.py dist_protected\my_quantum_core-3.2.0-*-win_amd64.whl
+py packaging\verify_wheel.py dist_protected\my_quantum_core-3.6.0-*-win_amd64.whl
 ```
 
 or let GitHub build all three platforms for you: `.github/workflows/build_wheels.yml` (cibuildwheel). **Not tested by the author:**

@@ -9,4 +9,6 @@ tests
 performance
 reports/performance
 reports/sensing
-audit.patch
+packaging
+.github
+*.whl

@@ -1,9 +1,23 @@
-
+# python
 __pycache__/
 *.pyc
 .pytest_cache/
 venv/
 .env
-*.dll
-*.pyd
+*.egg-info/
+
+# compiled / build artefacts (rebuilt by build_cpp.py or packaging/build_wheel.py)
 *.so
+*.pyd
+*.dll
+*.dylib
+*.whl
+*.failed
+.build_failed
+build/
+dist/
+dist_protected/
+wheelhouse/
+
+# local scratch
+audit.patch

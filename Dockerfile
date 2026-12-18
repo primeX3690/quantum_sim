@@ -17,7 +17,7 @@ RUN pip install --no-cache-dir "numpy>=1.24,<3" "psutil>=5.9"
 WORKDIR /opt/qsim
 COPY --from=builder /src /opt/qsim
 # Eigen headers are only needed to compile. `validate` writes result JSON inside the tree.
-RUN rm -rf eigen webapp api \
+RUN rm -rf third_party webapp api \
  && find . -name '*.so' -exec touch {} + \
  && chmod -R a+rwX validation reports \
  && printf '#!/bin/sh\nPYTHONPATH=/opt/qsim exec python -m public_api.quantum_core "$@"\n' > /usr/local/bin/qsim \

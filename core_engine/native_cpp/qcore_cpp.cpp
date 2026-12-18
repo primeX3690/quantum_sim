@@ -20,7 +20,7 @@
 #include "qcore_lindblad.hpp"
 
 #ifndef QCORE_VERSION
-#define QCORE_VERSION "3.4.0"
+#define QCORE_VERSION "3.6.0"
 #endif
 
 using namespace qcore;

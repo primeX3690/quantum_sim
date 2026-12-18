@@ -46,7 +46,7 @@ Verified: Linux x86-64, GCC 13, Python 3.12, 1 core. **Not tested:** Windows (MS
 
 ```bash
 pip install pybind11
-python build_cpp.py            # g++ -O3 -std=c++17 -fopenmp, Eigen is bundled in ./eigen; writes core_engine/native_cpp/_qcore_cpp*.so
+python build_cpp.py            # g++ -O3 -std=c++17 -fopenmp, Eigen is bundled in ./third_party/eigen; writes core_engine/native_cpp/_qcore_cpp*.so
 ```
 
 Compiled clean with `-Wall -Wextra`. **The v3.3 additions (stabilizer, damping, ZZ) were not run under AddressSanitizer/UBSan** - only the v3.2 code was (see above).

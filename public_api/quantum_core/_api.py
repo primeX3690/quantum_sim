@@ -1,5 +1,5 @@
 """Thin public wrapper. No algorithms live here: every call forwards to the compiled engine."""
-__version__ = "3.2.0"
+__version__ = "3.6.0"
 
 from quantum_core._impl.noise_channel.hardware_presets import CALIBRATION_STATEMENT
 
