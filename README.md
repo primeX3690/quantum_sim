@@ -6,6 +6,51 @@ A from-scratch quantum circuit simulator — statevector + matrix-product-state 
 
 ---
 
+## New in 3.7
+
+Two additive stacks, built **without touching any C++/CUDA kernel in `core_engine/native_cpp` or any existing algorithm/benchmark**
+(all of it is new Python on top of the existing engines). Details: [VERTICALS.md](VERTICALS.md), [QUANTUM_INTERNET.md](QUANTUM_INTERNET.md),
+[CHANGELOG_3.7.md](CHANGELOG_3.7.md), measured evidence in [QUANTUM_MEMORY_REPORT.md](QUANTUM_MEMORY_REPORT.md). Simulation / resource estimation only.
+
+**1. Commercial vertical packs (`verticals/`)**
+
+* **Banking & Financial Security Suite** (`verticals/banking/`)
+  * `crypto_risk_audit.py` -- Shor resource model for RSA / ECC (Gidney-Ekera and Roetteler gate counts, surface-code overhead calibrated to the published
+    RSA-2048 headline), Mosca / harvest-now-decrypt-later risk per asset, PQC migration plan (FIPS 203/204/205), decoy-BB84 QKD inter-branch link readiness
+    (trusted-node planning, key-demand coverage, failover simulation) and an RBI Q-SAFE / SAMA readiness matrix -> **Quantum-Safe Migration & QKD Link Readiness Report**.
+  * `portfolio_qaoa.py` -- cardinality-constrained portfolio selection with `algorithms/qaoa.py` and a quantum-inspired bifurcation solver vs classical baselines
+    (in-sample and out-of-sample Sharpe improvements) + credit-default risk by maximum-likelihood **amplitude estimation** vs Monte Carlo at equal oracle budget.
+* **Bio-Pharma & Drug Discovery Suite** (`verticals/biopharma/`)
+  * `drug_vqe.py` -- load `.xyz` geometries or JSON Hamiltonians, ligand-fragment binding energies (VQE vs exact vs HF), dissociation curves under realistic hardware
+    noise (Kraus models, `qcore_noise.hpp` path when built) with zero-noise extrapolation, hardware-profile sweep. Shipped caches run without PySCF.
+  * `protein_folding_qaoa.py` -- 2D HP lattice protein folding (turn encoding, DFS-verified) and rigid-ligand docking / virtual screening optimised with QAOA.
+* **REST**: `POST /api/v3/verticals/banking`, `POST /api/v3/verticals/biopharma` (also under `/v3/...`); **CLI**: `python -m verticals.run_demo` writes JSON + Markdown proof reports.
+
+**2. Quantum memory + quantum repeater / quantum internet stack**
+
+* `core_engine/quantum_memory.py` -- NV-diamond, trapped-ion / neutral-atom cavity and rare-earth AFC/EIT memory models: T1 (amplitude damping) and T2 / T2* (dephasing) by Kraus operators and
+  Lindblad evolution (`qcore_lindblad.hpp` / `qcore_noise.hpp` paths when built), `eta_write` / `eta_read`, dark counts, `N_modes` multiplexing, NV attempt-induced dephasing,
+  and a **surface-code-protected logical memory** (`algorithms/surface_code.py`) with a calibrated logical-error law.
+* `algorithms/quantum_repeater.py` -- fiber (0.2 dB/km) and LEO/MEO/GEO satellite channels (turbulence, beam wander, scintillation), heralded / DLCZ / satellite-pair link generation,
+  **BBPSSW and DEJMPS distillation** (closed form cross-checked by exact density-matrix simulation, F_in -> F_out > 0.98), **nested entanglement swapping** with BSM success, visibility,
+  classical-communication delay and memory cut-off `tau_cutoff`, BBM92 secret-key rate, PLOB bound.
+* `algorithms/quantum_internet_router.py` -- multi-node topologies (Delhi-Mumbai-Bengaluru backbone, satellite-to-ground), repeater planner, end-to-end key rate / fidelity /
+  latency / memory-coherence utilisation vs unassisted fiber and the PLOB bound.
+* **REST**: `POST /api/v3/quantum-memory/simulate`, `POST /api/v3/quantum-repeater/network`; **validation**: `python benchmarks/validate_quantum_memory.py` -> `QUANTUM_MEMORY_REPORT.md` + JSON.
+
+```bash
+python -m verticals.run_demo --profile quick                       # seconds; --profile standard for the full proof pack
+python benchmarks/validate_quantum_memory.py --quick               # analytic T1/T2, distillation, swapping, PLOB, QEC checks
+python -m algorithms.quantum_internet_router --src Delhi --dst Mumbai --memory trapped_ion_cavity_projected
+curl -X POST localhost:8000/api/v3/quantum-memory/simulate -H 'content-type: application/json' -d '{"platform":"rare_earth_afc"}'
+```
+
+Honest limits: the repeater results beating the PLOB bound over 600 - 1400 km use `trapped_ion_cavity_projected`, a **roadmap-level** parameter set (demonstrated-class ion nodes
+do not reach that distance in this model -- see the report); RBI Q-SAFE items are *recommendations under consultation*; HP folding and docking are toy lattice models; binding energies from
+tiny active spaces validate the pipeline, not drug affinities.
+
+---
+
 ## New in 3.6
 
 * **Multi-hop trusted-node QKD network simulator** (10-50+ nodes) with fiber / free-space loss models,
@@ -40,6 +85,8 @@ python -m public_api.quantum_core qkd-link --preset chandipur_trial
 - **QKD** — BB84 / decoy-state / B92 / E91, Cascade and LDPC reconciliation, privacy amplification, lossy fiber and free-space links, trusted-node network simulation
 - **VQE** — from-scratch variational quantum eigensolver (H2 ground-state energy, STO-3G)
 - **OpenQASM 2.0/3.0 parser** — run `.qasm` circuits directly
+- **Vertical solution packs** — banking (quantum-safe migration audit, QKD readiness, portfolio QAOA, credit amplitude estimation) and bio-pharma (VQE binding energies under noise, HP folding/docking); see *New in 3.7*
+- **Quantum memory & repeater network** — NV / ion / rare-earth memory models, BBPSSW/DEJMPS distillation, nested swapping, fiber + satellite links, PLOB-bound benchmarking
 - **REST API** (FastAPI) + web dashboard for interactive noise/circuit exploration
 - **Closed-source wheel packaging** — optional pipeline to ship a compiled, IP-protected distribution
 

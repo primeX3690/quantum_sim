@@ -1,6 +1,6 @@
-# Lab Validation Dossier - my_quantum_core v3.5.0
+# Lab Validation Dossier - my_quantum_core v3.7.0
 
-Generated 2026-12-13 00:50:33Z by `validation/make_validation_report.py` on **Intel(R) Xeon(R) Processor @ 2.10GHz** (1 logical core(s), 3.9 GB RAM), Python 3.12.3, NumPy 2.5.4, g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0.
+Generated 2026-12-20 18:59:39Z by `validation/make_validation_report.py` on **Intel(R) Xeon(R) Processor** (1 logical core(s), 3.9 GB RAM), Python 3.12.3, NumPy 2.5.4, g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0.
 
 **Result: 41 checks PASS, 0 FAIL, 1 NOT RUN** (lab + release checks) - plus the existing cross-checks, the test suite and the benchmark pass below. Everything in this document was produced by that single run; raw numbers are in `VALIDATION_DOSSIER.json`.
 
@@ -10,14 +10,14 @@ Generated 2026-12-13 00:50:33Z by `validation/make_validation_report.py` on **In
 
 | Host item | Value |
 |---|---|
-| CPU | Intel(R) Xeon(R) Processor @ 2.10GHz |
+| CPU | Intel(R) Xeon(R) Processor |
 | Cores | 1 logical, 1 physical |
 | RAM | 3.9 GiB |
-| OS | Ubuntu 24.04.5 LTS (kernel 6.18.44-fc-v1607) |
+| OS | Ubuntu 24.04.5 LTS (kernel 6.18.44-fc-v3140) |
 
 **Verified on this host (CPU / C++):** every check table below with status PASS. **Hardware-dependent, NOT verified:** execution on a real NVIDIA GPU, execution on a real QPU, and agreement of the noise presets with any live device.
 
-- C++ core: `C++ core loaded (OpenMP, 1 thread(s))` (version 3.4.0, features statevector, pauli, mps, noise, bb84, stabilizer, damping, crosstalk, fusion, lindblad)
+- C++ core: `C++ core loaded (OpenMP, 1 thread(s))` (version 3.7.0, features statevector, pauli, mps, noise, bb84, stabilizer, damping, crosstalk, fusion, lindblad)
 - CUDA backend: `unavailable (CuPy not installed)`; engine used for GPU-API calls here: **C++ core**
 
 SHA-256 of the files that produced these results:
@@ -26,7 +26,7 @@ SHA-256 of the files that produced these results:
 |---|---|
 | `core_engine/native_cpp/qcore_stabilizer.hpp` | `c1a00943eae78049...2dd07cb4` |
 | `core_engine/native_cpp/qcore_noise.hpp` | `0f95bae6a2350d32...86b58e0b` |
-| `core_engine/native_cpp/qcore_cpp.cpp` | `f62b1896d2320939...18edccb1` |
+| `core_engine/native_cpp/qcore_cpp.cpp` | `b29cc2a610675d52...f80d7d39` |
 | `core_engine/native_cuda/qcore_cuda.cu` | `bfe723f7fd3388ca...a3bfe324` |
 | `core_engine/cuda_backend.py` | `e87a08a582bf0400...7f708421` |
 | `core_engine/stabilizer.py` | `8bfc541e5646bbea...65b3977c` |
@@ -41,20 +41,20 @@ SHA-256 of the files that produced these results:
 | `noise_channel/hardware_presets.json` | `150849674ecaa177...1b6a1f5c` |
 | `noise_channel/cached_ibm_calibration.json` | `346355a08e079ad8...86bb85ec` |
 | `validation/lab_checks.py` | `ddd78e64824a4319...1c7de677` |
-| `validation/make_validation_report.py` | `e37a14e06e7393e3...71bf9647` |
+| `validation/make_validation_report.py` | `f399c4dae01973de...3886cba0` |
 | `validation/release_checks.py` | `7a6cd52b7cde80af...df49091d` |
 | `core_engine/native_cpp/qcore_fusion.hpp` | `6e70fa77da930841...4f835836` |
 | `core_engine/fusion.py` | `ad4a00f48c096dae...5b6f67bc` |
 | `sensing/signal_processor.py` | `1a5bf0afed03f7a6...2ce29c14` |
-| `public_api/quantum_core/cli.py` | `3c9d0595d0b71509...2d38a9d9` |
+| `public_api/quantum_core/cli.py` | `fa5a2a3d8f4f6d78...3b6f2a84` |
 | `public_api/quantum_core/runner.py` | `ce1435544ac710ca...aa0048e4` |
 
 ## 2. Pre-existing cross-checks (re-run)
 
 | Script | Result | Time |
 |---|---|---:|
-| `validation/reference_cross_check.py` | PASS (exit 0): wrote validation/results/reference_cross_check.json | 0.66 s |
-| `validation/algorithm_cross_check.py` | PASS (exit 0): 34/34 passed; wrote validation/results/algorithm_cross_check.json | 17.24 s |
+| `validation/reference_cross_check.py` | PASS (exit 0): wrote validation/results/reference_cross_check.json | 0.64 s |
+| `validation/algorithm_cross_check.py` | PASS (exit 0): 34/34 passed; wrote validation/results/algorithm_cross_check.json | 15.14 s |
 | `validation/external_reference_comparison.py` | PASS (exit 0): 4 sizes, all within the published bound | 0.0 s |
 
 External anchor (published MPS memory formula, Chatelain et al. 2024, arXiv:2602.10830 App. A):
@@ -76,12 +76,12 @@ QFT / VQE vs independent implementations: 34/34 checks.
 | A1 | Every tableau stabilizer generator has <P> = +1 on the dense statevector | 1.22e-15 max \|1-<P>\| | 0 | 1e-10 | **PASS** |
 | A2 | Sampled joint measurement distribution vs exact dense probabilities | 0.014 total-variation distance | 0 | 0.03 | **PASS** |
 | A3 | C++ tableau and independent NumPy tableau give bit-identical records (noise included) | 1  | 1 | 0 | **PASS** |
-| A4 | GHZ-100 prepare + full readout (1 shot) | 0.2238 ms | - | - | **PASS** |
+| A4 | GHZ-100 prepare + full readout (1 shot) | 0.1935 ms | - | - | **PASS** |
 
 - **A1** 40 random Clifford circuits (2-7 qubits, 50 gates), 167 generators, dense reference = core_engine statevector
 - **A2** 20000 shots each; statistical floor ~0.01
 - **A3** 300 shots, same SplitMix64 stream, 7 qubits, 80 random ops
-- **A4** best of 5; requirement: 100+ qubits in milliseconds - GHZ-256: 1.55 ms
+- **A4** best of 5; requirement: 100+ qubits in milliseconds - GHZ-256: 1.24 ms
 
 ## 4. Rotated surface code + decoders
 
@@ -216,19 +216,19 @@ QFT / VQE vs independent implementations: 34/34 checks.
 
 ## 13. Test suite
 
-`pytest tests` -> 356 passed, 1 skipped, 1 warning in 191.79s (0:03:11) (192.2 s, exit 0). Not run: tests/test_api_endpoints.py, tests/test_api_v3.py, tests/test_webapp.py (web stack, not part of the engine).
+`pytest tests` -> 432 passed, 1 warning in 167.73s (0:02:47) (168.3 s, exit 0). Not run: tests/test_api_endpoints.py, tests/test_api_v3.py, tests/test_webapp.py (web stack, not part of the engine).
 
 ## 14. Benchmarks (this machine only)
 
 | Benchmark | Median time |
 |---|---:|
-| stabilizer GHZ-100 prepare+readout, 1 shot | 0.24 ms |
-| stabilizer GHZ-256 prepare+readout, 1 shot | 1.47 ms |
-| stabilizer GHZ-1000 prepare+readout, 1 shot | 55.40 ms |
-| surface code d=3: 2000 shots x 3 rounds, sampling + MWPM decode (p=0.002) | 59.58 ms |
-| surface code d=5: 2000 shots x 5 rounds, sampling + MWPM decode (p=0.002) | 1.13 s |
-| CPU-fallback engine (C++ core), 18 qubits, 2880 gates, fusion=off | 2.00 s |
-| CPU-fallback engine (C++ core), 18 qubits, 2880 gates, fusion=on | 660.26 ms |
+| stabilizer GHZ-100 prepare+readout, 1 shot | 0.20 ms |
+| stabilizer GHZ-256 prepare+readout, 1 shot | 1.29 ms |
+| stabilizer GHZ-1000 prepare+readout, 1 shot | 49.07 ms |
+| surface code d=3: 2000 shots x 3 rounds, sampling + MWPM decode (p=0.002) | 53.14 ms |
+| surface code d=5: 2000 shots x 5 rounds, sampling + MWPM decode (p=0.002) | 986.86 ms |
+| CPU-fallback engine (C++ core), 18 qubits, 2880 gates, fusion=off | 1.96 s |
+| CPU-fallback engine (C++ core), 18 qubits, 2880 gates, fusion=on | 602.76 ms |
 
 Existing `benchmarks/performance_report.py --quick`: exit 0; full tables in `reports/performance/performance_report.md` (hardware-stamped).
 

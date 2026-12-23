@@ -1,11 +1,11 @@
 {
-  "version": "3.5.0",
+  "version": "3.7.0",
   "environment": {
-    "generated_utc": "2026-12-13 00:50:33Z",
+    "generated_utc": "2026-12-20 18:59:39Z",
     "python": "3.12.3",
     "numpy": "2.5.4",
-    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
-    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) Processor",
     "logical_cores": 1,
     "cpp_core": {
       "available": true,
@@ -23,7 +23,7 @@
         "fusion",
         "lindblad"
       ],
-      "version": "3.4.0"
+      "version": "3.7.0"
     },
     "cuda_backend": {
       "available": false,
@@ -34,15 +34,15 @@
       "engine_for_run_circuit": "C++ core"
     },
     "scipy (validation reference only)": "1.18.1",
-    "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
-    "os": "Ubuntu 24.04.5 LTS (kernel 6.18.44-fc-v1607)",
+    "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "os": "Ubuntu 24.04.5 LTS (kernel 6.18.44-fc-v3140)",
     "physical_cores": 1,
     "ram_gb": 3.9
   },
   "file_hashes": {
     "core_engine/native_cpp/qcore_stabilizer.hpp": "c1a00943eae78049ce373a30f79fb2779065d387b705adc32b594d4b2dd07cb4",
     "core_engine/native_cpp/qcore_noise.hpp": "0f95bae6a2350d32a233640262ba30dbbf8fa3208c7c194b2bb31ede86b58e0b",
-    "core_engine/native_cpp/qcore_cpp.cpp": "f62b1896d23209393cc6aa5a92f233ea80c1368ba783efb3a686c1c418edccb1",
+    "core_engine/native_cpp/qcore_cpp.cpp": "b29cc2a610675d52aa8b87f0a59b816b36f4e3ddf1a852c48872da7af80d7d39",
     "core_engine/native_cuda/qcore_cuda.cu": "bfe723f7fd3388ca2c8dbf7413fd40131a9121720a56dcebeebc93afa3bfe324",
     "core_engine/cuda_backend.py": "e87a08a582bf0400f192f41f4bdd3dfc2372c478727d16ee0274991b7f708421",
     "core_engine/stabilizer.py": "8bfc541e5646bbea95375349c3796be39eaa8368aadbfe14f2543bf865b3977c",
@@ -57,27 +57,27 @@
     "noise_channel/hardware_presets.json": "150849674ecaa177c8cdaeb615045496068c5eb8b68a938339236a941b6a1f5c",
     "noise_channel/cached_ibm_calibration.json": "346355a08e079ad8562c118a9468f41e481c0765bb6da4d49f178ad286bb85ec",
     "validation/lab_checks.py": "ddd78e64824a4319294dd0d9ea2f657503d0915f366ff86b5055bb7a1c7de677",
-    "validation/make_validation_report.py": "e37a14e06e7393e39bba374ef03b8e6f6511c11ae34ff3a0b7ef3eb571bf9647",
+    "validation/make_validation_report.py": "f399c4dae01973def02e57d8bf9872b255df4322aead704bc5c3ac1b3886cba0",
     "validation/release_checks.py": "7a6cd52b7cde80af260f836dd3f87874da357cfd770bfe9020c19831df49091d",
     "core_engine/native_cpp/qcore_fusion.hpp": "6e70fa77da930841d2bba69dc3587c4e81423e396126a4d0ad1a1b8e4f835836",
     "core_engine/fusion.py": "ad4a00f48c096daef9bbc497850768db52ece70f1f1de2a0af324ce05b6f67bc",
     "sensing/signal_processor.py": "1a5bf0afed03f7a64b738dbbf553261caaabaf274eb1a023b23e97c22ce29c14",
-    "public_api/quantum_core/cli.py": "3c9d0595d0b71509b430eee81ca0c1c99cfe32e11bd787b335beda9f2d38a9d9",
+    "public_api/quantum_core/cli.py": "fa5a2a3d8f4f6d78b5a9307c4284dd6a14284e2b92f7f4c9bce488713b6f2a84",
     "public_api/quantum_core/runner.py": "ce1435544ac710ca343dc139704c2e28d5f13eea1cd50c6e826b9a00aa0048e4"
   },
   "scripts": [
     {
       "script": "validation/reference_cross_check.py",
       "returncode": 0,
-      "seconds": 0.66,
-      "stdout_tail": "[PASS] Grover                                           4/4   worst amp err 3.33e-16\n[PASS] Grover (public run_grover output, 6-decimal rounding)   4/4   worst amp err 5.00e-07\n[PASS] Deutsch-Jozsa                                    3/3   worst amp err 1.55e-15\n------------------------------------------------------------------------\n78/78 checks passed (tolerance 1e-09); worst amplitude error (strict checks) 1.38e-13\nwrote /home/claude/w/validation/results/reference_cross_check.json",
+      "seconds": 0.64,
+      "stdout_tail": "[PASS] Grover                                           4/4   worst amp err 3.33e-16\n[PASS] Grover (public run_grover output, 6-decimal rounding)   4/4   worst amp err 5.00e-07\n[PASS] Deutsch-Jozsa                                    3/3   worst amp err 1.55e-15\n------------------------------------------------------------------------\n78/78 checks passed (tolerance 1e-09); worst amplitude error (strict checks) 1.38e-13\nwrote /home/claude/quantum_sim-main/validation/results/reference_cross_check.json",
       "stderr_tail": ""
     },
     {
       "script": "validation/algorithm_cross_check.py",
       "returncode": 0,
-      "seconds": 17.24,
-      "stdout_tail": "   ok  exact ground energy vs closed-form 2x2 block eigenvalue: err 2.22e-16\n   ok  energy_of(params) vs <psi|H|psi> matrix expectation (25 random params): err 3.33e-15\n   ok  from-scratch Adam+parameter-shift energy (5 seeds, worst) vs exact: err 1.34e-08\n   ok  from-scratch optimizer vs independent scipy BFGS on independent ansatz: err 2.36e-09\n   ok  electronic + nuclear repulsion (0.719969 Ha) vs published H2 total energy: err 5.32e-08\n34/34 passed; wrote /home/claude/w/validation/results/algorithm_cross_check.json",
+      "seconds": 15.14,
+      "stdout_tail": "   ok  exact ground energy vs closed-form 2x2 block eigenvalue: err 2.22e-16\n   ok  energy_of(params) vs <psi|H|psi> matrix expectation (25 random params): err 3.33e-15\n   ok  from-scratch Adam+parameter-shift energy (5 seeds, worst) vs exact: err 1.34e-08\n   ok  from-scratch optimizer vs independent scipy BFGS on independent ansatz: err 2.36e-09\n   ok  electronic + nuclear repulsion (0.719969 Ha) vs published H2 total energy: err 5.32e-08\n34/34 passed; wrote /home/claude/quantum_sim-main/validation/results/algorithm_cross_check.json",
       "stderr_tail": ""
     },
     {
@@ -149,13 +149,13 @@
     "worst_amp_error": 1.3802356332940307e-13,
     "worst_infidelity": 1.3800072196090696e-13,
     "tolerance": 1e-09,
-    "wall_seconds": 0.5486776969999596
+    "wall_seconds": 0.5351608649998525
   },
   "algorithm_cross_check_summary": {
     "title": "QFT and VQE vs independent implementations",
     "total_checks": 34,
     "passed": 34,
-    "wall_seconds": 17.106341886000052,
+    "wall_seconds": 15.002571606999936,
     "numpy_version": "2.5.4",
     "python_version": "3.12.3"
   },
@@ -201,12 +201,12 @@
       "section": "A. Stabilizer (Clifford tableau) simulator",
       "title": "GHZ-100 prepare + full readout (1 shot)",
       "status": "PASS",
-      "measured": 0.22379099993941054,
+      "measured": 0.19348299997545837,
       "reference": null,
       "tolerance": null,
       "unit": "ms",
       "how": "best of 5; requirement: 100+ qubits in milliseconds",
-      "note": "GHZ-256: 1.55 ms"
+      "note": "GHZ-256: 1.24 ms"
     },
     {
       "id": "B1",
@@ -679,8 +679,8 @@
   ],
   "pytest": {
     "returncode": 0,
-    "seconds": 192.2,
-    "summary": "356 passed, 1 skipped, 1 warning in 191.79s (0:03:11)",
+    "seconds": 168.3,
+    "summary": "432 passed, 1 warning in 167.73s (0:02:47)",
     "ignored": [
       "tests/test_api_endpoints.py",
       "tests/test_api_v3.py",
@@ -690,41 +690,41 @@
   "benchmarks_v33": [
     {
       "bench": "stabilizer GHZ-100 prepare+readout, 1 shot",
-      "seconds": 0.00023923499998090847
+      "seconds": 0.00019880299987562466
     },
     {
       "bench": "stabilizer GHZ-256 prepare+readout, 1 shot",
-      "seconds": 0.0014723869999215822
+      "seconds": 0.0012890069999684783
     },
     {
       "bench": "stabilizer GHZ-1000 prepare+readout, 1 shot",
-      "seconds": 0.05539609799996015
+      "seconds": 0.04906973299989659
     },
     {
       "bench": "surface code d=3: 2000 shots x 3 rounds, sampling + MWPM decode (p=0.002)",
-      "seconds": 0.059581478999916726
+      "seconds": 0.05313569200006896
     },
     {
       "bench": "surface code d=5: 2000 shots x 5 rounds, sampling + MWPM decode (p=0.002)",
-      "seconds": 1.1287211310000203
+      "seconds": 0.9868597740000951
     },
     {
       "bench": "CPU-fallback engine (C++ core), 18 qubits, 2880 gates, fusion=off",
-      "seconds": 2.0041529439999977
+      "seconds": 1.9575477590000219
     },
     {
       "bench": "CPU-fallback engine (C++ core), 18 qubits, 2880 gates, fusion=on",
-      "seconds": 0.6602552484999933
+      "seconds": 0.6027579730000525
     }
   ],
   "performance_report": {
     "script": "benchmarks/performance_report.py",
     "returncode": 0,
-    "seconds": 4.91,
-    "stdout_tail": "running bench_kernels ...\nwrote: /home/claude/w/reports/performance\n  chart: reports/performance/charts/demo13_mps_memory.png\n  chart: reports/performance/charts/demo13_demo18_times.png\n  chart: reports/performance/charts/dense_scaling.png\n  chart: reports/performance/charts/mps_complexity.png",
+    "seconds": 4.43,
+    "stdout_tail": "running bench_kernels ...\nwrote: /home/claude/quantum_sim-main/reports/performance\n  chart: reports/performance/charts/demo13_mps_memory.png\n  chart: reports/performance/charts/demo13_demo18_times.png\n  chart: reports/performance/charts/dense_scaling.png\n  chart: reports/performance/charts/mps_complexity.png",
     "stderr_tail": ""
   },
   "overall": "PASS",
   "failed": [],
-  "wall_seconds": 295.1
+  "wall_seconds": 259.5
 }

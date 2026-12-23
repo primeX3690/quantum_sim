@@ -26,7 +26,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 STAGE = os.path.join(ROOT, "build", "wheel_stage")
-PKGS = ["core_engine", "algorithms", "noise_channel", "utils", "api", "chemistry", "qasm"]
+PKGS = ["core_engine", "algorithms", "noise_channel", "utils", "api", "chemistry", "qasm", "verticals"]
 EXTRA_MODULES = {"cli.py": "cli.py"}                         # root module -> _impl/<name>
 SKIP_DIRS = {"__pycache__", "native_cuda", ".pytest_cache"}
 SKIP_SUFFIX = (".pyc", ".pyo", ".so", ".pyd", ".dll", ".dylib", ".failed", ".md", ".lock")

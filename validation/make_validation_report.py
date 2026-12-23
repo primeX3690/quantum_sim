@@ -212,7 +212,7 @@ import platform
 import subprocess
 import datetime
 
-DOSSIER_VERSION = "3.5.0"
+DOSSIER_VERSION = "3.7.0"
 KEY_FILES = [
     "core_engine/native_cpp/qcore_stabilizer.hpp", "core_engine/native_cpp/qcore_noise.hpp",
     "core_engine/native_cpp/qcore_cpp.cpp", "core_engine/native_cuda/qcore_cuda.cu", "core_engine/cuda_backend.py",

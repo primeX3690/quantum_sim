@@ -42,8 +42,9 @@ async def _validation_error(_request, exc):
         {"loc": [str(x) for x in e.get("loc", ())], "msg": e.get("msg", ""), "type": e.get("type", "")}
         for e in exc.errors()]})
 
-from api.v3 import router as _v3_router, jobs_router as _jobs_router, require_key  # noqa: E402
+from api.v3 import router as _v3_router, jobs_router as _jobs_router, compat_router as _v3_compat_router, require_key  # noqa: E402
 app.include_router(_v3_router)
+app.include_router(_v3_compat_router)       # same v3 routes under /api/v3 (verticals, quantum memory, quantum repeater)
 app.include_router(_jobs_router)
 
 
@@ -137,7 +138,8 @@ def root():
                           "/network/entanglement-swap", "/network/superdense-coding",
                           "/qml/train", "/dashboard", "/v3/status", "/v3/qasm/run", "/v3/noise/profiles",
                           "/v3/qkd/run", "/v3/qkd/curve", "/v3/qkd/mitm", "/v3/chemistry/vqe", "/v3/materials/dmrg",
-                          "/v3/optimize/qaoa", "/jobs/{id}"]}
+                          "/v3/optimize/qaoa", "/api/v3/verticals/banking", "/api/v3/verticals/biopharma",
+                          "/api/v3/quantum-memory/simulate", "/api/v3/quantum-repeater/network", "/jobs/{id}"]}
 
 
 @app.post("/optimize", dependencies=[Depends(require_key)])

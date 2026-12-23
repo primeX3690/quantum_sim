@@ -584,3 +584,228 @@ def optimize_qaoa(req: QAOARequest):
         from algorithms.qaoa import QAOA
         return QAOA(prob, p=req.p).run(seed=req.seed)
     return submit("qaoa", run)
+
+
+# ===========================================================================
+# Vertical solution packs and quantum-memory / quantum-repeater endpoints
+# (additive: nothing above this line was changed). Each route is served under /v3/... (like the rest of this
+# router) AND under /api/v3/... through `compat_router`, mounted by api/main.py.
+# ===========================================================================
+compat_router = APIRouter(prefix="/api/v3", dependencies=[Depends(require_key)], tags=["v3-verticals"])
+
+
+def _both(method: str, path: str):
+    """Register one handler on the /v3 router and on the /api/v3 compatibility router."""
+    def deco(fn):
+        getattr(router, method)(path)(fn)
+        getattr(compat_router, method)(path)(fn)
+        return fn
+    return deco
+
+
+class BankingRequest(BaseModel):
+    profile: str = Field(default="quick", pattern="^(quick|standard)$")
+    seed: int = Field(default=0, ge=0, le=10_000)
+    run_qaoa: bool = True
+    n_assets: int = Field(default=12, ge=6, le=14)
+    institution: Optional[str] = Field(default=None, max_length=120)
+    inventory: Optional[List[Dict[str, Any]]] = Field(default=None, max_length=200)
+    branch_links: Optional[List[Dict[str, Any]]] = Field(default=None, max_length=50)
+    include_markdown: bool = False
+    background: bool = False
+
+
+class BiopharmaRequest(BaseModel):
+    profile: str = Field(default="quick", pattern="^(quick|standard)$")
+    seed: int = Field(default=0, ge=0, le=10_000)
+    run_qaoa: bool = True
+    sequence: Optional[str] = Field(default=None, min_length=4, max_length=12, pattern="^[HPhp]+$")
+    noise_profile: str = Field(default="ionq_forte_enterprise", max_length=60)
+    include_markdown: bool = False
+    background: bool = False
+
+
+def _vertical_payload(runner, req, **kw):
+    data, md = runner(profile=req.profile, seed=req.seed, run_qaoa=req.run_qaoa, **kw)
+    out = {"data": data}
+    if req.include_markdown:
+        out["markdown"] = md
+    return out
+
+
+def _run_banking(req: BankingRequest):
+    from verticals.run_demo import run_banking
+    for a in (req.inventory or []):
+        for k in ("asset", "algorithm", "bits", "purpose", "shelf_life_years", "migration_years", "exposure", "criticality"):
+            if k not in a:
+                raise ValueError(f"inventory entry missing field {k!r}")
+    return _vertical_payload(run_banking, req, institution=req.institution, inventory=req.inventory, branch_links=req.branch_links, n_assets=req.n_assets)
+
+
+def _run_biopharma(req: BiopharmaRequest):
+    from verticals.run_demo import run_biopharma
+    from noise_channel.kraus import PRESETS
+    if req.noise_profile not in PRESETS and req.noise_profile not in ("ibm_like", "ionq_like"):
+        raise ValueError(f"unknown noise_profile; available: {sorted(PRESETS)}")
+    return _vertical_payload(run_biopharma, req, sequence=req.sequence.upper() if req.sequence else None, noise_profile=req.noise_profile)
+
+
+def _vertical_route(fn, req):
+    if req.profile == "standard" or req.background:
+        return submit("vertical", fn, req)                   # long-running: poll /jobs/{id}
+    try:
+        return clean(fn(req))
+    except (ValueError, KeyError, MemoryError, ImportError) as e:
+        _bad(e)
+
+
+@_both("get", "/verticals")
+def verticals_catalog():
+    return {"verticals": [
+        {"name": "banking", "endpoint": "/api/v3/verticals/banking", "modules": ["crypto_risk_audit", "portfolio_qaoa"],
+         "outputs": ["Quantum-Safe Migration & QKD Link Readiness Report", "Sharpe-ratio comparison", "credit-default amplitude estimation"]},
+        {"name": "biopharma", "endpoint": "/api/v3/verticals/biopharma", "modules": ["drug_vqe", "protein_folding_qaoa"],
+         "outputs": ["ligand-fragment binding energy", "noisy dissociation curves", "HP folding + docking screen"]}],
+        "profiles": {"quick": "synchronous, seconds", "standard": "returns a job id, poll /jobs/{id}"}, "cli": "python -m verticals.run_demo"}
+
+
+@_both("post", "/verticals/banking")
+def verticals_banking(req: BankingRequest):
+    return _vertical_route(_run_banking, req)
+
+
+@_both("post", "/verticals/biopharma")
+def verticals_biopharma(req: BiopharmaRequest):
+    return _vertical_route(_run_biopharma, req)
+
+
+# ---- quantum memory ---------------------------------------------------------------------------------------------------
+_MEM_OVERRIDES = {"t1_s", "t2_s", "t2_star_s", "eta_write", "eta_read", "dark_rate_hz", "read_window_s", "n_modes", "attempt_time_s", "beta",
+                  "p_gate_error", "attempt_dephasing", "emitter_fidelity"}
+
+
+class LogicalSpec(BaseModel):
+    distance: int = Field(default=5, ge=3, le=25)
+    cycle_time_s: float = Field(default=1e-3, gt=0, allow_inf_nan=False)
+    p_gate: float = Field(default=1e-3, ge=0, lt=0.5, allow_inf_nan=False)
+
+
+class QuantumMemoryRequest(BaseModel):
+    platform: str = Field(default="nv_diamond", max_length=40)
+    overrides: Dict[str, float] = Field(default_factory=dict)
+    times_s: Optional[List[float]] = Field(default=None, max_length=200)
+    mode: str = Field(default="echo", pattern="^(echo|free)$")
+    check_lindblad: bool = True
+    logical: Optional[LogicalSpec] = None
+
+
+def _memory_simulate(req: QuantumMemoryRequest):
+    from core_engine import quantum_memory as QM
+    bad = set(req.overrides) - _MEM_OVERRIDES
+    if bad:
+        raise ValueError(f"unsupported override(s) {sorted(bad)}; allowed: {sorted(_MEM_OVERRIDES)}")
+    ov = dict(req.overrides)
+    if "n_modes" in ov:
+        ov["n_modes"] = int(ov["n_modes"])
+    mem = QM.QuantumMemory(req.platform, **ov)
+    times = None
+    if req.times_s:
+        if any((not np.isfinite(t)) or t < 0 for t in req.times_s):
+            raise ValueError("times_s must be finite and >= 0")
+        times = sorted(req.times_s)
+    out = mem.simulate(times, req.mode, req.check_lindblad)
+    out["platforms_available"] = sorted(QM.PLATFORMS)
+    if req.logical:
+        lm = QM.LogicalMemory(req.platform, req.logical.distance, req.logical.cycle_time_s, req.logical.p_gate, **ov)
+        out["logical_memory"] = lm.summary()
+    return out
+
+
+@_both("get", "/quantum-memory/platforms")
+def quantum_memory_platforms():
+    from core_engine import quantum_memory as QM
+    return {"platforms": QM.platform_table()}
+
+
+@_both("post", "/quantum-memory/simulate")
+def quantum_memory_simulate(req: QuantumMemoryRequest):
+    try:
+        return clean(_memory_simulate(req))
+    except (ValueError, KeyError, TypeError) as e:
+        _bad(e)
+
+
+# ---- quantum repeater / quantum internet ---------------------------------------------------------------------------------
+class RepeaterRequest(BaseModel):
+    scenario: str = Field(default="fiber_route", pattern="^(fiber_route|chain|satellite|distillation|network)$")
+    memory: str = Field(default="trapped_ion_cavity_projected", max_length=40)
+    overrides: Dict[str, float] = Field(default_factory=dict)
+    src: str = Field(default="Mumbai", max_length=30)
+    dst: str = Field(default="Bengaluru", max_length=30)
+    total_km: float = Field(default=600.0, gt=0, le=5000, allow_inf_nan=False)
+    segments: int = Field(default=16, ge=1, le=64)
+    purification_rounds: int = Field(default=1, ge=0, le=4)
+    swap_purification_rounds: int = Field(default=1, ge=0, le=3)
+    tau_cutoff_s: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
+    protocol: str = Field(default="heralded", pattern="^(heralded|dlcz)$")
+    trials: int = Field(default=60, ge=10, le=400)
+    seed: int = Field(default=1, ge=0, le=10_000)
+    altitude_km: float = Field(default=500.0, ge=200, le=40000, allow_inf_nan=False)
+    f_in: float = Field(default=0.75, gt=0.5, lt=1.0, allow_inf_nan=False)
+    f_target: float = Field(default=0.98, gt=0.5, lt=1.0, allow_inf_nan=False)
+    distill_protocol: str = Field(default="dejmps", pattern="^(dejmps|bbpssw)$")
+    p_gate: float = Field(default=0.0, ge=0, le=0.1, allow_inf_nan=False)
+    p_meas: float = Field(default=0.0, ge=0, le=0.1, allow_inf_nan=False)
+    logical: Optional[LogicalSpec] = None
+    background: bool = False
+
+
+def _repeater_run(req: RepeaterRequest):
+    from algorithms import quantum_repeater as QR
+    from algorithms import quantum_internet_router as QI
+    from core_engine import quantum_memory as QM
+    bad = set(req.overrides) - _MEM_OVERRIDES
+    if bad:
+        raise ValueError(f"unsupported override(s) {sorted(bad)}")
+    ov = {k: (int(v) if k == "n_modes" else v) for k, v in req.overrides.items()}
+    mem = QM.QuantumMemory(req.memory, **ov)
+    logical = req.logical.model_dump() if req.logical else None
+    if req.scenario == "distillation":
+        return {"scenario": "distillation", **QR.distill(req.f_in, req.distill_protocol, None, req.f_target, req.p_gate, req.p_meas),
+                "comparison": {p: QR.distill(req.f_in, p, None, req.f_target, req.p_gate, req.p_meas) for p in ("bbpssw", "dejmps")}}
+    if req.scenario == "chain":
+        ch = QR.build_fiber_chain(req.total_km, req.segments, mem, req.protocol, req.purification_rounds, req.swap_purification_rounds,
+                                  tau_cutoff_s=req.tau_cutoff_s, logical=logical)
+        r = ch.simulate(req.trials, seed=req.seed)
+        base = QI.baseline_block(req.total_km)
+        r.update(baseline=base, exceeds_plob=bool(r["secret_key_rate_bps"] > base["plob_bound_bps_at_clock"] and r["secret_key_rate_bps"] > 0),
+                 analytic_estimate=ch.analytic(), links=ch.links[0].summary())
+        return {"scenario": "chain", "result": r}
+    if req.scenario == "satellite":
+        return QI.satellite_ground_scenario(req.src, req.dst, altitude_km=req.altitude_km, memory=mem, mc_trials=req.trials, seed=req.seed,
+                                            purification_rounds=req.purification_rounds)
+    topo = QI.india_backbone(extended=(req.scenario == "network"))
+    if req.scenario == "network":
+        return QI.network_report(topo, req.memory, mc_trials=min(req.trials, 40))
+    return QI.evaluate_route(topo, req.src, req.dst, mem, req.protocol, logical, mc_trials=req.trials, seed=req.seed)
+
+
+@_both("get", "/quantum-repeater/scenarios")
+def quantum_repeater_scenarios():
+    from algorithms import quantum_internet_router as QI
+    return {"scenarios": ["fiber_route", "chain", "satellite", "distillation", "network"], "cities": sorted(QI.CITIES),
+            "topology": QI.india_backbone().summary(), "note": "fiber lengths = great-circle x 1.25 route factor (assumption, not surveyed cable)"}
+
+
+@_both("post", "/quantum-repeater/network")
+def quantum_repeater_network(req: RepeaterRequest):
+    from algorithms import quantum_internet_router as QI
+    if req.scenario in ("fiber_route", "satellite") and (req.src not in QI.CITIES or req.dst not in QI.CITIES or req.src == req.dst):
+        _bad(f"src and dst must be two different cities from {sorted(QI.CITIES)}")
+    heavy = req.scenario in ("network", "fiber_route", "chain") and req.trials * max(req.segments, 8) > 2000
+    if req.background or req.scenario == "network" or heavy:
+        return submit("quantum_repeater", _repeater_run, req)
+    try:
+        return clean(_repeater_run(req))
+    except (ValueError, KeyError, RuntimeError, MemoryError) as e:
+        _bad(e)

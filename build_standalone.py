@@ -16,9 +16,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PACKAGES = ("public_api", "core_engine", "noise_channel", "qasm", "sensing", "algorithms", "chemistry",
-            "validation", "benchmarks", "utils", "hardware_validation")
+            "verticals", "validation", "benchmarks", "utils", "hardware_validation")
 TOP_FILES = ("build_cpp.py",)
-SKIP_MODULES = {"qiskit", "qiskit_aer", "qiskit_ibm_runtime", "cirq", "pennylane", "qutip", "stim", "scipy",
+SKIP_MODULES = {"qiskit", "qiskit_aer", "qiskit_ibm_runtime", "cirq", "pennylane", "qutip", "stim",
                 "matplotlib", "pytest", "fastapi", "uvicorn", "httpx", "pydantic", "cupy", "tkinter", "starlette"}
 
 ENTRY = r'''

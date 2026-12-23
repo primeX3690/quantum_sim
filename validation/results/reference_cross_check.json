@@ -3,14 +3,14 @@
     "title": "my_quantum_core vs independent NumPy reference",
     "reference": "textbook full-unitary NumPy simulator (validation/reference_cross_check.py)",
     "is_qiskit_comparison": false,
-    "numpy_version": "2.5.5",
+    "numpy_version": "2.5.4",
     "python_version": "3.12.3",
     "total_checks": 78,
     "passed": 78,
     "worst_amp_error": 1.3802356332940307e-13,
     "worst_infidelity": 1.3800072196090696e-13,
     "tolerance": 1e-09,
-    "wall_seconds": 0.565669899999989
+    "wall_seconds": 0.5351608649998525
   },
   "rows": [
     {
@@ -22,7 +22,7 @@
       "max_amp_error": 0.0,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.012312230000020463
+      "seconds": 0.011901012999942395
     },
     {
       "category": "Entangled states",
@@ -33,7 +33,7 @@
       "max_amp_error": 0.0,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0002848599999651924
+      "seconds": 0.0002970759999243455
     },
     {
       "category": "Entangled states",
@@ -44,7 +44,7 @@
       "max_amp_error": 0.0,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.00027687100009643473
+      "seconds": 0.00022625500014328281
     },
     {
       "category": "Entangled states",
@@ -55,7 +55,7 @@
       "max_amp_error": 0.0,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0002797289999989516
+      "seconds": 0.000270301999989897
     },
     {
       "category": "Entangled states",
@@ -66,7 +66,7 @@
       "max_amp_error": 0.0,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0003377890000137995
+      "seconds": 0.00035305300002619333
     },
     {
       "category": "Entangled states",
@@ -77,7 +77,7 @@
       "max_amp_error": 0.0,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.00031287000001611887
+      "seconds": 0.0005930869999701827
     },
     {
       "category": "Entangled states",
@@ -88,7 +88,7 @@
       "max_amp_error": 1.1102230246251565e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0008843389999810825
+      "seconds": 0.0012222319999182218
     },
     {
       "category": "Entangled states",
@@ -99,7 +99,7 @@
       "max_amp_error": 1.1102230246251565e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0001139400000056412
+      "seconds": 0.00014960599992264179
     },
     {
       "category": "Entangled states",
@@ -110,7 +110,7 @@
       "max_amp_error": 1.1102230246251565e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.00013628600004267355
+      "seconds": 9.901999987960153e-05
     },
     {
       "category": "Entangled states",
@@ -121,7 +121,7 @@
       "max_amp_error": 1.1102230246251565e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.00012426399996456894
+      "seconds": 0.0001180579999982001
     },
     {
       "category": "Entangled states",
@@ -132,7 +132,7 @@
       "max_amp_error": 1.1102230246251565e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0001542159999416981
+      "seconds": 0.00013501400007953634
     },
     {
       "category": "Entangled states",
@@ -143,7 +143,7 @@
       "max_amp_error": 1.1102230246251565e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.00026567600002636027
+      "seconds": 0.00038773300002503674
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -154,7 +154,7 @@
       "max_amp_error": 4.847302891456678e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.002495290000069872
+      "seconds": 0.002455887999985862
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -165,7 +165,7 @@
       "max_amp_error": 8.352725060819544e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0024771719999989728
+      "seconds": 0.0019884189998720103
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -176,7 +176,7 @@
       "max_amp_error": 8.617648093045562e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.002378830999987258
+      "seconds": 0.002090114000111498
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -187,7 +187,7 @@
       "max_amp_error": 4.335559509131367e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0023110890000452855
+      "seconds": 0.0019448769999144133
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -198,7 +198,7 @@
       "max_amp_error": 7.447602459741819e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0020223080000505433
+      "seconds": 0.0019771710001350584
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -209,7 +209,7 @@
       "max_amp_error": 6.162737906427328e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0019245950001050005
+      "seconds": 0.0018037059999187477
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -220,7 +220,7 @@
       "max_amp_error": 5.010558904084739e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0024122099999885904
+      "seconds": 0.001943706000020029
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -231,7 +231,7 @@
       "max_amp_error": 7.771870938251914e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0020693829999345326
+      "seconds": 0.0019532290000370267
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -242,7 +242,7 @@
       "max_amp_error": 9.710485573708405e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.001989728000012292
+      "seconds": 0.0018135800000891322
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -253,7 +253,7 @@
       "max_amp_error": 5.302695275805846e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0019958520000500357
+      "seconds": 0.0016779090001364239
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -264,7 +264,7 @@
       "max_amp_error": 1.2815744444133687e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0018038389999901483
+      "seconds": 0.0017131970000718866
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -275,7 +275,7 @@
       "max_amp_error": 3.043636481661797e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0020793790000652734
+      "seconds": 0.0017247860000679793
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -286,7 +286,7 @@
       "max_amp_error": 6.031651237387228e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0021122000000559638
+      "seconds": 0.001872140999921612
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -297,7 +297,7 @@
       "max_amp_error": 3.2368285245694683e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0027589350000880586
+      "seconds": 0.002028045000088241
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -308,7 +308,7 @@
       "max_amp_error": 4.460365043975677e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0020427179999842338
+      "seconds": 0.0019427699999141623
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -319,7 +319,7 @@
       "max_amp_error": 1.1188630228279524e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0021808730000429932
+      "seconds": 0.0018450420000135637
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -330,7 +330,7 @@
       "max_amp_error": 9.473559806558736e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.002140032999932373
+      "seconds": 0.0017627120000724972
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -341,7 +341,7 @@
       "max_amp_error": 4.652682298944613e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0018408329999601847
+      "seconds": 0.0016608339999493182
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -352,7 +352,7 @@
       "max_amp_error": 7.894497640785699e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0018938020000405231
+      "seconds": 0.0019015420000414451
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -363,7 +363,7 @@
       "max_amp_error": 4.941739743737032e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0018921470000350382
+      "seconds": 0.0017886020000332792
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -374,7 +374,7 @@
       "max_amp_error": 1.167055121521967e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0011297229999627234
+      "seconds": 0.0012386849998620164
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -385,7 +385,7 @@
       "max_amp_error": 1.5313432992918009e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0009164580000060596
+      "seconds": 0.0009105480000926036
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -396,7 +396,7 @@
       "max_amp_error": 1.8941146873019997e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0011037909999913609
+      "seconds": 0.000973489999978483
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -407,7 +407,7 @@
       "max_amp_error": 9.437916079723831e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0012438150000662063
+      "seconds": 0.0011745849999442726
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -418,7 +418,7 @@
       "max_amp_error": 3.901565486147381e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0021863370000119176
+      "seconds": 0.0019529099999999744
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -429,7 +429,7 @@
       "max_amp_error": 1.7924103242602897e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0016411990000051446
+      "seconds": 0.001565031999916755
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -440,7 +440,7 @@
       "max_amp_error": 1.3732700395566711e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0010742800000116404
+      "seconds": 0.0011006690001522657
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -451,7 +451,7 @@
       "max_amp_error": 2.135556627277529e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0008635509999521673
+      "seconds": 0.0007531910000579956
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -462,7 +462,7 @@
       "max_amp_error": 1.3554841079649082e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.001276762999964376
+      "seconds": 0.001116283999863299
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -473,7 +473,7 @@
       "max_amp_error": 6.455782214150333e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0011550230000239026
+      "seconds": 0.0011001760001363436
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -484,7 +484,7 @@
       "max_amp_error": 1.3267629664600734e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0012432959999841842
+      "seconds": 0.00127793899991957
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -495,7 +495,7 @@
       "max_amp_error": 1.9389211565826713e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0011345140000003084
+      "seconds": 0.0010190959999363258
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -506,7 +506,7 @@
       "max_amp_error": 1.4812222630807097e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0015391619999718387
+      "seconds": 0.001240369000015562
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -517,7 +517,7 @@
       "max_amp_error": 1.072457627502391e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0014846649999071815
+      "seconds": 0.0012445190000107687
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -528,7 +528,7 @@
       "max_amp_error": 2.2983560758649454e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0011119819999976244
+      "seconds": 0.0010370259999490372
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -539,7 +539,7 @@
       "max_amp_error": 1.60892586474669e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0010532690000673028
+      "seconds": 0.0010312509998584574
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -550,7 +550,7 @@
       "max_amp_error": 2.670635947307167e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0013284589999784657
+      "seconds": 0.0010007630000927747
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -561,7 +561,7 @@
       "max_amp_error": 1.827038567699261e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.001611657000012201
+      "seconds": 0.0012908169999263919
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -572,7 +572,7 @@
       "max_amp_error": 1.790180836524724e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0008680890000505315
+      "seconds": 0.0008123400000386027
     },
     {
       "category": "Random circuits (all gates, non-adjacent)",
@@ -583,7 +583,7 @@
       "max_amp_error": 1.3334236103572998e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.000928427999951964
+      "seconds": 0.0008403560000260768
     },
     {
       "category": "Toffoli (ccx)",
@@ -605,7 +605,7 @@
       "max_amp_error": 3.1401849173675503e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.002441627000052904
+      "seconds": 0.003455933999930494
     },
     {
       "category": "QFT",
@@ -616,7 +616,7 @@
       "max_amp_error": 2.237726045655905e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.002441627000052904
+      "seconds": 0.003455933999930494
     },
     {
       "category": "QFT",
@@ -627,7 +627,7 @@
       "max_amp_error": 1.8327088756841167e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0014437520000001314
+      "seconds": 0.0012382180000258813
     },
     {
       "category": "QFT",
@@ -638,7 +638,7 @@
       "max_amp_error": 2.2887833992611187e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0014437520000001314
+      "seconds": 0.0012382180000258813
     },
     {
       "category": "QFT",
@@ -649,7 +649,7 @@
       "max_amp_error": 3.1071372073380243e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.002535210000019106
+      "seconds": 0.0017038969999703113
     },
     {
       "category": "QFT",
@@ -660,7 +660,7 @@
       "max_amp_error": 2.3714374201337736e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.002535210000019106
+      "seconds": 0.0017038969999703113
     },
     {
       "category": "QFT",
@@ -671,7 +671,7 @@
       "max_amp_error": 5.03318111302305e-15,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0027715899999520843
+      "seconds": 0.0022036650000245572
     },
     {
       "category": "QFT",
@@ -682,7 +682,7 @@
       "max_amp_error": 2.9079264368403837e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0027715899999520843
+      "seconds": 0.0022036650000245572
     },
     {
       "category": "QFT",
@@ -693,7 +693,7 @@
       "max_amp_error": 2.4608303713781717e-14,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0037811529999771665
+      "seconds": 0.003032598000118014
     },
     {
       "category": "QFT",
@@ -704,7 +704,7 @@
       "max_amp_error": 2.0014830212433607e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.0037811529999771665
+      "seconds": 0.003032598000118014
     },
     {
       "category": "QFT",
@@ -715,7 +715,7 @@
       "max_amp_error": 2.3592912744550926e-14,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.004773334999981671
+      "seconds": 0.004175187999862828
     },
     {
       "category": "QFT",
@@ -726,7 +726,7 @@
       "max_amp_error": 1.962615573354719e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.004773334999981671
+      "seconds": 0.004175187999862828
     },
     {
       "category": "QFT",
@@ -737,7 +737,7 @@
       "max_amp_error": 1.3802356332940307e-13,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.005754907000095955
+      "seconds": 0.005448910000040996
     },
     {
       "category": "QFT",
@@ -748,7 +748,7 @@
       "max_amp_error": 1.8619006149354548e-16,
       "tolerance": 1e-09,
       "passed": true,
-      "seconds": 0.005754907000095955
+      "seconds": 0.005448910000040996
     },
     {
       "category": "Grover",

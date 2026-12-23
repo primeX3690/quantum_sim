@@ -1,0 +1,80 @@
+{
+  "model": "p_L(d, p) = A (p/p_th)^((d+1)/2) per QEC round",
+  "A": 0.015890188859115542,
+  "p_th": 0.00939963415126739,
+  "points": [
+    {
+      "d": 3,
+      "p": 0.002,
+      "rounds": 3,
+      "shots": 2500,
+      "logical_errors": 7,
+      "P_logical": 0.0028,
+      "p_round": 0.0009350809961215512
+    },
+    {
+      "d": 3,
+      "p": 0.003,
+      "rounds": 3,
+      "shots": 2500,
+      "logical_errors": 12,
+      "P_logical": 0.0048,
+      "p_round": 0.0016051474826689338
+    },
+    {
+      "d": 3,
+      "p": 0.004,
+      "rounds": 3,
+      "shots": 2500,
+      "logical_errors": 20,
+      "P_logical": 0.008,
+      "p_round": 0.002681016673140968
+    },
+    {
+      "d": 3,
+      "p": 0.006,
+      "rounds": 3,
+      "shots": 2500,
+      "logical_errors": 40,
+      "P_logical": 0.016,
+      "p_round": 0.005391255675129936
+    },
+    {
+      "d": 5,
+      "p": 0.002,
+      "rounds": 5,
+      "shots": 2500,
+      "logical_errors": 2,
+      "P_logical": 0.0008,
+      "p_round": 0.00016010249841424962
+    },
+    {
+      "d": 5,
+      "p": 0.003,
+      "rounds": 5,
+      "shots": 2500,
+      "logical_errors": 5,
+      "P_logical": 0.002,
+      "p_round": 0.0004006415403139396
+    },
+    {
+      "d": 5,
+      "p": 0.004,
+      "rounds": 5,
+      "shots": 2500,
+      "logical_errors": 17,
+      "P_logical": 0.0068,
+      "p_round": 0.0013674593516811995
+    },
+    {
+      "d": 5,
+      "p": 0.006,
+      "rounds": 5,
+      "shots": 2500,
+      "logical_errors": 56,
+      "P_logical": 0.0224,
+      "p_round": 0.0045625096332582715
+    }
+  ],
+  "source": "algorithms/surface_code.py circuit-level depolarising noise, MWPM decoder"
+}

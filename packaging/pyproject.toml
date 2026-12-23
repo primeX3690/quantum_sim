@@ -6,13 +6,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "my-quantum-core"
-version = "3.6.0"
+version = "3.7.0"
 description = "Zero-SDK quantum circuit simulator (statevector + MPS + noise + QKD + VQE), compiled distribution"
 readme = "README_WHEEL.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE.txt" }
 authors = [{ name = "Raghavendra Pratap Singh" }]
-dependencies = ["numpy>=1.23", "psutil"]
+dependencies = ["numpy>=1.23", "scipy", "psutil"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: C++",
@@ -22,6 +22,7 @@ classifiers = [
 
 [project.optional-dependencies]
 api = ["fastapi", "uvicorn"]
+chem = ["pyscf"]
 
 [project.scripts]
 quantum-core = "quantum_core.cli:main"

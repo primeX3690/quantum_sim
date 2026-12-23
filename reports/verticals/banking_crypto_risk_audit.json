@@ -1,0 +1,1235 @@
+{
+  "report": "Quantum-Safe Migration & QKD Inter-Branch Link Readiness Report",
+  "institution": "Sample Bank (illustrative inventory)",
+  "generated_utc": "2026-12-20T19:06:27Z",
+  "disclaimer": "These results come from a classical simulation of quantum algorithms and from published resource-estimation models. They are decision-support evidence for a pilot, not a certification, not investment/medical/legal advice and not a claim of quantum advantage on production data.",
+  "calibration": {
+    "overhead_factor": 1.795283660563277,
+    "toffoli_time_factor": 1.067,
+    "surface_code": "p_L = 0.1 (p/0.01)^((d+1)/2)",
+    "references": [
+      {
+        "claim": "RSA-2048 in ~8 hours with ~20 million noisy qubits (p=1e-3, 1 us cycle)",
+        "source": "Gidney & Ekera, Quantum 5, 433 (2021)"
+      },
+      {
+        "claim": "RSA-2048 in under a week with fewer than 1 million noisy qubits (improved arithmetic and yoked surface codes)",
+        "source": "Gidney, 'How to factor 2048 bit RSA integers with less than a million noisy qubits' (2025)"
+      },
+      {
+        "claim": "ECDLP on a 256-bit curve: ~2330 logical qubits and ~1.3e11 Toffoli gates",
+        "source": "Roetteler et al., ASIACRYPT 2017"
+      }
+    ]
+  },
+  "shor_resources": [
+    {
+      "kind": "rsa",
+      "bits": 2048,
+      "logical_qubits": 6189,
+      "toffoli_gates": 2624225017.856,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 29,
+      "physical_qubits": 20000000.0,
+      "runtime_hours": 7.777911372367645,
+      "runtime_days": 0.3240796405153185
+    },
+    {
+      "kind": "rsa",
+      "bits": 3072,
+      "logical_qubits": 9287,
+      "toffoli_gates": 8865238767.747694,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 29,
+      "physical_qubits": 30011614.08009374,
+      "runtime_hours": 26.27558268107441,
+      "runtime_days": 1.0948159450447672
+    },
+    {
+      "kind": "rsa",
+      "bits": 4096,
+      "logical_qubits": 12386,
+      "toffoli_gates": 21028159881.216,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 31,
+      "physical_qubits": 45541230.972865656,
+      "runtime_hours": 62.3251294257152,
+      "runtime_days": 2.596880392738133
+    },
+    {
+      "kind": "ecc",
+      "bits": 256,
+      "logical_qubits": 2330,
+      "toffoli_gates": 128748355584.0,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 31,
+      "physical_qubits": 8566806.382822268,
+      "runtime_hours": 381.59582057813327,
+      "runtime_days": 15.899825857422218
+    },
+    {
+      "kind": "ecc",
+      "bits": 384,
+      "logical_qubits": 3484,
+      "toffoli_gates": 449364531942.46643,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 33,
+      "physical_qubits": 14461024.24810648,
+      "runtime_hours": 1331.8665432850323,
+      "runtime_days": 55.49443930354301
+    },
+    {
+      "kind": "ecc",
+      "bits": 521,
+      "logical_qubits": 4719,
+      "toffoli_gates": 1150212175542.8276,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 33,
+      "physical_qubits": 19587133.589786015,
+      "runtime_hours": 3409.101086956103,
+      "runtime_days": 142.04587862317095
+    },
+    {
+      "kind": "rsa",
+      "bits": 2048,
+      "logical_qubits": 6189,
+      "toffoli_gates": 2624225017.856,
+      "p_phys": 0.001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 27,
+      "physical_qubits": 17422222.222222224,
+      "runtime_hours": 7.777911372367645,
+      "runtime_days": 0.3240796405153185
+    },
+    {
+      "kind": "rsa",
+      "bits": 3072,
+      "logical_qubits": 9287,
+      "toffoli_gates": 8865238767.747694,
+      "p_phys": 0.001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 27,
+      "physical_qubits": 26143450.487548325,
+      "runtime_hours": 26.27558268107441,
+      "runtime_days": 1.0948159450447672
+    },
+    {
+      "kind": "rsa",
+      "bits": 4096,
+      "logical_qubits": 12386,
+      "toffoli_gates": 21028159881.216,
+      "p_phys": 0.001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 29,
+      "physical_qubits": 40026472.53474521,
+      "runtime_hours": 62.3251294257152,
+      "runtime_days": 2.596880392738133
+    },
+    {
+      "kind": "ecc",
+      "bits": 256,
+      "logical_qubits": 2330,
+      "toffoli_gates": 128748355584.0,
+      "p_phys": 0.001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 29,
+      "physical_qubits": 7529419.672402384,
+      "runtime_hours": 381.59582057813327,
+      "runtime_days": 15.899825857422218
+    },
+    {
+      "kind": "ecc",
+      "bits": 384,
+      "logical_qubits": 3484,
+      "toffoli_gates": 449364531942.46643,
+      "p_phys": 0.001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 31,
+      "physical_qubits": 12809765.423928231,
+      "runtime_hours": 1331.8665432850323,
+      "runtime_days": 55.49443930354301
+    },
+    {
+      "kind": "ecc",
+      "bits": 521,
+      "logical_qubits": 4719,
+      "toffoli_gates": 1150212175542.8276,
+      "p_phys": 0.001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 31,
+      "physical_qubits": 17350540.48091772,
+      "runtime_hours": 3409.101086956103,
+      "runtime_days": 142.04587862317095
+    },
+    {
+      "kind": "rsa",
+      "bits": 2048,
+      "logical_qubits": 6189,
+      "toffoli_gates": 2624225017.856,
+      "p_phys": 0.0001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 15,
+      "physical_qubits": 5688888.888888889,
+      "runtime_hours": 7.777911372367645,
+      "runtime_days": 0.3240796405153185
+    },
+    {
+      "kind": "rsa",
+      "bits": 3072,
+      "logical_qubits": 9287,
+      "toffoli_gates": 8865238767.747694,
+      "p_phys": 0.0001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 15,
+      "physical_qubits": 8536636.893893331,
+      "runtime_hours": 26.27558268107441,
+      "runtime_days": 1.0948159450447672
+    },
+    {
+      "kind": "rsa",
+      "bits": 4096,
+      "logical_qubits": 12386,
+      "toffoli_gates": 21028159881.216,
+      "p_phys": 0.0001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 15,
+      "physical_qubits": 11385307.743216414,
+      "runtime_hours": 62.3251294257152,
+      "runtime_days": 2.596880392738133
+    },
+    {
+      "kind": "ecc",
+      "bits": 256,
+      "logical_qubits": 2330,
+      "toffoli_gates": 128748355584.0,
+      "p_phys": 0.0001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 15,
+      "physical_qubits": 2141701.595705567,
+      "runtime_hours": 381.59582057813327,
+      "runtime_days": 15.899825857422218
+    },
+    {
+      "kind": "ecc",
+      "bits": 384,
+      "logical_qubits": 3484,
+      "toffoli_gates": 449364531942.46643,
+      "p_phys": 0.0001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 17,
+      "physical_qubits": 4053089.841164792,
+      "runtime_hours": 1331.8665432850323,
+      "runtime_days": 55.49443930354301
+    },
+    {
+      "kind": "ecc",
+      "bits": 521,
+      "logical_qubits": 4719,
+      "toffoli_gates": 1150212175542.8276,
+      "p_phys": 0.0001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 17,
+      "physical_qubits": 5489819.449040371,
+      "runtime_hours": 3409.101086956103,
+      "runtime_days": 142.04587862317095
+    },
+    {
+      "kind": "rsa",
+      "bits": 2048,
+      "logical_qubits": 6189,
+      "toffoli_gates": 2624225017.856,
+      "p_phys": 0.0001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 13,
+      "physical_qubits": 4355555.555555556,
+      "runtime_hours": 7.777911372367645,
+      "runtime_days": 0.3240796405153185
+    },
+    {
+      "kind": "rsa",
+      "bits": 3072,
+      "logical_qubits": 9287,
+      "toffoli_gates": 8865238767.747694,
+      "p_phys": 0.0001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 13,
+      "physical_qubits": 6535862.621887081,
+      "runtime_hours": 26.27558268107441,
+      "runtime_days": 1.0948159450447672
+    },
+    {
+      "kind": "rsa",
+      "bits": 4096,
+      "logical_qubits": 12386,
+      "toffoli_gates": 21028159881.216,
+      "p_phys": 0.0001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 15,
+      "physical_qubits": 11385307.743216414,
+      "runtime_hours": 62.3251294257152,
+      "runtime_days": 2.596880392738133
+    },
+    {
+      "kind": "ecc",
+      "bits": 256,
+      "logical_qubits": 2330,
+      "toffoli_gates": 128748355584.0,
+      "p_phys": 0.0001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 15,
+      "physical_qubits": 2141701.595705567,
+      "runtime_hours": 381.59582057813327,
+      "runtime_days": 15.899825857422218
+    },
+    {
+      "kind": "ecc",
+      "bits": 384,
+      "logical_qubits": 3484,
+      "toffoli_gates": 449364531942.46643,
+      "p_phys": 0.0001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 15,
+      "physical_qubits": 3202441.3559820578,
+      "runtime_hours": 1331.8665432850323,
+      "runtime_days": 55.49443930354301
+    },
+    {
+      "kind": "ecc",
+      "bits": 521,
+      "logical_qubits": 4719,
+      "toffoli_gates": 1150212175542.8276,
+      "p_phys": 0.0001,
+      "cycle_time_us": 10.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 15,
+      "physical_qubits": 4337635.12022943,
+      "runtime_hours": 3409.101086956103,
+      "runtime_days": 142.04587862317095
+    }
+  ],
+  "shor_baseline": [
+    {
+      "kind": "rsa",
+      "bits": 2048,
+      "logical_qubits": 6189,
+      "toffoli_gates": 2624225017.856,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 29,
+      "physical_qubits": 20000000.0,
+      "runtime_hours": 7.777911372367645,
+      "runtime_days": 0.3240796405153185
+    },
+    {
+      "kind": "rsa",
+      "bits": 3072,
+      "logical_qubits": 9287,
+      "toffoli_gates": 8865238767.747694,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 29,
+      "physical_qubits": 30011614.08009374,
+      "runtime_hours": 26.27558268107441,
+      "runtime_days": 1.0948159450447672
+    },
+    {
+      "kind": "rsa",
+      "bits": 4096,
+      "logical_qubits": 12386,
+      "toffoli_gates": 21028159881.216,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Gidney & Ekera 2021 (windowed arithmetic, 3n + 0.002 n lg n logical qubits)",
+      "code_distance": 31,
+      "physical_qubits": 45541230.972865656,
+      "runtime_hours": 62.3251294257152,
+      "runtime_days": 2.596880392738133
+    },
+    {
+      "kind": "ecc",
+      "bits": 256,
+      "logical_qubits": 2330,
+      "toffoli_gates": 128748355584.0,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 31,
+      "physical_qubits": 8566806.382822268,
+      "runtime_hours": 381.59582057813327,
+      "runtime_days": 15.899825857422218
+    },
+    {
+      "kind": "ecc",
+      "bits": 384,
+      "logical_qubits": 3484,
+      "toffoli_gates": 449364531942.46643,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 33,
+      "physical_qubits": 14461024.24810648,
+      "runtime_hours": 1331.8665432850323,
+      "runtime_days": 55.49443930354301
+    },
+    {
+      "kind": "ecc",
+      "bits": 521,
+      "logical_qubits": 4719,
+      "toffoli_gates": 1150212175542.8276,
+      "p_phys": 0.001,
+      "cycle_time_us": 1.0,
+      "reaction_time_us": 10.0,
+      "model": "Roetteler, Naehrig, Svore, Lauter 2017 (ECDLP over n-bit prime fields)",
+      "code_distance": 33,
+      "physical_qubits": 19587133.589786015,
+      "runtime_hours": 3409.101086956103,
+      "runtime_days": 142.04587862317095
+    }
+  ],
+  "risk": {
+    "current_year": 2026,
+    "scenarios": {
+      "aggressive": 2030,
+      "central": 2035,
+      "conservative": 2040
+    },
+    "assets": [
+      {
+        "asset": "Root and issuing CA of internal PKI",
+        "algorithm": "RSA",
+        "bits": 4096,
+        "purpose": "signature",
+        "shelf_life_years": 20,
+        "migration_years": 4,
+        "exposure": "internal",
+        "criticality": 5,
+        "quantum_status": "BROKEN_BY_SHOR",
+        "effective_pq_security_bits": 0,
+        "status_note": "polynomial-time period finding / discrete log on a fault-tolerant quantum computer",
+        "classical_strength_bits": 142.22222222222223,
+        "threat_class": "TNFL",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": -20.0,
+            "at_risk": true
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": -15.0,
+            "at_risk": true
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": -10.0,
+            "at_risk": true
+          }
+        },
+        "priority_score": 120.0,
+        "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for roots / firmware needing conservative assumptions",
+        "replacement_note": "dual-sign during migration",
+        "phase": "Phase 1 (high priority, complete by Dec 2028)"
+      },
+      {
+        "asset": "KYC / loan documents archive (AES-128 at rest)",
+        "algorithm": "AES",
+        "bits": 128,
+        "purpose": "encryption",
+        "shelf_life_years": 25,
+        "migration_years": 2,
+        "exposure": "archive",
+        "criticality": 4,
+        "quantum_status": "WEAKENED",
+        "effective_pq_security_bits": 64.0,
+        "status_note": "Grover search halves the key length",
+        "classical_strength_bits": null,
+        "threat_class": "HNDL",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": -23.0,
+            "at_risk": true
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": -18.0,
+            "at_risk": true
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": -13.0,
+            "at_risk": true
+          }
+        },
+        "priority_score": 114.0,
+        "replacement": "AES-256-GCM (already quantum-resistant at 128-bit equivalent)",
+        "replacement_note": "re-key AES-128 stores",
+        "phase": "Phase 1 (high priority, complete by Dec 2028)"
+      },
+      {
+        "asset": "HSM master keys and key-wrapping (card PIN, EMV)",
+        "algorithm": "RSA",
+        "bits": 3072,
+        "purpose": "key_transport",
+        "shelf_life_years": 15,
+        "migration_years": 5,
+        "exposure": "internal",
+        "criticality": 5,
+        "quantum_status": "BROKEN_BY_SHOR",
+        "effective_pq_security_bits": 0,
+        "status_note": "polynomial-time period finding / discrete log on a fault-tolerant quantum computer",
+        "classical_strength_bits": 128.0,
+        "threat_class": "direct",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": -16.0,
+            "at_risk": true
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": -11.0,
+            "at_risk": true
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": -6.0,
+            "at_risk": true
+          }
+        },
+        "priority_score": 60.0,
+        "replacement": "ML-KEM-1024 (FIPS 203) wrapping + AES-256 key hierarchy",
+        "replacement_note": "re-wrap archived DEKs under PQC KEK",
+        "phase": "Phase 1 (high priority, complete by Dec 2028)"
+      },
+      {
+        "asset": "Inter-branch / DC-DR site-to-site VPN (IKEv2 ECDH)",
+        "algorithm": "ECDH",
+        "bits": 384,
+        "purpose": "key_exchange",
+        "shelf_life_years": 15,
+        "migration_years": 2,
+        "exposure": "wan",
+        "criticality": 4,
+        "quantum_status": "BROKEN_BY_SHOR",
+        "effective_pq_security_bits": 0,
+        "status_note": "polynomial-time period finding / discrete log on a fault-tolerant quantum computer",
+        "classical_strength_bits": 192.0,
+        "threat_class": "HNDL",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": -13.0,
+            "at_risk": true
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": -8.0,
+            "at_risk": true
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": -3.0,
+            "at_risk": true
+          }
+        },
+        "priority_score": 54.0,
+        "replacement": "ML-KEM-768 (FIPS 203), hybrid with X25519/ECDH during transition",
+        "replacement_note": "ML-KEM-1024 for long-lived secrets",
+        "phase": "Phase 1 (high priority, complete by Dec 2028)"
+      },
+      {
+        "asset": "Payment messaging PKI (SWIFT/RTGS/UPI gateways) signatures",
+        "algorithm": "RSA",
+        "bits": 2048,
+        "purpose": "signature",
+        "shelf_life_years": 10,
+        "migration_years": 4,
+        "exposure": "partner",
+        "criticality": 5,
+        "quantum_status": "BROKEN_BY_SHOR",
+        "effective_pq_security_bits": 0,
+        "status_note": "polynomial-time period finding / discrete log on a fault-tolerant quantum computer",
+        "classical_strength_bits": 112.0,
+        "threat_class": "TNFL",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": -10.0,
+            "at_risk": true
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": -5.0,
+            "at_risk": true
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": 0.0,
+            "at_risk": false
+          }
+        },
+        "priority_score": 45.0,
+        "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for roots / firmware needing conservative assumptions",
+        "replacement_note": "dual-sign during migration",
+        "phase": "Phase 1 (high priority, complete by Dec 2028)"
+      },
+      {
+        "asset": "Code / firmware signing (ATM, POS, mobile app)",
+        "algorithm": "ECDSA",
+        "bits": 256,
+        "purpose": "signature",
+        "shelf_life_years": 12,
+        "migration_years": 3,
+        "exposure": "internet",
+        "criticality": 4,
+        "quantum_status": "BROKEN_BY_SHOR",
+        "effective_pq_security_bits": 0,
+        "status_note": "polynomial-time period finding / discrete log on a fault-tolerant quantum computer",
+        "classical_strength_bits": 128.0,
+        "threat_class": "TNFL",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": -11.0,
+            "at_risk": true
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": -6.0,
+            "at_risk": true
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": -1.0,
+            "at_risk": true
+          }
+        },
+        "priority_score": 42.0,
+        "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for roots / firmware needing conservative assumptions",
+        "replacement_note": "dual-sign during migration",
+        "phase": "Phase 2 (broad adoption by Dec 2029)"
+      },
+      {
+        "asset": "Internet banking TLS (certificates + ECDHE key exchange)",
+        "algorithm": "ECDH",
+        "bits": 256,
+        "purpose": "key_exchange",
+        "shelf_life_years": 10,
+        "migration_years": 3,
+        "exposure": "internet",
+        "criticality": 5,
+        "quantum_status": "BROKEN_BY_SHOR",
+        "effective_pq_security_bits": 0,
+        "status_note": "polynomial-time period finding / discrete log on a fault-tolerant quantum computer",
+        "classical_strength_bits": 128.0,
+        "threat_class": "HNDL",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": -9.0,
+            "at_risk": true
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": -4.0,
+            "at_risk": true
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": 1.0,
+            "at_risk": false
+          }
+        },
+        "priority_score": 37.5,
+        "replacement": "ML-KEM-768 (FIPS 203), hybrid with X25519/ECDH during transition",
+        "replacement_note": "ML-KEM-1024 for long-lived secrets",
+        "phase": "Phase 2 (broad adoption by Dec 2029)"
+      },
+      {
+        "asset": "Mobile banking app key agreement (X25519)",
+        "algorithm": "X25519",
+        "bits": 256,
+        "purpose": "key_exchange",
+        "shelf_life_years": 8,
+        "migration_years": 3,
+        "exposure": "internet",
+        "criticality": 4,
+        "quantum_status": "BROKEN_BY_SHOR",
+        "effective_pq_security_bits": 0,
+        "status_note": "polynomial-time period finding / discrete log on a fault-tolerant quantum computer",
+        "classical_strength_bits": 128.0,
+        "threat_class": "HNDL",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": -7.0,
+            "at_risk": true
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": -2.0,
+            "at_risk": true
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": 3.0,
+            "at_risk": false
+          }
+        },
+        "priority_score": 18.0,
+        "replacement": "ML-KEM-768 (FIPS 203), hybrid with X25519/ECDH during transition",
+        "replacement_note": "ML-KEM-1024 for long-lived secrets",
+        "phase": "Phase 2 (broad adoption by Dec 2029)"
+      },
+      {
+        "asset": "Customer-facing TLS server certificates",
+        "algorithm": "RSA",
+        "bits": 2048,
+        "purpose": "signature",
+        "shelf_life_years": 1,
+        "migration_years": 2,
+        "exposure": "internet",
+        "criticality": 5,
+        "quantum_status": "BROKEN_BY_SHOR",
+        "effective_pq_security_bits": 0,
+        "status_note": "polynomial-time period finding / discrete log on a fault-tolerant quantum computer",
+        "classical_strength_bits": 112.0,
+        "threat_class": "TNFL",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": 1.0,
+            "at_risk": false
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": 6.0,
+            "at_risk": false
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": 11.0,
+            "at_risk": false
+          }
+        },
+        "priority_score": 7.5,
+        "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for roots / firmware needing conservative assumptions",
+        "replacement_note": "dual-sign during migration",
+        "phase": "Phase 2 (broad adoption by Dec 2029)"
+      },
+      {
+        "asset": "Core banking database encryption (AES-256)",
+        "algorithm": "AES",
+        "bits": 256,
+        "purpose": "encryption",
+        "shelf_life_years": 15,
+        "migration_years": 1,
+        "exposure": "internal",
+        "criticality": 5,
+        "quantum_status": "SAFE",
+        "effective_pq_security_bits": 128.0,
+        "status_note": "Grover search halves the key length",
+        "classical_strength_bits": null,
+        "threat_class": "none",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": -12.0,
+            "at_risk": true
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": -7.0,
+            "at_risk": true
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": -2.0,
+            "at_risk": true
+          }
+        },
+        "priority_score": 1.0,
+        "replacement": "AES-256-GCM (already quantum-resistant at 128-bit equivalent)",
+        "replacement_note": "re-key AES-128 stores",
+        "phase": "monitor"
+      },
+      {
+        "asset": "Legacy interface still using 3DES (ATM network)",
+        "algorithm": "3DES",
+        "bits": 112,
+        "purpose": "encryption",
+        "shelf_life_years": 5,
+        "migration_years": 2,
+        "exposure": "wan",
+        "criticality": 3,
+        "quantum_status": "LEGACY_DEPRECATED",
+        "effective_pq_security_bits": 0,
+        "status_note": "deprecated irrespective of quantum computers",
+        "classical_strength_bits": null,
+        "threat_class": "none",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": -3.0,
+            "at_risk": true
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": 2.0,
+            "at_risk": false
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": 7.0,
+            "at_risk": false
+          }
+        },
+        "priority_score": 0.6000000000000001,
+        "replacement": "AES-256-GCM (already quantum-resistant at 128-bit equivalent)",
+        "replacement_note": "re-key AES-128 stores",
+        "phase": "Phase 2 (broad adoption by Dec 2029)"
+      },
+      {
+        "asset": "Audit-log integrity hashing (SHA-256)",
+        "algorithm": "SHA",
+        "bits": 256,
+        "purpose": "hash",
+        "shelf_life_years": 10,
+        "migration_years": 1,
+        "exposure": "internal",
+        "criticality": 3,
+        "quantum_status": "SAFE",
+        "effective_pq_security_bits": 128.0,
+        "status_note": "preimage security halved by Grover; collision security unaffected for >= 256-bit digests",
+        "classical_strength_bits": null,
+        "threat_class": "none",
+        "mosca": {
+          "aggressive": {
+            "Z_years": 4,
+            "margin_years": -7.0,
+            "at_risk": true
+          },
+          "central": {
+            "Z_years": 9,
+            "margin_years": -2.0,
+            "at_risk": true
+          },
+          "conservative": {
+            "Z_years": 14,
+            "margin_years": 3.0,
+            "at_risk": false
+          }
+        },
+        "priority_score": 0.6000000000000001,
+        "replacement": "SHA-384 / SHA3-384 for long-lived integrity",
+        "replacement_note": "no urgency for SHA-256",
+        "phase": "monitor"
+      }
+    ],
+    "summary": {
+      "assets": 12,
+      "quantum_vulnerable": 9,
+      "at_risk_central": 8,
+      "at_risk_aggressive": 8,
+      "hndl_exposed": 4,
+      "tnfl_exposed": 4
+    }
+  },
+  "qkd_readiness": {
+    "assumptions": {
+      "protocol": "decoy-state BB84 (asymptotic, GLLP + Lo-Ma-Chen bounds)",
+      "rep_rate_hz": 1000000000.0,
+      "alpha_db_per_km": 0.2,
+      "detector_efficiency": 0.2,
+      "dark_count_per_pulse": 1e-06,
+      "tunnels": 200,
+      "key_bits": 256,
+      "rekey_interval_s": 600.0,
+      "min_hop_rate_bps": 1000.0,
+      "usable_span_km": 192.13697588638752,
+      "key_demand_bps": 85.33333333333333
+    },
+    "links": [
+      {
+        "link": "Mumbai HQ <-> Mumbai data centre (metro)",
+        "fiber_km": 28.0,
+        "loss_db": 5.6000000000000005,
+        "unrelayed_key_rate_bps": 5329865.843860347,
+        "trusted_node_hops": 1,
+        "trusted_nodes_required": 0,
+        "span_km": 28.0,
+        "end_to_end_key_rate_bps": 5329865.843860347,
+        "demand_bps": 85.33333333333333,
+        "coverage_ratio": 62459.36535773844,
+        "status": "READY",
+        "needs_trusted_nodes": false,
+        "keys_per_minute_256bit": 1249187.3071547688
+      },
+      {
+        "link": "Mumbai HQ <-> Pune regional hub",
+        "fiber_km": 150.0,
+        "loss_db": 30.0,
+        "unrelayed_key_rate_bps": 17193.84470016877,
+        "trusted_node_hops": 1,
+        "trusted_nodes_required": 0,
+        "span_km": 150.0,
+        "end_to_end_key_rate_bps": 17193.84470016877,
+        "demand_bps": 85.33333333333333,
+        "coverage_ratio": 201.4903675801028,
+        "status": "READY",
+        "needs_trusted_nodes": false,
+        "keys_per_minute_256bit": 4029.807351602056
+      },
+      {
+        "link": "Mumbai HQ <-> Ahmedabad hub",
+        "fiber_km": 530.0,
+        "loss_db": 106.0,
+        "unrelayed_key_rate_bps": 0.0,
+        "trusted_node_hops": 3,
+        "trusted_nodes_required": 2,
+        "span_km": 176.66666666666666,
+        "end_to_end_key_rate_bps": 3736.027434108768,
+        "demand_bps": 85.33333333333333,
+        "coverage_ratio": 43.781571493462124,
+        "status": "READY",
+        "needs_trusted_nodes": true,
+        "keys_per_minute_256bit": 875.6314298692425
+      },
+      {
+        "link": "Mumbai HQ <-> Bengaluru operations",
+        "fiber_km": 1060.0,
+        "loss_db": 212.0,
+        "unrelayed_key_rate_bps": 0.0,
+        "trusted_node_hops": 6,
+        "trusted_nodes_required": 5,
+        "span_km": 176.66666666666666,
+        "end_to_end_key_rate_bps": 3736.027434108768,
+        "demand_bps": 85.33333333333333,
+        "coverage_ratio": 43.781571493462124,
+        "status": "READY",
+        "needs_trusted_nodes": true,
+        "keys_per_minute_256bit": 875.6314298692425
+      },
+      {
+        "link": "Mumbai HQ <-> Delhi disaster-recovery site",
+        "fiber_km": 1440.0,
+        "loss_db": 288.0,
+        "unrelayed_key_rate_bps": 0.0,
+        "trusted_node_hops": 8,
+        "trusted_nodes_required": 7,
+        "span_km": 180.0,
+        "end_to_end_key_rate_bps": 2959.6376169215036,
+        "demand_bps": 85.33333333333333,
+        "coverage_ratio": 34.68325332329887,
+        "status": "READY",
+        "needs_trusted_nodes": true,
+        "keys_per_minute_256bit": 693.6650664659774
+      }
+    ],
+    "summary": {
+      "ready": 5,
+      "marginal": 0,
+      "not_ready": 0,
+      "total_trusted_nodes": 14
+    },
+    "caveats": [
+      "Trusted-node relays are a physical-security liability: every relay site must be hardened and monitored.",
+      "QKD protects key distribution only; national agencies (NSA, NCSC, ANSSI, BSI) recommend PQC as the primary migration path and QKD only as a complement on selected high-assurance links.",
+      "QKD needs authenticated classical channels (information-theoretic MAC or PQC signatures) and dark/dedicated fiber or DWDM isolation."
+    ],
+    "monte_carlo_cross_check": {
+      "link_km": 30.0,
+      "analytic_key_per_pulse": 0.004857417237813397,
+      "monte_carlo_key_per_pulse": 0.0043946753119462525,
+      "qber_signal": 0.014374748693204664,
+      "aborted": false
+    },
+    "failover_simulation": {
+      "topology": "6-site mesh, 14 dB links",
+      "baseline_ok": true,
+      "cut_link": [
+        "N00",
+        "N01"
+      ],
+      "after_fiber_cut_ok": true,
+      "rerouted_path": [
+        "N00",
+        "N03",
+        "N04",
+        "N05"
+      ]
+    }
+  },
+  "shor_simulator_demo": [
+    {
+      "N": 15,
+      "factors": [
+        3,
+        5
+      ],
+      "success": true,
+      "seconds": 0.001,
+      "counting_qubits": 8,
+      "work_qubits": 4,
+      "state_bytes": 65536
+    },
+    {
+      "N": 21,
+      "factors": [
+        3,
+        7
+      ],
+      "success": true,
+      "seconds": 0.001,
+      "counting_qubits": 10,
+      "work_qubits": 5,
+      "state_bytes": 524288
+    },
+    {
+      "N": 35,
+      "factors": [
+        5,
+        7
+      ],
+      "success": true,
+      "seconds": 0.005,
+      "counting_qubits": 12,
+      "work_qubits": 6,
+      "state_bytes": 4194304
+    },
+    {
+      "N": 55,
+      "factors": [
+        5,
+        11
+      ],
+      "success": true,
+      "seconds": 0.004,
+      "counting_qubits": 12,
+      "work_qubits": 6,
+      "state_bytes": 4194304
+    },
+    {
+      "N": 77,
+      "factors": [
+        7,
+        11
+      ],
+      "success": true,
+      "seconds": 0.051,
+      "counting_qubits": 14,
+      "work_qubits": 7,
+      "state_bytes": 33554432
+    },
+    {
+      "N": 91,
+      "factors": [
+        7,
+        13
+      ],
+      "success": true,
+      "seconds": 0.049,
+      "counting_qubits": 14,
+      "work_qubits": 7,
+      "state_bytes": 33554432
+    }
+  ],
+  "simulator_memory_wall": [
+    {
+      "bits": 64,
+      "qubits_simulated": 192,
+      "log10_bytes": 59.00187915014031,
+      "repo_max_supported_N_bits": 8
+    },
+    {
+      "bits": 128,
+      "qubits_simulated": 384,
+      "log10_bytes": 116.7996383176247,
+      "repo_max_supported_N_bits": 8
+    },
+    {
+      "bits": 1024,
+      "qubits_simulated": 3072,
+      "log10_bytes": 925.9682666624061,
+      "repo_max_supported_N_bits": 8
+    },
+    {
+      "bits": 2048,
+      "qubits_simulated": 6144,
+      "log10_bytes": 1850.7324133421562,
+      "repo_max_supported_N_bits": 8
+    },
+    {
+      "bits": 3072,
+      "qubits_simulated": 9216,
+      "log10_bytes": 2775.4965600219066,
+      "repo_max_supported_N_bits": 8
+    },
+    {
+      "bits": 4096,
+      "qubits_simulated": 12288,
+      "log10_bytes": 3700.2607067016565,
+      "repo_max_supported_N_bits": 8
+    }
+  ],
+  "regulatory_readiness": [
+    {
+      "regime": "RBI Q-SAFE Committee / SETU framework (India)",
+      "status": "Committee recommendations released for public consultation in Dec 2026; not yet binding RBI directions (scope and reporting would be defined by RBI)",
+      "requirements": [
+        {
+          "id": "RBI-1",
+          "milestone": "Dec 2027",
+          "requirement": "Foundations: board-approved quantum-readiness strategy, accountable executive",
+          "evidence": "org",
+          "this_report": "INSTITUTION ACTION REQUIRED: governance / third-party evidence cannot be produced by software",
+          "covered_by_software": false
+        },
+        {
+          "id": "RBI-2",
+          "milestone": "Dec 2027",
+          "requirement": "Cryptographic bill of materials (CBOM) / cryptographic asset inventory",
+          "evidence": "inventory",
+          "this_report": "EVIDENCE: asset inventory + classification table in this report",
+          "covered_by_software": true
+        },
+        {
+          "id": "RBI-3",
+          "milestone": "Dec 2028",
+          "requirement": "Migrate high-priority systems to quantum-safe cryptography",
+          "evidence": "plan",
+          "this_report": "EVIDENCE: phased PQC migration plan in this report",
+          "covered_by_software": true
+        },
+        {
+          "id": "RBI-4",
+          "milestone": "Dec 2029",
+          "requirement": "Broad adoption of PQC across the institution (legacy databases, external endpoints, archives)",
+          "evidence": "plan",
+          "this_report": "EVIDENCE: phased PQC migration plan in this report",
+          "covered_by_software": true
+        },
+        {
+          "id": "RBI-5",
+          "milestone": "ongoing",
+          "requirement": "Quantum risk assessment feeding enterprise risk management",
+          "evidence": "risk",
+          "this_report": "EVIDENCE: Mosca / HNDL / TNFL assessment + Shor resource analysis in this report",
+          "covered_by_software": true
+        },
+        {
+          "id": "RBI-6",
+          "milestone": "ongoing",
+          "requirement": "Vendor / third-party readiness (core banking, payment intermediaries)",
+          "evidence": "org",
+          "this_report": "INSTITUTION ACTION REQUIRED: governance / third-party evidence cannot be produced by software",
+          "covered_by_software": false
+        }
+      ],
+      "covered": 4,
+      "total": 6
+    },
+    {
+      "regime": "SAMA circular 482021280 'Enhancement of Operational Resilience to Address Quantum Computing Risks' (Saudi Arabia)",
+      "status": "In force for SAMA-supervised institutions (issued 27 Aug 2026) per secondary reporting",
+      "requirements": [
+        {
+          "id": "SAMA-1",
+          "milestone": "31 Dec 2026",
+          "requirement": "Classify / inventory cryptographic assets",
+          "evidence": "inventory",
+          "this_report": "EVIDENCE: asset inventory + classification table in this report",
+          "covered_by_software": true
+        },
+        {
+          "id": "SAMA-2",
+          "milestone": "31 Mar 2027",
+          "requirement": "Enterprise-level quantum risk assessment aligned with ERM, with action plans",
+          "evidence": "risk",
+          "this_report": "EVIDENCE: Mosca / HNDL / TNFL assessment + Shor resource analysis in this report",
+          "covered_by_software": true
+        },
+        {
+          "id": "SAMA-3",
+          "milestone": "ongoing",
+          "requirement": "Quantum risk as a standing agenda item of the risk committees (governance)",
+          "evidence": "org",
+          "this_report": "INSTITUTION ACTION REQUIRED: governance / third-party evidence cannot be produced by software",
+          "covered_by_software": false
+        },
+        {
+          "id": "SAMA-4",
+          "milestone": "ongoing",
+          "requirement": "Third-party / vendor oversight on the critical path",
+          "evidence": "org",
+          "this_report": "INSTITUTION ACTION REQUIRED: governance / third-party evidence cannot be produced by software",
+          "covered_by_software": false
+        }
+      ],
+      "covered": 2,
+      "total": 4
+    }
+  ],
+  "seconds": 0.22865056991577148
+}

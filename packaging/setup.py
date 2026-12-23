@@ -49,7 +49,7 @@ def extensions():
         "quantum_core._impl.core_engine.native_cpp._qcore_cpp",
         [os.path.join(IMPL, "core_engine", "native_cpp", "qcore_cpp.cpp")],
         include_dirs=[os.path.join(IMPL, "core_engine", "native_cpp"), os.path.join("third_party", "eigen")],
-        define_macros=[("QCORE_VERSION", '"3.6.0"')], extra_compile_args=comp, extra_link_args=link, cxx_std=17)
+        define_macros=[("QCORE_VERSION", '"3.7.0"')], extra_compile_args=comp, extra_link_args=link, cxx_std=17)
     return cy + [cpp]
 
 

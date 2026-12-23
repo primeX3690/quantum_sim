@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Install a built wheel into a CLEAN virtual environment and prove it works and hides its sources.
 
-    python packaging/verify_wheel.py dist_protected/my_quantum_core-3.6.0-*.whl [--system-site-packages]
+    python packaging/verify_wheel.py dist_protected/my_quantum_core-3.7.0-*.whl [--system-site-packages]
 
 Checks: (1) wheel contents -- no internal .py/.c/.cpp/.hpp/.h; (2) pip install in a fresh venv (dependencies resolved from PyPI,
 or reused from the system with --system-site-packages); (3) smoke tests through the public API only: C++ core loaded, OpenQASM Bell

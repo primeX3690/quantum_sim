@@ -1,6 +1,6 @@
 # my_quantum_core - Validation Report
 
-_Generated 2026-12-13 00:58:09 by `validation/make_validation_report.py` from the JSON files in `validation/results/`._
+_Generated 2026-12-20 19:03:59 by `validation/make_validation_report.py` from the JSON files in `validation/results/`._
 
 > Noise presets calibrated from official public hardware datasheets and IBM Quantum backend telemetry.
 
@@ -10,7 +10,7 @@ _Generated 2026-12-13 00:58:09 by `validation/make_validation_report.py` from th
 |---|---|---:|---:|---|
 | Engine vs **independent NumPy reference** (full-unitary, re-derived gates) | PASS | 78/78 | 1.4e-13 | `validation/reference_cross_check.py` |
 | Engine vs Qiskit Statevector | **PENDING - not run yet** (Qiskit is dev-only and was not available where this report was generated) | - | - | `validation/qiskit_report_runner.py` |
-| QFT + VQE vs independent implementations | PASS | 33/33 | see section 3 | `validation/algorithm_cross_check.py` |
+| QFT + VQE vs independent implementations | PASS | 34/34 | see section 3 | `validation/algorithm_cross_check.py` |
 
 > **Honesty note.** The statement "as accurate as Qiskit" is supported here only through the independent NumPy reference above. To add the real Qiskit comparison run, on any machine with internet:
 > ```
@@ -21,7 +21,7 @@ _Generated 2026-12-13 00:58:09 by `validation/make_validation_report.py` from th
 
 ## 1. Engine vs independent NumPy reference
 
-Reference: textbook full-unitary NumPy simulator (validation/reference_cross_check.py). Python 3.12.3, NumPy 2.5.5. Pass threshold: max amplitude error < 1e-09 after removing the unobservable global phase.
+Reference: textbook full-unitary NumPy simulator (validation/reference_cross_check.py). Python 3.12.3, NumPy 2.5.4. Pass threshold: max amplitude error < 1e-09 after removing the unobservable global phase.
 
 | Category | Checks | Passed | Qubits | Backends | Worst amplitude error | Worst infidelity (1 - F) |
 |---|---:|---:|---|---|---:|---:|
@@ -75,9 +75,10 @@ Random circuits use every gate in the engine's gate set (including non-adjacent 
 | VQE | exact ground energy vs closed-form 2x2 block eigenvalue | -1.857274977 | -1.857274977 | 2.22e-16 | 1e-12 | PASS |
 | VQE | energy_of(params) vs <psi|H|psi> matrix expectation (25 random params) | - | - | 3.33e-15 | 1e-12 | PASS |
 | VQE | from-scratch Adam+parameter-shift energy (5 seeds, worst) vs exact | -1.857274964 | -1.857274977 | 1.34e-08 | 1e-06 | PASS |
+| VQE | from-scratch optimizer vs independent scipy BFGS on independent ansatz | -1.857274975 | -1.857274977 | 2.36e-09 | 1e-06 | PASS |
 | VQE | electronic + nuclear repulsion (0.719969 Ha) vs published H2 total energy | -1.137305983 | -1.137306036 | 5.32e-08 | 1e-05 | PASS |
 
-VQE ground-state energy (exact, electronic): **-1.85727498 Ha**; from-scratch VQE over 5 seeds: min -1.85727497, max -1.85727496 Ha. Independent optimizer: scipy not installed: independent-optimizer check SKIPPED.
+VQE ground-state energy (exact, electronic): **-1.85727498 Ha**; from-scratch VQE over 5 seeds: min -1.85727497, max -1.85727496 Ha. Independent optimizer: scipy BFGS (8 restarts).
 
 Total H2 energy = -1.857275 + 0.719969 (1/R, R = 0.735 A) = **-1.137306 Ha** vs the published -1.1373060358 Ha quoted in `algorithms/vqe_toy.py` (cited, not re-fetched offline).
 

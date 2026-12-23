@@ -1,10 +1,10 @@
 {
   "summary": {
     "title": "QFT and VQE vs independent implementations",
-    "total_checks": 33,
-    "passed": 33,
-    "wall_seconds": 17.48153305699998,
-    "numpy_version": "2.5.5",
+    "total_checks": 34,
+    "passed": 34,
+    "wall_seconds": 15.002571606999936,
+    "numpy_version": "2.5.4",
     "python_version": "3.12.3"
   },
   "rows": [
@@ -374,6 +374,17 @@
     },
     {
       "category": "VQE",
+      "name": "from-scratch optimizer vs independent scipy BFGS on independent ansatz",
+      "engine": -1.8572749747157284,
+      "reference": -1.8572749770714205,
+      "abs_error": 2.35569208584252e-09,
+      "tolerance": 1e-06,
+      "passed": true,
+      "show_values": true,
+      "scipy_used_only_here": true
+    },
+    {
+      "category": "VQE",
       "name": "electronic + nuclear repulsion (0.719969 Ha) vs published H2 total energy",
       "engine": -1.1373059826455787,
       "reference": -1.1373060358,
@@ -421,9 +432,10 @@
     "| VQE | exact ground energy vs closed-form 2x2 block eigenvalue | -1.857274977 | -1.857274977 | 2.22e-16 | 1e-12 | PASS |",
     "| VQE | energy_of(params) vs <psi|H|psi> matrix expectation (25 random params) | - | - | 3.33e-15 | 1e-12 | PASS |",
     "| VQE | from-scratch Adam+parameter-shift energy (5 seeds, worst) vs exact | -1.857274964 | -1.857274977 | 1.34e-08 | 1e-06 | PASS |",
+    "| VQE | from-scratch optimizer vs independent scipy BFGS on independent ansatz | -1.857274975 | -1.857274977 | 2.36e-09 | 1e-06 | PASS |",
     "| VQE | electronic + nuclear repulsion (0.719969 Ha) vs published H2 total energy | -1.137305983 | -1.137306036 | 5.32e-08 | 1e-05 | PASS |",
     "",
-    "VQE ground-state energy (exact, electronic): **-1.85727498 Ha**; from-scratch VQE over 5 seeds: min -1.85727497, max -1.85727496 Ha. Independent optimizer: scipy not installed: independent-optimizer check SKIPPED.",
+    "VQE ground-state energy (exact, electronic): **-1.85727498 Ha**; from-scratch VQE over 5 seeds: min -1.85727497, max -1.85727496 Ha. Independent optimizer: scipy BFGS (8 restarts).",
     "",
     "Total H2 energy = -1.857275 + 0.719969 (1/R, R = 0.735 A) = **-1.137306 Ha** vs the published -1.1373060358 Ha quoted in `algorithms/vqe_toy.py` (cited, not re-fetched offline).",
     "",

@@ -6,6 +6,9 @@
     qsim validate
     qsim qkd-net --nodes 25 --topology mesh --loss-db 26 --eavesdropper none
     qsim qkd-link --preset chandipur_trial
+    qsim verticals --suite all --profile quick
+    qsim qmemory --platform nv_diamond
+    qsim repeater --src Delhi --dst Mumbai --memory trapped_ion_cavity_projected
 """
 import argparse
 import json
@@ -120,6 +123,34 @@ def cmd_validate(a):
         if getattr(a, flag):
             argv.append("--" + flag.replace("_", "-"))
     return mvr.dossier_main(argv)
+
+
+def cmd_verticals(a):
+    from verticals import run_demo
+    argv = ["--suite", a.suite, "--profile", a.profile, "--out", a.out, "--seed", str(a.seed)]
+    if a.no_qaoa:
+        argv.append("--no-qaoa")
+    return run_demo.main(argv)
+
+
+def cmd_qmemory(a):
+    from core_engine.quantum_memory import QuantumMemory, platform_table
+    if a.list:
+        _dump({"platforms": platform_table()})
+        return 0
+    _dump(QuantumMemory(a.platform).simulate(None, a.mode))
+    return 0
+
+
+def cmd_repeater(a):
+    from algorithms import quantum_internet_router as QI
+    if a.satellite:
+        res = QI.satellite_ground_scenario(a.src, a.dst, altitude_km=a.altitude_km, mc_trials=a.trials)
+    else:
+        res = QI.evaluate_route(QI.india_backbone(), a.src, a.dst, a.memory, mc_trials=a.trials)
+    res.pop("monte_carlo", None)
+    _dump(res)
+    return 0
 
 
 def cmd_qkd_net(a):
@@ -246,6 +277,29 @@ def build_parser():
     n.add_argument("--seed", type=int, default=0)
     n.add_argument("--json", action="store_true")
     n.set_defaults(fn=cmd_qkd_net)
+
+    vt = sub.add_parser("verticals", help="banking + bio-pharma solution packs (JSON + Markdown proof reports)")
+    vt.add_argument("--suite", default="all", choices=("all", "banking", "biopharma"))
+    vt.add_argument("--profile", default="quick", choices=("quick", "standard"))
+    vt.add_argument("--out", default="reports/verticals")
+    vt.add_argument("--seed", type=int, default=0)
+    vt.add_argument("--no-qaoa", action="store_true")
+    vt.set_defaults(fn=cmd_verticals)
+
+    qm = sub.add_parser("qmemory", help="quantum memory decay curves (NV / ion / atom cavity / rare-earth AFC)")
+    qm.add_argument("--platform", default="nv_diamond")
+    qm.add_argument("--mode", default="echo", choices=("echo", "free"))
+    qm.add_argument("--list", action="store_true")
+    qm.set_defaults(fn=cmd_qmemory)
+
+    rp = sub.add_parser("repeater", help="quantum-repeater route / satellite link evaluation vs the PLOB bound")
+    rp.add_argument("--src", default="Delhi")
+    rp.add_argument("--dst", default="Mumbai")
+    rp.add_argument("--memory", default="trapped_ion_cavity_projected")
+    rp.add_argument("--satellite", action="store_true")
+    rp.add_argument("--altitude-km", type=float, default=500.0)
+    rp.add_argument("--trials", type=int, default=60)
+    rp.set_defaults(fn=cmd_repeater)
 
     k = sub.add_parser("qkd-link", help="single link budget, attack analysis or benchmark preset")
     k.add_argument("--preset", default=None, choices=("chandipur_trial",))

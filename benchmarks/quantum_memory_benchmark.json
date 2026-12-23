@@ -1,0 +1,1391 @@
+{
+  "generated_utc": "2026-12-20T19:04:05Z",
+  "backend": {
+    "available": true,
+    "status": "C++ core loaded (OpenMP, 1 thread(s))",
+    "threads": 1,
+    "features": [
+      "statevector",
+      "pauli",
+      "mps",
+      "noise",
+      "bb84",
+      "stabilizer",
+      "damping",
+      "crosstalk",
+      "fusion",
+      "lindblad"
+    ],
+    "version": "3.7.0"
+  },
+  "checks": [
+    {
+      "check": "T1/T2 Kraus decay equals analytic",
+      "pass": true,
+      "detail": "max |error| = 2.69e-15"
+    },
+    {
+      "check": "Lindblad (qcore_lindblad path) decay equals analytic",
+      "pass": true,
+      "detail": "max |error| = 1.89e-07, backend=cpp"
+    },
+    {
+      "check": "Kraus maps are trace preserving",
+      "pass": true,
+      "detail": "max |sum K'K - I| = 3.33e-16"
+    },
+    {
+      "check": "Stretched (non-Markovian) echo envelope exact",
+      "pass": true,
+      "detail": "max |error| = 1.11e-16"
+    },
+    {
+      "check": "Classical-limit storage time solves F_avg = 2/3",
+      "pass": true,
+      "detail": "T = 99.12 s for the trapped-ion memory"
+    },
+    {
+      "check": "BBPSSW/DEJMPS density-matrix simulation equals closed forms",
+      "pass": true,
+      "detail": "max |error| = 7.77e-16"
+    },
+    {
+      "check": "Ideal distillation reaches F_out > 0.98 from F_in in [0.6, 0.9]",
+      "pass": true,
+      "detail": "10 cases"
+    },
+    {
+      "check": "DEJMPS needs fewer rounds / raw pairs than BBPSSW (F_in = 0.75)",
+      "pass": true,
+      "detail": "DEJMPS 4 rounds / 40 pairs vs BBPSSW 9 rounds / 2107 pairs"
+    },
+    {
+      "check": "Gate/measurement noise lowers the achievable fidelity monotonically",
+      "pass": true,
+      "detail": "p=0.0: 0.9995, p=0.001: 0.9985, p=0.003: 0.9954, p=0.01: 0.9832, p=0.03: 0.7500"
+    },
+    {
+      "check": "F_in 0.75 -> F_out > 0.98 with realistic 0.3 % gate/measurement errors",
+      "pass": true,
+      "detail": "F_out = 0.9811 in 4 rounds"
+    },
+    {
+      "check": "Swapping algebra equals F1 F2 + (1-F1)(1-F2)/3",
+      "pass": true,
+      "detail": "max |error| = 1.11e-16"
+    },
+    {
+      "check": "Nested-swapping Monte Carlo equals exact two-segment mean time",
+      "pass": true,
+      "detail": "MC 0.19341 s +- 0.00343 vs exact 0.20219 s (z = 2.56)"
+    },
+    {
+      "check": "Latency grows with nesting level (3/2 per level) and stays finite with p_bsm = 1",
+      "pass": true,
+      "detail": "1 seg: 0.0099 s, 2 seg: 0.0154 s, 4 seg: 0.0219 s, 8 seg: 0.0276 s"
+    },
+    {
+      "check": "Repeater chain exceeds the PLOB bound (1 GHz repeaterless reference clock)",
+      "pass": true,
+      "detail": "3 of 6 configurations exceed it; longest: 1435 km on trapped_ion_cavity_projected"
+    },
+    {
+      "check": "Logical error falls with code distance below threshold",
+      "pass": true,
+      "detail": "d=3: 2.05e-04, d=5: 2.32e-05, d=7: 2.64e-06, d=9: 2.99e-07"
+    },
+    {
+      "check": "QEC-protected memory extends effective coherence",
+      "pass": true,
+      "detail": "T2 10.0 s -> 189.7 s (19.0x, 1.28 orders of magnitude) with 97 physical qubits"
+    },
+    {
+      "check": "QEC extends a short-lived (T2 = 50 ms) memory by orders of magnitude",
+      "pass": true,
+      "detail": "d=5: 9x (49 qubits), d=7: 44x (97 qubits), d=9: 224x (161 qubits), d=11: 1148x (241 qubits), d=13: 5891x (337 qubits)"
+    },
+    {
+      "check": "Surface-code model agrees with fresh circuit-level Monte Carlo (d=3)",
+      "pass": true,
+      "detail": "MC 2.68e-03 vs model 2.88e-03 per round (ratio 0.93, 2500 shots)"
+    },
+    {
+      "check": "Above threshold the code does not help (reported honestly)",
+      "pass": true,
+      "detail": "gain 0.000"
+    },
+    {
+      "check": "Delhi-Mumbai and Mumbai-Bengaluru (projected ion nodes) exceed PLOB with positive key",
+      "pass": true,
+      "detail": "Mumbai-Bengaluru 1057 km: 6.56 bit/s, F=0.957; Delhi-Mumbai 1435 km: 4.74 bit/s, F=0.943"
+    },
+    {
+      "check": "Satellite dual-downlink Delhi-Gorakhpur gives positive peak key rate above PLOB",
+      "pass": true,
+      "detail": "peak 45.6 bit/s, daily average 0.475 bit/s, arm loss 9.5 dB, duty cycle 0.0104"
+    },
+    {
+      "check": "Turbulence/beam-wander model is consistent with the diffraction link budget",
+      "pass": true,
+      "detail": "11.1 dB vs 13.3 dB"
+    }
+  ],
+  "quick": false,
+  "trials": 60,
+  "decay": {
+    "platforms": {
+      "nv_diamond": {
+        "curve": [
+          {
+            "t_s": 0.0,
+            "coherence_analytic": 1.0,
+            "coherence_kraus": 0.9999999999999998,
+            "coherence_lindblad": 0.9999999999999998
+          },
+          {
+            "t_s": 0.001,
+            "coherence_analytic": 0.999000499833375,
+            "coherence_kraus": 0.9990004998333749,
+            "coherence_lindblad": 0.9990004998333748
+          },
+          {
+            "t_s": 0.0019254673298549848,
+            "coherence_analytic": 0.9980763851931825,
+            "coherence_kraus": 0.9980763851931824,
+            "coherence_lindblad": 0.9980763851931824
+          },
+          {
+            "t_s": 0.0037074244383388886,
+            "coherence_analytic": 0.9962994395744211,
+            "coherence_kraus": 0.9962994395744209,
+            "coherence_lindblad": 0.9962994395744211
+          },
+          {
+            "t_s": 0.007138524633927497,
+            "coherence_analytic": 0.9928868941129667,
+            "coherence_kraus": 0.9928868941129664,
+            "coherence_lindblad": 0.9928868941129706
+          },
+          {
+            "t_s": 0.013744995965992417,
+            "coherence_analytic": 0.9863490351788101,
+            "coherence_kraus": 0.9863490351788099,
+            "coherence_lindblad": 0.986349035178918
+          },
+          {
+            "t_s": 0.026465540681506968,
+            "coherence_analytic": 0.9738816025536433,
+            "coherence_kraus": 0.9738816025536431,
+            "coherence_lindblad": 0.9738816025564817
+          },
+          {
+            "t_s": 0.0509585339491897,
+            "coherence_analytic": 0.9503180756530448,
+            "coherence_kraus": 0.9503180756530446,
+            "coherence_lindblad": 0.9503180757270612
+          },
+          {
+            "t_s": 0.09811899229647093,
+            "coherence_analytic": 0.9065410259372122,
+            "coherence_kraus": 0.906541025937212,
+            "coherence_lindblad": 0.9065410278408668
+          },
+          {
+            "t_s": 0.1889249141051478,
+            "coherence_analytic": 0.8278486641188791,
+            "coherence_kraus": 0.8278486641188789,
+            "coherence_lindblad": 0.8278487118024365
+          },
+          {
+            "t_s": 0.3637687499051213,
+            "coherence_analytic": 0.695051906979269,
+            "coherence_kraus": 0.695051906979269,
+            "coherence_lindblad": 0.6950520106405307
+          },
+          {
+            "t_s": 0.7004248435645004,
+            "coherence_analytic": 0.4963743775293733,
+            "coherence_kraus": 0.49637437752937313,
+            "coherence_lindblad": 0.4963745265163103
+          },
+          {
+            "t_s": 1.3486451533022341,
+            "coherence_analytic": 0.259591729496398,
+            "coherence_kraus": 0.259591729496398,
+            "coherence_lindblad": 0.2595919188120454
+          },
+          {
+            "t_s": 2.596772182250719,
+            "coherence_analytic": 0.07451370712609041,
+            "coherence_kraus": 0.07451370712609047,
+            "coherence_lindblad": 0.07451383281245558
+          },
+          {
+            "t_s": 5.0,
+            "coherence_analytic": 0.006737946999085467,
+            "coherence_kraus": 0.006737946999087098,
+            "coherence_lindblad": 0.00673797084945108
+          }
+        ],
+        "T1_population_error": 0.0,
+        "T_classical_limit_s": 6.944806580739512,
+        "T_F90_s": 0.3566041951451171,
+        "lindblad_backend": "cpp"
+      },
+      "trapped_ion_cavity": {
+        "curve": [
+          {
+            "t_s": 0.0,
+            "coherence_analytic": 1.0,
+            "coherence_kraus": 0.9999999999999998,
+            "coherence_lindblad": 0.9999999999999998
+          },
+          {
+            "t_s": 0.01,
+            "coherence_analytic": 0.999000499833375,
+            "coherence_kraus": 0.9990004998333748,
+            "coherence_lindblad": 0.9990004998333748
+          },
+          {
+            "t_s": 0.01925467329854986,
+            "coherence_analytic": 0.9980763851931825,
+            "coherence_kraus": 0.9980763851931823,
+            "coherence_lindblad": 0.9980763851931824
+          },
+          {
+            "t_s": 0.03707424438338889,
+            "coherence_analytic": 0.9962994395744211,
+            "coherence_kraus": 0.9962994395744208,
+            "coherence_lindblad": 0.9962994395744211
+          },
+          {
+            "t_s": 0.07138524633927497,
+            "coherence_analytic": 0.9928868941129667,
+            "coherence_kraus": 0.9928868941129665,
+            "coherence_lindblad": 0.9928868941129706
+          },
+          {
+            "t_s": 0.13744995965992418,
+            "coherence_analytic": 0.9863490351788101,
+            "coherence_kraus": 0.9863490351788099,
+            "coherence_lindblad": 0.986349035178918
+          },
+          {
+            "t_s": 0.2646554068150697,
+            "coherence_analytic": 0.9738816025536433,
+            "coherence_kraus": 0.9738816025536431,
+            "coherence_lindblad": 0.9738816025564817
+          },
+          {
+            "t_s": 0.509585339491897,
+            "coherence_analytic": 0.9503180756530448,
+            "coherence_kraus": 0.9503180756530446,
+            "coherence_lindblad": 0.9503180757270612
+          },
+          {
+            "t_s": 0.9811899229647093,
+            "coherence_analytic": 0.9065410259372122,
+            "coherence_kraus": 0.9065410259372121,
+            "coherence_lindblad": 0.9065410278408668
+          },
+          {
+            "t_s": 1.889249141051478,
+            "coherence_analytic": 0.8278486641188791,
+            "coherence_kraus": 0.8278486641188789,
+            "coherence_lindblad": 0.8278487118024365
+          },
+          {
+            "t_s": 3.637687499051213,
+            "coherence_analytic": 0.695051906979269,
+            "coherence_kraus": 0.695051906979269,
+            "coherence_lindblad": 0.6950520106405308
+          },
+          {
+            "t_s": 7.004248435645004,
+            "coherence_analytic": 0.4963743775293733,
+            "coherence_kraus": 0.4963743775293732,
+            "coherence_lindblad": 0.4963745265163104
+          },
+          {
+            "t_s": 13.48645153302234,
+            "coherence_analytic": 0.2595917294963981,
+            "coherence_kraus": 0.259591729496398,
+            "coherence_lindblad": 0.2595919188120456
+          },
+          {
+            "t_s": 25.96772182250719,
+            "coherence_analytic": 0.07451370712609041,
+            "coherence_kraus": 0.07451370712609011,
+            "coherence_lindblad": 0.07451383281245569
+          },
+          {
+            "t_s": 50.0,
+            "coherence_analytic": 0.006737946999085467,
+            "coherence_kraus": 0.006737946999087201,
+            "coherence_lindblad": 0.006737970849451099
+          }
+        ],
+        "T1_population_error": 0.0,
+        "T_classical_limit_s": 99.12341599840734,
+        "T_F90_s": 3.5667239628654763,
+        "lindblad_backend": "cpp"
+      },
+      "neutral_atom_cavity": {
+        "curve": [
+          {
+            "t_s": 0.0,
+            "coherence_analytic": 1.0,
+            "coherence_kraus": 0.9999999999999998,
+            "coherence_lindblad": 0.9999999999999998
+          },
+          {
+            "t_s": 0.003,
+            "coherence_analytic": 0.999000499833375,
+            "coherence_kraus": 0.9990004998333748,
+            "coherence_lindblad": 0.9990004998333748
+          },
+          {
+            "t_s": 0.0057764019895649565,
+            "coherence_analytic": 0.9980763851931825,
+            "coherence_kraus": 0.9980763851931824,
+            "coherence_lindblad": 0.9980763851931824
+          },
+          {
+            "t_s": 0.01112227331501667,
+            "coherence_analytic": 0.9962994395744211,
+            "coherence_kraus": 0.9962994395744209,
+            "coherence_lindblad": 0.9962994395744211
+          },
+          {
+            "t_s": 0.0214155739017825,
+            "coherence_analytic": 0.9928868941129666,
+            "coherence_kraus": 0.9928868941129664,
+            "coherence_lindblad": 0.9928868941129706
+          },
+          {
+            "t_s": 0.04123498789797726,
+            "coherence_analytic": 0.9863490351788101,
+            "coherence_kraus": 0.98634903517881,
+            "coherence_lindblad": 0.986349035178918
+          },
+          {
+            "t_s": 0.07939662204452094,
+            "coherence_analytic": 0.9738816025536433,
+            "coherence_kraus": 0.9738816025536431,
+            "coherence_lindblad": 0.9738816025564817
+          },
+          {
+            "t_s": 0.15287560184756915,
+            "coherence_analytic": 0.9503180756530448,
+            "coherence_kraus": 0.9503180756530447,
+            "coherence_lindblad": 0.9503180757270612
+          },
+          {
+            "t_s": 0.2943569768894129,
+            "coherence_analytic": 0.9065410259372122,
+            "coherence_kraus": 0.906541025937212,
+            "coherence_lindblad": 0.9065410278408668
+          },
+          {
+            "t_s": 0.5667747423154437,
+            "coherence_analytic": 0.827848664118879,
+            "coherence_kraus": 0.8278486641188787,
+            "coherence_lindblad": 0.8278487118024365
+          },
+          {
+            "t_s": 1.0913062497153643,
+            "coherence_analytic": 0.695051906979269,
+            "coherence_kraus": 0.6950519069792688,
+            "coherence_lindblad": 0.6950520106405307
+          },
+          {
+            "t_s": 2.101274530693502,
+            "coherence_analytic": 0.49637437752937313,
+            "coherence_kraus": 0.496374377529373,
+            "coherence_lindblad": 0.4963745265163103
+          },
+          {
+            "t_s": 4.045935459906704,
+            "coherence_analytic": 0.25959172949639786,
+            "coherence_kraus": 0.2595917294963977,
+            "coherence_lindblad": 0.25959191881204546
+          },
+          {
+            "t_s": 7.790316546752161,
+            "coherence_analytic": 0.07451370712609032,
+            "coherence_kraus": 0.07451370712609005,
+            "coherence_lindblad": 0.07451383281245556
+          },
+          {
+            "t_s": 15.0,
+            "coherence_analytic": 0.006737946999085467,
+            "coherence_kraus": 0.006737946999082773,
+            "coherence_lindblad": 0.006737970849451094
+          }
+        ],
+        "T1_population_error": 0.0,
+        "T_classical_limit_s": 20.632896850382803,
+        "T_F90_s": 1.0697956109184947,
+        "lindblad_backend": "cpp"
+      },
+      "rare_earth_afc": {
+        "curve": [
+          {
+            "t_s": 0.0,
+            "coherence_analytic": 1.0,
+            "coherence_kraus": 0.9999999999999998,
+            "coherence_lindblad": 0.9999999999999998
+          },
+          {
+            "t_s": 0.001,
+            "coherence_analytic": 0.999000499833375,
+            "coherence_kraus": 0.9990004998333748,
+            "coherence_lindblad": 0.9990004998333748
+          },
+          {
+            "t_s": 0.0019254673298549848,
+            "coherence_analytic": 0.9980763851931825,
+            "coherence_kraus": 0.9980763851931823,
+            "coherence_lindblad": 0.9980763851931824
+          },
+          {
+            "t_s": 0.0037074244383388886,
+            "coherence_analytic": 0.9962994395744211,
+            "coherence_kraus": 0.9962994395744208,
+            "coherence_lindblad": 0.9962994395744211
+          },
+          {
+            "t_s": 0.007138524633927497,
+            "coherence_analytic": 0.9928868941129667,
+            "coherence_kraus": 0.9928868941129665,
+            "coherence_lindblad": 0.9928868941129706
+          },
+          {
+            "t_s": 0.013744995965992417,
+            "coherence_analytic": 0.9863490351788101,
+            "coherence_kraus": 0.9863490351788099,
+            "coherence_lindblad": 0.986349035178918
+          },
+          {
+            "t_s": 0.026465540681506968,
+            "coherence_analytic": 0.9738816025536433,
+            "coherence_kraus": 0.9738816025536431,
+            "coherence_lindblad": 0.9738816025564817
+          },
+          {
+            "t_s": 0.0509585339491897,
+            "coherence_analytic": 0.9503180756530448,
+            "coherence_kraus": 0.9503180756530446,
+            "coherence_lindblad": 0.9503180757270612
+          },
+          {
+            "t_s": 0.09811899229647093,
+            "coherence_analytic": 0.9065410259372122,
+            "coherence_kraus": 0.9065410259372121,
+            "coherence_lindblad": 0.9065410278408668
+          },
+          {
+            "t_s": 0.1889249141051478,
+            "coherence_analytic": 0.8278486641188791,
+            "coherence_kraus": 0.8278486641188789,
+            "coherence_lindblad": 0.8278487118024365
+          },
+          {
+            "t_s": 0.3637687499051213,
+            "coherence_analytic": 0.695051906979269,
+            "coherence_kraus": 0.695051906979269,
+            "coherence_lindblad": 0.6950520106405308
+          },
+          {
+            "t_s": 0.7004248435645004,
+            "coherence_analytic": 0.4963743775293733,
+            "coherence_kraus": 0.4963743775293731,
+            "coherence_lindblad": 0.4963745265163104
+          },
+          {
+            "t_s": 1.3486451533022341,
+            "coherence_analytic": 0.259591729496398,
+            "coherence_kraus": 0.2595917294963978,
+            "coherence_lindblad": 0.2595919188120456
+          },
+          {
+            "t_s": 2.596772182250719,
+            "coherence_analytic": 0.07451370712609041,
+            "coherence_kraus": 0.07451370712609011,
+            "coherence_lindblad": 0.07451383281245569
+          },
+          {
+            "t_s": 5.0,
+            "coherence_analytic": 0.006737946999085467,
+            "coherence_kraus": 0.006737946999087201,
+            "coherence_lindblad": 0.006737970849451099
+          }
+        ],
+        "T1_population_error": 0.0,
+        "T_classical_limit_s": 9.912341599840733,
+        "T_F90_s": 0.3566723962865476,
+        "lindblad_backend": "cpp"
+      },
+      "rare_earth_eit": {
+        "curve": [
+          {
+            "t_s": 0.0,
+            "coherence_analytic": 1.0,
+            "coherence_kraus": 0.9999999999999998,
+            "coherence_lindblad": 0.9999999999999998
+          },
+          {
+            "t_s": 0.0001,
+            "coherence_analytic": 0.999000499833375,
+            "coherence_kraus": 0.9990004998333748,
+            "coherence_lindblad": 0.9990004998333748
+          },
+          {
+            "t_s": 0.00019254673298549848,
+            "coherence_analytic": 0.9980763851931825,
+            "coherence_kraus": 0.9980763851931823,
+            "coherence_lindblad": 0.9980763851931824
+          },
+          {
+            "t_s": 0.0003707424438338889,
+            "coherence_analytic": 0.9962994395744211,
+            "coherence_kraus": 0.9962994395744208,
+            "coherence_lindblad": 0.9962994395744211
+          },
+          {
+            "t_s": 0.0007138524633927497,
+            "coherence_analytic": 0.9928868941129667,
+            "coherence_kraus": 0.9928868941129665,
+            "coherence_lindblad": 0.9928868941129706
+          },
+          {
+            "t_s": 0.0013744995965992424,
+            "coherence_analytic": 0.9863490351788101,
+            "coherence_kraus": 0.9863490351788099,
+            "coherence_lindblad": 0.986349035178918
+          },
+          {
+            "t_s": 0.002646554068150697,
+            "coherence_analytic": 0.9738816025536433,
+            "coherence_kraus": 0.9738816025536431,
+            "coherence_lindblad": 0.9738816025564817
+          },
+          {
+            "t_s": 0.00509585339491897,
+            "coherence_analytic": 0.9503180756530448,
+            "coherence_kraus": 0.9503180756530446,
+            "coherence_lindblad": 0.9503180757270612
+          },
+          {
+            "t_s": 0.009811899229647099,
+            "coherence_analytic": 0.9065410259372122,
+            "coherence_kraus": 0.906541025937212,
+            "coherence_lindblad": 0.9065410278408668
+          },
+          {
+            "t_s": 0.01889249141051478,
+            "coherence_analytic": 0.8278486641188791,
+            "coherence_kraus": 0.8278486641188789,
+            "coherence_lindblad": 0.8278487118024366
+          },
+          {
+            "t_s": 0.036376874990512134,
+            "coherence_analytic": 0.695051906979269,
+            "coherence_kraus": 0.695051906979269,
+            "coherence_lindblad": 0.6950520106405309
+          },
+          {
+            "t_s": 0.07004248435645004,
+            "coherence_analytic": 0.49637437752937336,
+            "coherence_kraus": 0.4963743775293732,
+            "coherence_lindblad": 0.49637452651631064
+          },
+          {
+            "t_s": 0.1348645153302234,
+            "coherence_analytic": 0.2595917294963981,
+            "coherence_kraus": 0.259591729496398,
+            "coherence_lindblad": 0.2595919188120457
+          },
+          {
+            "t_s": 0.2596772182250719,
+            "coherence_analytic": 0.07451370712609046,
+            "coherence_kraus": 0.07451370712609011,
+            "coherence_lindblad": 0.07451383281245574
+          },
+          {
+            "t_s": 0.5,
+            "coherence_analytic": 0.006737946999085467,
+            "coherence_kraus": 0.006737946999087201,
+            "coherence_lindblad": 0.006737970849451103
+          }
+        ],
+        "T1_population_error": 0.0,
+        "T_classical_limit_s": 0.9912341599840734,
+        "T_F90_s": 0.035667239628654764,
+        "lindblad_backend": "cpp"
+      }
+    },
+    "max_kraus_error": 2.6940255581919814e-15,
+    "max_lindblad_error": 1.8931564760293895e-07,
+    "max_trace_error": 3.3306690738754696e-16,
+    "stretched_envelope_error": 1.1102230246251565e-16,
+    "backend": {
+      "available": true,
+      "status": "C++ core loaded (OpenMP, 1 thread(s))",
+      "threads": 1,
+      "features": [
+        "statevector",
+        "pauli",
+        "mps",
+        "noise",
+        "bb84",
+        "stabilizer",
+        "damping",
+        "crosstalk",
+        "fusion",
+        "lindblad"
+      ],
+      "version": "3.7.0"
+    }
+  },
+  "distill": {
+    "closed_form": [],
+    "targets": [
+      {
+        "protocol": "bbpssw",
+        "F_in": 0.6,
+        "F_out": 0.9861805807095448,
+        "rounds": 15,
+        "raw_pairs_per_output": 1374202.3764295138,
+        "target_reached": true
+      },
+      {
+        "protocol": "dejmps",
+        "F_in": 0.6,
+        "F_out": 0.9802774417441469,
+        "rounds": 6,
+        "raw_pairs_per_output": 628.2148113007978,
+        "target_reached": true
+      },
+      {
+        "protocol": "bbpssw",
+        "F_in": 0.7,
+        "F_out": 0.9853418755271145,
+        "rounds": 11,
+        "raw_pairs_per_output": 14494.71997952786,
+        "target_reached": true
+      },
+      {
+        "protocol": "dejmps",
+        "F_in": 0.7,
+        "F_out": 0.9969639152714196,
+        "rounds": 5,
+        "raw_pairs_per_output": 112.68721398541201,
+        "target_reached": true
+      },
+      {
+        "protocol": "bbpssw",
+        "F_in": 0.75,
+        "F_out": 0.9814853759060242,
+        "rounds": 9,
+        "raw_pairs_per_output": 2106.5081524085,
+        "target_reached": true
+      },
+      {
+        "protocol": "dejmps",
+        "F_in": 0.75,
+        "F_out": 0.9899132619697499,
+        "rounds": 4,
+        "raw_pairs_per_output": 40.27231304625952,
+        "target_reached": true
+      },
+      {
+        "protocol": "bbpssw",
+        "F_in": 0.8,
+        "F_out": 0.9834834399386139,
+        "rounds": 8,
+        "raw_pairs_per_output": 702.7656946539755,
+        "target_reached": true
+      },
+      {
+        "protocol": "dejmps",
+        "F_in": 0.8,
+        "F_out": 0.9879735634422484,
+        "rounds": 3,
+        "raw_pairs_per_output": 15.503518706439975,
+        "target_reached": true
+      },
+      {
+        "protocol": "bbpssw",
+        "F_in": 0.9,
+        "F_out": 0.9824481857441415,
+        "rounds": 5,
+        "raw_pairs_per_output": 47.0202135055929,
+        "target_reached": true
+      },
+      {
+        "protocol": "dejmps",
+        "F_in": 0.9,
+        "F_out": 0.9887635446044234,
+        "rounds": 2,
+        "raw_pairs_per_output": 5.2634703874128,
+        "target_reached": true
+      }
+    ],
+    "noise_ceiling": [
+      {
+        "p_gate=p_meas": 0.0,
+        "F_ceiling": 0.9994936857514606,
+        "rounds": 5
+      },
+      {
+        "p_gate=p_meas": 0.001,
+        "F_ceiling": 0.9985146037565727,
+        "rounds": 14
+      },
+      {
+        "p_gate=p_meas": 0.003,
+        "F_ceiling": 0.9954274240001634,
+        "rounds": 17
+      },
+      {
+        "p_gate=p_meas": 0.01,
+        "F_ceiling": 0.9832382909330216,
+        "rounds": 24
+      },
+      {
+        "p_gate=p_meas": 0.03,
+        "F_ceiling": 0.75,
+        "rounds": 0
+      }
+    ],
+    "max_density_matrix_vs_closed_form_error": 7.771561172376096e-16
+  },
+  "swap": {
+    "two_segment": {
+      "mc_mean_s": 0.1934135577262209,
+      "mc_sem_s": 0.0034282607735235315,
+      "exact_s": 0.20219209508877506,
+      "z_score": 2.560638744389233,
+      "analytic_mean_field_s": 0.20231523755989483
+    },
+    "latency_vs_segments_deterministic_bsm": {
+      "1": 0.009886812120835996,
+      "2": 0.015393724304317142,
+      "4": 0.021856303378746052,
+      "8": 0.02756274136597651
+    }
+  },
+  "plob": {
+    "rows": [
+      {
+        "memory": "trapped_ion_cavity",
+        "length_km": 200,
+        "feasible": true,
+        "seconds": 0.9162018299102783,
+        "plan": {
+          "segment_km": 50,
+          "purification_rounds": 2,
+          "swap_purification_rounds": 1,
+          "tau_cutoff_s": null,
+          "n_segments": 4
+        },
+        "key_rate_bps": 0.7476570416103763,
+        "fidelity": 0.952642577658592,
+        "latency_s": 0.8815130764863272,
+        "memory_utilisation": 0.013148923286020001,
+        "plob_bps_1GHz": 144276.71804503523,
+        "plob_ratio": 5.182104581676158e-06,
+        "exceeds_plob": false,
+        "direct_decoy_bb84_bps": 245.84737290218595,
+        "bits_per_channel_use": 1.634120659050571e-05,
+        "plob_bits_per_use": 0.00014427671804503523
+      },
+      {
+        "memory": "trapped_ion_cavity",
+        "length_km": 400,
+        "feasible": true,
+        "seconds": 1.6367638111114502,
+        "plan": {
+          "segment_km": 50,
+          "purification_rounds": 1,
+          "swap_purification_rounds": 1,
+          "tau_cutoff_s": null,
+          "n_segments": 8
+        },
+        "key_rate_bps": 0.20794354966116552,
+        "fidelity": 0.8933456792900303,
+        "latency_s": 1.678991462476015,
+        "memory_utilisation": 0.01483628407344593,
+        "plob_bps_1GHz": 14.426950481024388,
+        "plob_ratio": 0.01441354844425864,
+        "exceeds_plob": false,
+        "direct_decoy_bb84_bps": 0.0,
+        "bits_per_channel_use": 3.1994861232190666e-06,
+        "plob_bits_per_use": 1.4426950481024389e-08
+      },
+      {
+        "memory": "trapped_ion_cavity",
+        "length_km": 600,
+        "feasible": true,
+        "seconds": 2.861635446548462,
+        "plan": {
+          "segment_km": 50,
+          "purification_rounds": 0,
+          "swap_purification_rounds": 1,
+          "tau_cutoff_s": 3.0,
+          "n_segments": 12
+        },
+        "key_rate_bps": 0.0,
+        "fidelity": 0.7680791284893984,
+        "latency_s": 3.8384443170511404,
+        "memory_utilisation": 0.017453040779154928,
+        "plob_bps_1GHz": 0.0014426950408896848,
+        "plob_ratio": 0.0,
+        "exceeds_plob": false,
+        "direct_decoy_bb84_bps": 0.0,
+        "bits_per_channel_use": 0.0,
+        "plob_bits_per_use": 1.4426950408896848e-12
+      },
+      {
+        "memory": "trapped_ion_cavity_projected",
+        "length_km": 600,
+        "feasible": true,
+        "seconds": 9.979527235031128,
+        "plan": {
+          "segment_km": 50,
+          "purification_rounds": 2,
+          "swap_purification_rounds": 0,
+          "tau_cutoff_s": null,
+          "n_segments": 12
+        },
+        "key_rate_bps": 8.662959945206838,
+        "fidelity": 0.9762341443578714,
+        "latency_s": 0.08886820349860501,
+        "memory_utilisation": 0.0003313228573770986,
+        "plob_bps_1GHz": 0.0014426950408896848,
+        "plob_ratio": 6004.706261320855,
+        "exceeds_plob": true,
+        "direct_decoy_bb84_bps": 0.0,
+        "bits_per_channel_use": 0.0002235976708682876,
+        "plob_bits_per_use": 1.4426950408896848e-12
+      },
+      {
+        "memory": "trapped_ion_cavity_projected",
+        "length_km": 1000,
+        "feasible": true,
+        "seconds": 8.173776626586914,
+        "plan": {
+          "segment_km": 50,
+          "purification_rounds": 2,
+          "swap_purification_rounds": 0,
+          "tau_cutoff_s": null,
+          "n_segments": 20
+        },
+        "key_rate_bps": 6.1034349585940415,
+        "fidelity": 0.9595673991255147,
+        "latency_s": 0.10603297948250806,
+        "memory_utilisation": 0.0003508865390001538,
+        "plob_bps_1GHz": 1.4426950408889634e-11,
+        "plob_ratio": 423057873328.04663,
+        "exceeds_plob": true,
+        "direct_decoy_bb84_bps": 0.0,
+        "bits_per_channel_use": 0.00010947350449607824,
+        "plob_bits_per_use": 1.4426950408889633e-20
+      },
+      {
+        "memory": "trapped_ion_cavity_projected",
+        "length_km": 1435,
+        "feasible": true,
+        "seconds": 40.805012702941895,
+        "plan": {
+          "segment_km": 50,
+          "purification_rounds": 2,
+          "swap_purification_rounds": 0,
+          "tau_cutoff_s": null,
+          "n_segments": 29
+        },
+        "key_rate_bps": 4.693371227421157,
+        "fidelity": 0.9425082878124195,
+        "latency_s": 0.11425625260733854,
+        "memory_utilisation": 0.00035506114408536587,
+        "plob_bps_1GHz": 2.8785550470782407e-20,
+        "plob_ratio": 1.6304608217185118e+20,
+        "exceeds_plob": true,
+        "direct_decoy_bb84_bps": 0.0,
+        "bits_per_channel_use": 6.539969858531538e-05,
+        "plob_bits_per_use": 2.8785550470782404e-29
+      }
+    ],
+    "not_exceeding": [
+      [
+        "trapped_ion_cavity",
+        200
+      ],
+      [
+        "trapped_ion_cavity",
+        400
+      ],
+      [
+        "trapped_ion_cavity",
+        600
+      ]
+    ]
+  },
+  "qec": {
+    "calibration": {
+      "A": 0.015890188859115542,
+      "p_th": 0.00939963415126739,
+      "source": "algorithms/surface_code.py circuit-level depolarising noise, MWPM decoder"
+    },
+    "logical_error_per_round": {
+      "3": 0.00020462663491326843,
+      "5": 2.322088213269184e-05,
+      "7": 2.6350888644037592e-06,
+      "9": 2.9902797333994985e-07
+    },
+    "distance7": {
+      "platform": "trapped_ion_cavity",
+      "distance": 7,
+      "physical_qubits_per_logical": 97,
+      "cycle_time_s": 0.001,
+      "p_gate": 0.001,
+      "p_idle_per_cycle": 6.66636667778775e-05,
+      "p_phys": 0.0010666636667778775,
+      "p_threshold": 0.00939963415126739,
+      "below_threshold": true,
+      "logical_error_per_round": 2.6350888644037592e-06,
+      "logical_error_distance_scan": {
+        "3": 0.00020462663491326843,
+        "5": 2.322088213269184e-05,
+        "7": 2.6350888644037592e-06,
+        "9": 2.9902797333994985e-07,
+        "11": 3.393347755656441e-08,
+        "13": 3.850746424224331e-09
+      },
+      "T2_logical_s": 189.74692153812234,
+      "T2_physical_s": 10.0,
+      "coherence_gain": 18.974692153812235,
+      "orders_of_magnitude_gain": 1.278174738613096,
+      "calibration_source": "algorithms/surface_code.py circuit-level depolarising noise, MWPM decoder"
+    },
+    "short_lived_memory_gain_vs_distance": [
+      {
+        "distance": 5,
+        "physical_qubits": 49,
+        "T2_logical_s": 0.42500763635116073,
+        "coherence_gain": 8.500152727023215,
+        "orders_of_magnitude": 0.9294267289975322
+      },
+      {
+        "distance": 7,
+        "physical_qubits": 97,
+        "T2_logical_s": 2.1806300672157475,
+        "coherence_gain": 43.612601344314946,
+        "orders_of_magnitude": 1.6396119916444873
+      },
+      {
+        "distance": 9,
+        "physical_qubits": 161,
+        "T2_logical_s": 11.188381297969046,
+        "coherence_gain": 223.76762595938092,
+        "orders_of_magnitude": 2.3497972542914427
+      },
+      {
+        "distance": 11,
+        "physical_qubits": 241,
+        "T2_logical_s": 57.40537010414361,
+        "coherence_gain": 1148.107402082872,
+        "orders_of_magnitude": 3.0599825169383985
+      },
+      {
+        "distance": 13,
+        "physical_qubits": 337,
+        "T2_logical_s": 294.5355926859493,
+        "coherence_gain": 5890.711853718986,
+        "orders_of_magnitude": 3.770167779585354
+      }
+    ],
+    "monte_carlo_spot_check": {
+      "p": 0.004,
+      "d": 3,
+      "shots": 2500,
+      "mc_logical_error_per_round": 0.002681016673140968,
+      "model": 0.0028775782392226382,
+      "ratio": 0.9316920167790919
+    }
+  },
+  "network": {
+    "fiber_routes_projected_ion_nodes": [
+      {
+        "src": "Mumbai",
+        "dst": "Bengaluru",
+        "path": [
+          "Mumbai",
+          "Bengaluru"
+        ],
+        "edge_lengths_km": [
+          1056.6
+        ],
+        "total_fiber_km": 1056.6479820699356,
+        "great_circle_km": 845.3183856559485,
+        "memory": "trapped_ion_cavity_projected",
+        "protocol": "heralded",
+        "baseline": {
+          "direct_transmittance": 7.362755157467781e-22,
+          "direct_loss_db": 211.32959641398713,
+          "reference_clock_hz": 1000000000.0,
+          "plob_bits_per_use": 1.0622210352958407e-21,
+          "plob_bound_bps_at_clock": 1.0622210352958406e-12,
+          "direct_decoy_bb84_bps_at_clock": 0.0
+        },
+        "feasible": true,
+        "plan": {
+          "segment_km": 50,
+          "purification_rounds": 2,
+          "swap_purification_rounds": 0,
+          "tau_cutoff_s": null,
+          "n_segments": 22
+        },
+        "secret_key_rate_bps": 6.558342865915004,
+        "end_to_end_fidelity": 0.9571442279950377,
+        "latency_s": 0.09623487065247713,
+        "latency_p95_s": 0.13717931204425754,
+        "entanglement_rate_hz": 10.391243768708277,
+        "memory_utilisation": 0.00031230951525805127,
+        "memory_utilisation_peak": 0.001540677877498094,
+        "key_fraction_per_pair": 0.6311412773959266,
+        "bits_per_channel_use": 0.00011165734424620329,
+        "plob": 1.0622210352958406e-12,
+        "exceeds_plob": true,
+        "plob_ratio": 6174179053127.518,
+        "speedup_vs_direct_decoy": null,
+        "classical_latency_s": 0.005174110276245393,
+        "seconds": 9.472222566604614
+      },
+      {
+        "src": "Delhi",
+        "dst": "Mumbai",
+        "path": [
+          "Delhi",
+          "Mumbai"
+        ],
+        "edge_lengths_km": [
+          1435.1
+        ],
+        "total_fiber_km": 1435.1185912970002,
+        "great_circle_km": 1148.0948730376,
+        "memory": "trapped_ion_cavity_projected",
+        "protocol": "heralded",
+        "baseline": {
+          "direct_transmittance": 1.9843952283191474e-29,
+          "direct_loss_db": 287.0237182594,
+          "reference_clock_hz": 1000000000.0,
+          "plob_bits_per_use": 2.8628771550597565e-29,
+          "plob_bound_bps_at_clock": 2.862877155059756e-20,
+          "direct_decoy_bb84_bps_at_clock": 0.0
+        },
+        "feasible": true,
+        "plan": {
+          "segment_km": 50,
+          "purification_rounds": 2,
+          "swap_purification_rounds": 0,
+          "tau_cutoff_s": null,
+          "n_segments": 29
+        },
+        "secret_key_rate_bps": 4.737950030238508,
+        "end_to_end_fidelity": 0.9425706987360414,
+        "latency_s": 0.11325169653155043,
+        "latency_p95_s": 0.1543997638170676,
+        "entanglement_rate_hz": 8.82988979967654,
+        "memory_utilisation": 0.0003508493770566155,
+        "memory_utilisation_peak": 0.0017970847085330237,
+        "key_fraction_per_pair": 0.5365808790062216,
+        "bits_per_channel_use": 6.734564032593243e-05,
+        "plob": 2.862877155059756e-20,
+        "exceeds_plob": true,
+        "plob_ratio": 1.6549609967947137e+20,
+        "speedup_vs_direct_decoy": null,
+        "classical_latency_s": 0.007027375225109887,
+        "seconds": 40.85273718833923
+      }
+    ],
+    "fiber_route_mumbai_bengaluru_demonstrated_class_ion_nodes": {
+      "src": "Mumbai",
+      "dst": "Bengaluru",
+      "path": [
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "edge_lengths_km": [
+        1056.6
+      ],
+      "total_fiber_km": 1056.6479820699356,
+      "great_circle_km": 845.3183856559485,
+      "memory": "trapped_ion_cavity",
+      "protocol": "heralded",
+      "baseline": {
+        "direct_transmittance": 7.362755157467781e-22,
+        "direct_loss_db": 211.32959641398713,
+        "reference_clock_hz": 1000000000.0,
+        "plob_bits_per_use": 1.0622210352958407e-21,
+        "plob_bound_bps_at_clock": 1.0622210352958406e-12,
+        "direct_decoy_bb84_bps_at_clock": 0.0
+      },
+      "feasible": true,
+      "plan": {
+        "segment_km": 50,
+        "purification_rounds": 0,
+        "swap_purification_rounds": 1,
+        "tau_cutoff_s": 3.0,
+        "n_segments": 22
+      },
+      "secret_key_rate_bps": 0.0,
+      "end_to_end_fidelity": 0.6508871326711887,
+      "latency_s": 18.260204546623804,
+      "latency_p95_s": 54.945456336708304,
+      "entanglement_rate_hz": 0.05476389913632669,
+      "memory_utilisation": 0.015593450081105732,
+      "memory_utilisation_peak": 0.2916226237765525,
+      "key_fraction_per_pair": 0.0,
+      "bits_per_channel_use": 0.0,
+      "plob": 1.0622210352958406e-12,
+      "exceeds_plob": false,
+      "plob_ratio": 0.0,
+      "speedup_vs_direct_decoy": null,
+      "classical_latency_s": 0.005174110276245393,
+      "seconds": 26.506130695343018
+    },
+    "honest_negative_result": "With today's-class ion parameters Mumbai-Bengaluru (1057 km) yields 0 bit/s (F=0.651): swap-chain error accumulation, not loss, is the limit.",
+    "satellite_dual_downlink": {
+      "Delhi-Gorakhpur@500km": {
+        "scenario": "satellite_dual_downlink",
+        "src": "Delhi",
+        "dst": "Gorakhpur",
+        "ground_distance_km": 640.869608757276,
+        "altitude_km": 500.0,
+        "geometry": {
+          "zenith_deg": 35.1107541993756,
+          "slant_range_km": 600.5941981749568
+        },
+        "memory": "rare_earth_afc",
+        "feasible": true,
+        "link": {
+          "kind": "satellite_pair_source",
+          "length_km": 640.869608757276,
+          "p_attempt": 0.0033046377158267672,
+          "n_modes": 100,
+          "p_round": 0.28180273767345815,
+          "t_round_s": 0.00200436660295489,
+          "F0": 0.9107552566337302,
+          "eta_channel": 0.012833716068771501,
+          "mean_generation_time_s": 0.007112658377639577,
+          "duty_cycle": 0.010416666666666666,
+          "protocol": "entangled-pair source on satellite, dual downlink",
+          "T_A_mean": 0.11340205798816021,
+          "T_B_mean": 0.1131700455569458,
+          "loss_A_db": 9.453790639193752,
+          "loss_B_db": 9.462685092857937,
+          "snr_true_over_total": 0.9082546482937872,
+          "slant_A_km": 600.5941981749565,
+          "slant_B_km": 600.5941981749565,
+          "source_rate_hz": 100000000.0,
+          "pass_duty_cycle": 0.010416666666666666,
+          "classical_speed_km_s": 299792.458
+        },
+        "channel_pdt": {
+          "mean": 0.11340205798816021,
+          "std": 0.07816887478962393,
+          "p05": 0.004630367721103376,
+          "p50": 0.10661148062408476,
+          "p95": 0.24224814521567228,
+          "mean_loss_db": 9.453790639193752,
+          "diffraction_only_loss_db": 9.855445195914157,
+          "slant_range_km": 600.5941981749564,
+          "wavelength_nm": 810.0,
+          "fried_r0_m": 0.07842407103519697,
+          "beam_radius_at_rx_m": 0.7996730934407785,
+          "beam_wander_sigma_axis_m": 0.0067386104504262795,
+          "pointing_sigma_axis_m": 0.6005941981749564,
+          "total_sigma_axis_m": 0.60063200027323,
+          "rytov_variance": 0.10579243712422284,
+          "scintillation_index": 0.003145310894208997,
+          "aperture_capture_T0": 0.6756460718522233,
+          "atmosphere_T": 0.7612620001948355,
+          "system_T": 0.5011872336272722
+        },
+        "secret_key_rate_bps_daily_average": 0.4749937810658202,
+        "secret_key_rate_bps_peak_pass": 45.59940298231874,
+        "end_to_end_fidelity": 0.9107552566337296,
+        "latency_s": 0.0065141914596033934,
+        "memory_utilisation": 0.0,
+        "entanglement_rate_hz_peak": 153.510993068184,
+        "pass_duty_cycle": 0.010416666666666666,
+        "baseline": {
+          "direct_transmittance": 1.5226771299934803e-13,
+          "direct_loss_db": 128.1739217514552,
+          "reference_clock_hz": 1000000000.0,
+          "plob_bits_per_use": 2.1967587443168006e-13,
+          "plob_bound_bps_at_clock": 0.00021967587443168007,
+          "direct_decoy_bb84_bps_at_clock": 0.0
+        },
+        "exceeds_plob": true,
+        "plob_ratio_peak": 207575.83462584694
+      },
+      "Delhi-Bengaluru@500km": {
+        "scenario": "satellite_dual_downlink",
+        "src": "Delhi",
+        "dst": "Bengaluru",
+        "ground_distance_km": 1739.8021018961413,
+        "altitude_km": 500.0,
+        "geometry": {
+          "zenith_deg": 65.00343739857918,
+          "slant_range_km": 1031.9152883846134
+        },
+        "memory": "rare_earth_afc",
+        "feasible": true,
+        "link": {
+          "kind": "satellite_pair_source",
+          "length_km": 1739.8021018961413,
+          "p_attempt": 0.0002886827257108062,
+          "n_modes": 100,
+          "p_round": 0.028459613997252328,
+          "t_round_s": 0.0034430988949115367,
+          "F0": 0.9105484765591557,
+          "eta_channel": 0.001124891988930745,
+          "mean_generation_time_s": 0.12098192530805076,
+          "duty_cycle": 0.010416666666666666,
+          "protocol": "entangled-pair source on satellite, dual downlink",
+          "T_A_mean": 0.03355723376908051,
+          "T_B_mean": 0.03352159467826027,
+          "loss_A_db": 14.74213846661531,
+          "loss_B_db": 14.746753294362877,
+          "snr_true_over_total": 0.9079704145143034,
+          "slant_A_km": 1031.9152883846132,
+          "slant_B_km": 1031.9152883846132,
+          "source_rate_hz": 100000000.0,
+          "pass_duty_cycle": 0.010416666666666666,
+          "classical_speed_km_s": 299792.458
+        },
+        "channel_pdt": {
+          "mean": 0.03355723376908051,
+          "std": 0.029384297385094973,
+          "p05": 0.000348425537164208,
+          "p50": 0.02612582279268397,
+          "p95": 0.08841206774972304,
+          "mean_loss_db": 14.74213846661531,
+          "diffraction_only_loss_db": 15.665426325154998,
+          "slant_range_km": 1031.9152883846132,
+          "wavelength_nm": 810.0,
+          "fried_r0_m": 0.05276178998790285,
+          "beam_radius_at_rx_m": 1.3452490033520492,
+          "beam_wander_sigma_axis_m": 0.016643575883569746,
+          "pointing_sigma_axis_m": 1.0319152883846132,
+          "total_sigma_axis_m": 1.0320495002760728,
+          "rytov_variance": 0.3551460415294623,
+          "scintillation_index": 0.015549120239036318,
+          "aperture_capture_T0": 0.3282420008458754,
+          "atmosphere_T": 0.5897417407135743,
+          "system_T": 0.5011872336272722
+        },
+        "secret_key_rate_bps_daily_average": 0.028015062385527482,
+        "secret_key_rate_bps_peak_pass": 2.6894459890106384,
+        "end_to_end_fidelity": 0.9105484765591565,
+        "latency_s": 0.11000700969242357,
+        "memory_utilisation": 0.0,
+        "entanglement_rate_hz_peak": 9.090329814399748,
+        "pass_duty_cycle": 0.010416666666666666,
+        "baseline": {
+          "direct_transmittance": 1.5994032054578326e-35,
+          "direct_loss_db": 347.96042037922825,
+          "reference_clock_hz": 1000000000.0,
+          "plob_bits_per_use": 2.3074510728959268e-35,
+          "plob_bound_bps_at_clock": 2.3074510728959267e-26,
+          "direct_decoy_bb84_bps_at_clock": 0.0
+        },
+        "exceeds_plob": true,
+        "plob_ratio_peak": 1.1655484359351098e+26
+      },
+      "Delhi-Bengaluru@1200km": {
+        "scenario": "satellite_dual_downlink",
+        "src": "Delhi",
+        "dst": "Bengaluru",
+        "ground_distance_km": 1739.8021018961413,
+        "altitude_km": 1200.0,
+        "geometry": {
+          "zenith_deg": 42.37602418290618,
+          "slant_range_km": 1529.0074957534594
+        },
+        "memory": "rare_earth_afc",
+        "feasible": true,
+        "link": {
+          "kind": "satellite_pair_source",
+          "length_km": 1739.8021018961413,
+          "p_attempt": 0.00010056728364198829,
+          "n_modes": 100,
+          "p_round": 0.010006829227640604,
+          "t_round_s": 0.005101220018721952,
+          "F0": 0.9105184431740267,
+          "eta_channel": 0.00039205197867386865,
+          "mean_generation_time_s": 0.5097738656947891,
+          "duty_cycle": 0.010416666666666666,
+          "protocol": "entangled-pair source on satellite, dual downlink",
+          "T_A_mean": 0.019743774402498068,
+          "T_B_mean": 0.019856992421077527,
+          "loss_A_db": 17.045698199802178,
+          "loss_B_db": 17.020865299515556,
+          "snr_true_over_total": 0.9079291315106898,
+          "slant_A_km": 1529.0074957534598,
+          "slant_B_km": 1529.0074957534598,
+          "source_rate_hz": 100000000.0,
+          "pass_duty_cycle": 0.010416666666666666,
+          "classical_speed_km_s": 299792.458
+        },
+        "channel_pdt": {
+          "mean": 0.019743774402498068,
+          "std": 0.018310456789171568,
+          "p05": 0.00011075257409230395,
+          "p50": 0.014192739568665631,
+          "p95": 0.05494997713954237,
+          "mean_loss_db": 17.045698199802178,
+          "diffraction_only_loss_db": 18.09918931787073,
+          "slant_range_km": 1529.0074957534598,
+          "wavelength_nm": 810.0,
+          "fried_r0_m": 0.07376972422934552,
+          "beam_radius_at_rx_m": 1.981248212673778,
+          "beam_wander_sigma_axis_m": 0.006750366323389314,
+          "pointing_sigma_axis_m": 1.5290074957534598,
+          "total_sigma_axis_m": 1.5290223966691157,
+          "rytov_variance": 0.1275394295694416,
+          "scintillation_index": 0.004023968005071765,
+          "aperture_capture_T0": 0.16758435714897113,
+          "atmosphere_T": 0.7392931861078261,
+          "system_T": 0.5011872336272722
+        },
+        "secret_key_rate_bps_daily_average": 0.0066557676367392975,
+        "secret_key_rate_bps_peak_pass": 0.6389536931269726,
+        "end_to_end_fidelity": 0.9105184431740269,
+        "latency_s": 0.46276567603172636,
+        "memory_utilisation": 0.0,
+        "entanglement_rate_hz_peak": 2.1609208543190266,
+        "pass_duty_cycle": 0.010416666666666666,
+        "baseline": {
+          "direct_transmittance": 1.5994032054578326e-35,
+          "direct_loss_db": 347.96042037922825,
+          "reference_clock_hz": 1000000000.0,
+          "plob_bits_per_use": 2.3074510728959268e-35,
+          "plob_bound_bps_at_clock": 2.3074510728959267e-26,
+          "direct_decoy_bb84_bps_at_clock": 0.0
+        },
+        "exceeds_plob": true,
+        "plob_ratio_peak": 2.7690888037988373e+25
+      }
+    },
+    "satellite_budget_cross_check": {
+      "qkd_suite_diffraction_loss_db": 13.294927226478672,
+      "turbulence_model_loss_db": 11.135465791892035
+    }
+  },
+  "seconds": 141.83731532096863,
+  "all_passed": true
+}
