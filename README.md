@@ -39,7 +39,16 @@ Two additive stacks, built **without touching any C++/CUDA kernel in `core_engin
 * **REST**: `POST /api/v3/quantum-memory/simulate`, `POST /api/v3/quantum-repeater/network`; **validation**: `python benchmarks/validate_quantum_memory.py` -> `QUANTUM_MEMORY_REPORT.md` + JSON.
 
 ```bash
+# Build/refresh native C++17/OpenMP core and run numerical parity tests
+python build_cpp.py --no-kernels
+python -m pytest tests/test_cpp_parity.py -q
+
+# Vertical solution packs (uses shipped sample data & Hamiltonian caches; no PySCF required)
 python -m verticals.run_demo --profile quick                       # seconds; --profile standard for the full proof pack
+# Banking reference CBOM / fiber / market / credit JSON templates: verticals/banking/sample_data/
+# Bio-pharma reference .xyz geometries (H2, LiH, BeH2, H2O, aspirin/caffeine fragments): verticals/biopharma/molecules/
+
+# Quantum memory & repeater validation (peer-reviewed NV / ion / rare-earth presets + ITU-T G.652 + Micius LEO)
 python benchmarks/validate_quantum_memory.py --quick               # analytic T1/T2, distillation, swapping, PLOB, QEC checks
 python -m algorithms.quantum_internet_router --src Delhi --dst Mumbai --memory trapped_ion_cavity_projected
 curl -X POST localhost:8000/api/v3/quantum-memory/simulate -H 'content-type: application/json' -d '{"platform":"rare_earth_afc"}'

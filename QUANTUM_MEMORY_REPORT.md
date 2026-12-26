@@ -1,6 +1,6 @@
 # Quantum Memory & Quantum Repeater -- Validation Report
 
-Generated 2026-12-20T19:04:05Z -- engine backends: `{"available": true, "status": "C++ core loaded (OpenMP, 1 thread(s))", "threads": 1, "features": ["statevector", "pauli", "mps", "noise", "bb84", "stabilizer", "damping", "crosstalk", "fusion", "lindblad"], "version": "3.7.0"}`
+Generated 2026-12-26T04:34:26Z -- engine backends: `{"available": true, "status": "C++ core loaded (OpenMP, 8 thread(s))", "threads": 8, "features": ["statevector", "pauli", "mps", "noise", "bb84", "stabilizer", "damping", "crosstalk", "fusion", "lindblad"], "version": "3.7.0"}`
 
 Reproduce: `python benchmarks/validate_quantum_memory.py`. Every row below is computed by that script; raw data in `benchmarks/quantum_memory_benchmark.json`.
 
@@ -13,21 +13,21 @@ Reproduce: `python benchmarks/validate_quantum_memory.py`. Every row below is co
 | Kraus maps are trace preserving | yes | max |sum K'K - I| = 3.33e-16 |
 | Stretched (non-Markovian) echo envelope exact | yes | max |error| = 1.11e-16 |
 | Classical-limit storage time solves F_avg = 2/3 | yes | T = 99.12 s for the trapped-ion memory |
-| BBPSSW/DEJMPS density-matrix simulation equals closed forms | yes | max |error| = 7.77e-16 |
+| BBPSSW/DEJMPS density-matrix simulation equals closed forms | yes | max |error| = 6.66e-16 |
 | Ideal distillation reaches F_out > 0.98 from F_in in [0.6, 0.9] | yes | 10 cases |
 | DEJMPS needs fewer rounds / raw pairs than BBPSSW (F_in = 0.75) | yes | DEJMPS 4 rounds / 40 pairs vs BBPSSW 9 rounds / 2107 pairs |
 | Gate/measurement noise lowers the achievable fidelity monotonically | yes | p=0.0: 0.9995, p=0.001: 0.9985, p=0.003: 0.9954, p=0.01: 0.9832, p=0.03: 0.7500 |
 | F_in 0.75 -> F_out > 0.98 with realistic 0.3 % gate/measurement errors | yes | F_out = 0.9811 in 4 rounds |
 | Swapping algebra equals F1 F2 + (1-F1)(1-F2)/3 | yes | max |error| = 1.11e-16 |
-| Nested-swapping Monte Carlo equals exact two-segment mean time | yes | MC 0.19341 s +- 0.00343 vs exact 0.20219 s (z = 2.56) |
-| Latency grows with nesting level (3/2 per level) and stays finite with p_bsm = 1 | yes | 1 seg: 0.0099 s, 2 seg: 0.0154 s, 4 seg: 0.0219 s, 8 seg: 0.0276 s |
-| Repeater chain exceeds the PLOB bound (1 GHz repeaterless reference clock) | yes | 3 of 6 configurations exceed it; longest: 1435 km on trapped_ion_cavity_projected |
+| Nested-swapping Monte Carlo equals exact two-segment mean time | yes | MC 0.18891 s +- 0.00536 vs exact 0.20219 s (z = 2.48) |
+| Latency grows with nesting level (3/2 per level) and stays finite with p_bsm = 1 | yes | 1 seg: 0.0101 s, 2 seg: 0.0146 s, 4 seg: 0.0217 s, 8 seg: 0.0273 s |
+| Repeater chain exceeds the PLOB bound (1 GHz repeaterless reference clock) | yes | 1 of 2 configurations exceed it; longest: 600 km on trapped_ion_cavity_projected |
 | Logical error falls with code distance below threshold | yes | d=3: 2.05e-04, d=5: 2.32e-05, d=7: 2.64e-06, d=9: 2.99e-07 |
 | QEC-protected memory extends effective coherence | yes | T2 10.0 s -> 189.7 s (19.0x, 1.28 orders of magnitude) with 97 physical qubits |
 | QEC extends a short-lived (T2 = 50 ms) memory by orders of magnitude | yes | d=5: 9x (49 qubits), d=7: 44x (97 qubits), d=9: 224x (161 qubits), d=11: 1148x (241 qubits), d=13: 5891x (337 qubits) |
-| Surface-code model agrees with fresh circuit-level Monte Carlo (d=3) | yes | MC 2.68e-03 vs model 2.88e-03 per round (ratio 0.93, 2500 shots) |
+| Surface-code model agrees with fresh circuit-level Monte Carlo (d=3) | yes | MC 2.09e-03 vs model 2.88e-03 per round (ratio 0.73, 800 shots) |
 | Above threshold the code does not help (reported honestly) | yes | gain 0.000 |
-| Delhi-Mumbai and Mumbai-Bengaluru (projected ion nodes) exceed PLOB with positive key | yes | Mumbai-Bengaluru 1057 km: 6.56 bit/s, F=0.957; Delhi-Mumbai 1435 km: 4.74 bit/s, F=0.943 |
+| Delhi-Mumbai and Mumbai-Bengaluru (projected ion nodes) exceed PLOB with positive key | yes | Mumbai-Bengaluru 1057 km: 6.62 bit/s, F=0.958; Delhi-Mumbai 1435 km: 4.80 bit/s, F=0.943 |
 | Satellite dual-downlink Delhi-Gorakhpur gives positive peak key rate above PLOB | yes | peak 45.6 bit/s, daily average 0.475 bit/s, arm loss 9.5 dB, duty cycle 0.0104 |
 | Turbulence/beam-wander model is consistent with the diffraction link budget | yes | 11.1 dB vs 13.3 dB |
 
@@ -72,7 +72,7 @@ Fidelity ceiling vs gate/measurement error (DEJMPS, F_in = 0.75):
 
 ## 3. Swapping
 
-Two-segment mean generation time: Monte Carlo 0.19341 s +- 0.00343 vs exact 0.20219 s (z = 2.56); mean-field estimate 0.20232 s.
+Two-segment mean generation time: Monte Carlo 0.18891 s +- 0.00536 vs exact 0.20219 s (z = 2.48); mean-field estimate 0.20232 s.
 
 ## 4. Secret-key rate vs the PLOB bound
 
@@ -80,14 +80,10 @@ Reference: PLOB repeaterless bound = -log2(1 - eta) bits per channel use, evalua
 
 | Memory | km | Key rate (bit/s) | Fidelity | Latency (s) | Memory utilisation | PLOB @1 GHz (bit/s) | Decoy BB84 @1 GHz (bit/s) | Exceeds PLOB |
 |---|---|---|---|---|---|---|---|---|
-| trapped_ion_cavity | 200 | 0.7477 | 0.9526 | 0.8815 | 0.01315 | 1.443e+05 | 245.8 | no |
-| trapped_ion_cavity | 400 | 0.2079 | 0.8933 | 1.679 | 0.01484 | 14.43 | 0 | no |
-| trapped_ion_cavity | 600 | 0 | 0.7681 | 3.838 | 0.01745 | 0.001443 | 0 | no |
-| trapped_ion_cavity_projected | 600 | 8.663 | 0.9762 | 0.08887 | 3.313e-04 | 0.001443 | 0 | yes |
-| trapped_ion_cavity_projected | 1,000 | 6.103 | 0.9596 | 0.106 | 3.509e-04 | 1.443e-11 | 0 | yes |
-| trapped_ion_cavity_projected | 1,435 | 4.693 | 0.9425 | 0.1143 | 3.551e-04 | 2.879e-20 | 0 | yes |
+| trapped_ion_cavity | 300 | 0.314 | 0.9215 | 1.535 | 0.01433 | 1443 | 0 | no |
+| trapped_ion_cavity_projected | 600 | 8.652 | 0.9761 | 0.08879 | 3.369e-04 | 0.001443 | 0 | yes |
 
-Configurations that did NOT exceed PLOB (reported, not hidden): trapped_ion_cavity @ 200 km, trapped_ion_cavity @ 400 km, trapped_ion_cavity @ 600 km.
+Configurations that did NOT exceed PLOB (reported, not hidden): trapped_ion_cavity @ 300 km.
 
 ## 5. QEC-protected logical memory
 
@@ -105,7 +101,7 @@ Distance 7 on the trapped-ion memory: T2 10.0 s -> 189.7 s (19.0x). Short-lived 
 | 11 | 241 | 57.41 | 1148 | 3.06 |
 | 13 | 337 | 294.5 | 5891 | 3.77 |
 
-Circuit-level Monte Carlo spot check: {"p": 0.004, "d": 3, "shots": 2500, "mc_logical_error_per_round": 0.002681016673140968, "model": 0.0028775782392226382, "ratio": 0.9316920167790919}.
+Circuit-level Monte Carlo spot check: {"p": 0.004, "d": 3, "shots": 800, "mc_logical_error_per_round": 0.0020920746775217047, "model": 0.0028775782392226382, "ratio": 0.7270261670059289}.
 
 ## 6. Network scenarios
 
@@ -113,10 +109,10 @@ Fiber lengths = great-circle x 1.25 route factor (an assumption; no real cable s
 
 | Route | Fiber km | Segments | Key rate (bit/s) | Fidelity | Latency (s) | Memory utilisation | PLOB @1 GHz |
 |---|---|---|---|---|---|---|---|
-| Mumbai-Bengaluru | 1057 | 22 | 6.558 | 0.9571 | 0.09623 | 3.123e-04 | 1.062e-12 |
-| Delhi-Mumbai | 1435 | 29 | 4.738 | 0.9426 | 0.1133 | 3.508e-04 | 2.863e-20 |
+| Mumbai-Bengaluru | 1057 | 22 | 6.621 | 0.9575 | 0.09581 | 3.034e-04 | 1.062e-12 |
+| Delhi-Mumbai | 1435 | 29 | 4.805 | 0.9427 | 0.1119 | 3.515e-04 | 2.863e-20 |
 
-Node technology: `trapped_ion_cavity_projected` (roadmap-level parameters, NOT a demonstrated device). With today's-class ion parameters Mumbai-Bengaluru (1057 km) yields 0 bit/s (F=0.651): swap-chain error accumulation, not loss, is the limit.
+Node technology: `trapped_ion_cavity_projected` (roadmap-level parameters, NOT a demonstrated device). With today's-class ion parameters Mumbai-Bengaluru (1057 km) yields 0 bit/s (F=0.656): swap-chain error accumulation, not loss, is the limit.
 
 | Scenario | Feasible | Zenith (deg) | Arm loss (dB) | Peak key (bit/s) | Daily-average key (bit/s) | Fidelity |
 |---|---|---|---|---|---|---|

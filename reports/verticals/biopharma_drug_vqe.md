@@ -32,34 +32,20 @@ Caveats:
 
 | R (A) | HF | Exact | VQE | VQE err (mHa) | Noisy VQE | Noisy err (mHa) | ZNE VQE | ZNE err (mHa) |
 |---|---|---|---|---|---|---|---|---|
-| 0.4 | -0.9044 | -0.9141 | -0.9141 | 4.441e-13 | -0.584 | 330.1 | -0.7359 | 178.3 |
-| 0.5 | -1.043 | -1.055 | -1.055 | 1.998e-12 | -0.7683 | 286.9 | -0.9001 | 155 |
-| 0.6 | -1.101 | -1.116 | -1.116 | 2.220e-13 | -0.866 | 250.3 | -0.9809 | 135.4 |
-| 0.735 | -1.117 | -1.137 | -1.137 | -1.332e-12 | -0.9266 | 210.7 | -1.023 | 114.3 |
-| 0.9 | -1.092 | -1.121 | -1.121 | 4.441e-13 | -0.9459 | 174.6 | -1.025 | 95.08 |
-| 1.1 | -1.037 | -1.079 | -1.079 | -6.661e-13 | -0.9355 | 143.7 | -1 | 78.81 |
-| 1.4 | -0.9415 | -1.015 | -1.015 | -4.441e-13 | -0.9006 | 114.9 | -0.9512 | 64.24 |
-| 1.8 | -0.8288 | -0.9618 | -0.9618 | 2.187e-11 | -0.8632 | 98.59 | -0.9048 | 57.01 |
-| 2.2 | -0.7464 | -0.9412 | -0.9412 | 1.776e-12 | -0.8459 | 95.31 | -0.8846 | 56.64 |
-| 2.8 | -0.6717 | -0.9342 | -0.9342 | 4.441e-13 | -0.8372 | 96.97 | -0.8752 | 58.96 |
+| 0.5 | -1.043 | -1.055 | -1.055 | 8.882e-13 | -0.7683 | 286.9 | -0.9001 | 155 |
+| 0.735 | -1.117 | -1.137 | -1.137 | 2.220e-13 | -0.9266 | 210.7 | -1.023 | 114.3 |
+| 1.5 | -0.9109 | -0.9981 | -0.9981 | 2.545e-10 | -0.8893 | 108.9 | -0.9368 | 61.38 |
 
-Equilibrium bond (fit): 0.7356 A; max noiseless VQE error 2.187e-11 mHa. Mean |error|: noisy 180.2 mHa -> ZNE 99.37 mHa.
+Equilibrium bond (fit): 0.9464 A; max noiseless VQE error 2.545e-10 mHa. Mean |error|: noisy 202.2 mHa -> ZNE 110.2 mHa.
 
 ## 3. Hardware-profile sweep (H2, R=0.735 A, circuit: doubles-only UCCSD, 142 gates / 48 two-qubit)
 
 | Profile | Noisy error (mHa) | After ZNE (mHa) | Within 1.6 mHa after ZNE |
 |---|---|---|---|
-| ideal | 1.088e-11 | 1.088e-11 | yes |
+| ideal | 1.088e-11 | 9.770e-12 | yes |
 | ionq_forte_enterprise | 210.7 | 114.3 | no |
 | ibm_fez | 166.4 | 79.99 | no |
 | ibm_sherbrooke | 440.1 | 354 | no |
 | noisy_nisq | 964.4 | 956.8 | no |
 
 Interpretation: even the compact doubles-only UCCSD circuit is deep for today's two-qubit error rates -- the sweep quantifies how far, and which hardware profile is closest to usable.
-
-## 4. LiH dissociation (noiseless VQE, 10 qubits)
-
-* R = 1.000 A: exact -7.784021 Ha, VQE -7.784021 Ha (error 5.25e-10 mHa)
-* R = 1.595 A: exact -7.882175 Ha, VQE -7.882175 Ha (error 8.79e-11 mHa)
-* R = 2.300 A: exact -7.837724 Ha, VQE -7.837724 Ha (error 1.51e-10 mHa)
-* R = 3.000 A: exact -7.798504 Ha, VQE -7.798504 Ha (error 4.64e-10 mHa)

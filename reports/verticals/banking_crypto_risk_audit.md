@@ -1,7 +1,7 @@
 # Quantum-Safe Migration & QKD Inter-Branch Link Readiness Report
 
 **Institution:** Sample Bank (illustrative inventory)  
-**Generated (UTC):** 2026-12-20T19:06:27Z  
+**Generated (UTC):** 2026-12-23T08:02:25Z  
 
 > These results come from a classical simulation of quantum algorithms and from published resource-estimation models. They are decision-support evidence for a pilot, not a certification, not investment/medical/legal advice and not a claim of quantum advantage on production data.
 
@@ -53,12 +53,12 @@ Published reference points:
 
 | N | Factors | Success | Counting qubits | Work qubits | Time (s) |
 |---|---|---|---|---|---|
-| 15 | [3, 5] | yes | 8 | 4 | 0.001 |
-| 21 | [3, 7] | yes | 10 | 5 | 0.001 |
-| 35 | [5, 7] | yes | 12 | 6 | 0.005 |
-| 55 | [5, 11] | yes | 12 | 6 | 0.004 |
-| 77 | [7, 11] | yes | 14 | 7 | 0.051 |
-| 91 | [7, 13] | yes | 14 | 7 | 0.049 |
+| 15 | [3, 5] | yes | 8 | 4 | 0.12 |
+| 21 | [3, 7] | yes | 10 | 5 | 0.004 |
+| 35 | [5, 7] | yes | 12 | 6 | 0.031 |
+| 55 | [5, 11] | yes | 12 | 6 | 0.031 |
+| 77 | [7, 11] | yes | 14 | 7 | 0.363 |
+| 91 | [7, 13] | yes | 14 | 7 | 0.298 |
 
 Statevector simulation cost explodes with key size -- the reason resource *estimation* (above) is the right tool for real key lengths:
 
@@ -103,8 +103,6 @@ Decoy-state BB84 at 1.000e+09 Hz, 0.2 dB/km, detector efficiency 0.2; key demand
 | Mumbai HQ <-> Ahmedabad hub | 530 | 106 | 0 | 3 | 3736 | 43.78 | READY |
 | Mumbai HQ <-> Bengaluru operations | 1060 | 212 | 0 | 6 | 3736 | 43.78 | READY |
 | Mumbai HQ <-> Delhi disaster-recovery site | 1440 | 288 | 0 | 8 | 2960 | 34.68 | READY |
-
-Cross-check at 30 km: analytic 0.004857 vs Monte-Carlo 0.004395 key bits/pulse (QBER 0.01437).
 
 Failover simulation: `{'topology': '6-site mesh, 14 dB links', 'baseline_ok': True, 'cut_link': ['N00', 'N01'], 'after_fiber_cut_ok': True, 'rerouted_path': ['N00', 'N03', 'N04', 'N05']}`
 

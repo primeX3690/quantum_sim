@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "dataset": "Reference Corporate Loan Portfolio (One-Factor Vasicek Gaussian Copula)",
+    "schema_version": "1.0",
+    "currency": "INR Crore (normalized exposure units)",
+    "description": "Realistic 12-obligor corporate lending book with Basel-aligned asset correlation (rho), 1-year probabilities of default (PD), loss given default (LGD), and exposure at default (EAD) for quantum amplitude estimation (portfolio_qaoa.CreditPortfolio).",
+    "notes": "Synthetic illustrative portfolio calibrated to typical AAA-to-B corporate default rates (Moody's/S&P historical 1-year averages)."
+  },
+  "asset_correlation_rho": 0.18,
+  "confidence_alpha": 0.99,
+  "obligors": [
+    {"id": "CORP-01", "sector": "IT_Services",     "rating": "AAA", "pd": 0.0010, "lgd": 0.35, "ead": 250.0},
+    {"id": "CORP-02", "sector": "Energy_PSU",      "rating": "AA+", "pd": 0.0020, "lgd": 0.30, "ead": 300.0},
+    {"id": "CORP-03", "sector": "FMCG",            "rating": "AA",  "pd": 0.0035, "lgd": 0.40, "ead": 180.0},
+    {"id": "CORP-04", "sector": "Pharmaceuticals", "rating": "AA-", "pd": 0.0050, "lgd": 0.40, "ead": 220.0},
+    {"id": "CORP-05", "sector": "Automotive",      "rating": "A+",  "pd": 0.0080, "lgd": 0.45, "ead": 160.0},
+    {"id": "CORP-06", "sector": "Telecom",         "rating": "A",   "pd": 0.0120, "lgd": 0.50, "ead": 200.0},
+    {"id": "CORP-07", "sector": "Infrastructure",  "rating": "BBB+", "pd": 0.0180, "lgd": 0.45, "ead": 280.0},
+    {"id": "CORP-08", "sector": "Metals_Mining",   "rating": "BBB", "pd": 0.0250, "lgd": 0.50, "ead": 190.0},
+    {"id": "CORP-09", "sector": "Aviation",        "rating": "BB+", "pd": 0.0420, "lgd": 0.55, "ead": 140.0},
+    {"id": "CORP-10", "sector": "Real_Estate",     "rating": "BB",  "pd": 0.0550, "lgd": 0.50, "ead": 170.0},
+    {"id": "CORP-11", "sector": "Retail_MSME",     "rating": "B+",  "pd": 0.0750, "lgd": 0.60, "ead": 120.0},
+    {"id": "CORP-12", "sector": "Textiles_Exp",    "rating": "B",   "pd": 0.0950, "lgd": 0.65, "ead": 90.0}
+  ]
+}

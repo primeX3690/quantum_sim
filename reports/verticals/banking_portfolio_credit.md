@@ -8,10 +8,10 @@
 |---|---|---|---|---|---|---|---|
 | equal_weight_all_assets | classical_baseline | 12 | 0.5932 | 1.292 | 0.1314 | 0.171 | 0 |
 | top_k_standalone_sharpe | classical_baseline | 4 | 0.5932 | 1.138 | 0.1314 | 0.171 | 0 |
-| greedy_local_search | classical_baseline | 4 | 0.5564 | 1.292 | 0.126 | 0.1725 | 0.001252 |
-| exact_qubo_enumeration | classical_exact | 4 | 0.5602 | 1.142 | 0.1248 | 0.1692 | 4.587e-04 |
-| simulated_bifurcation | quantum_inspired | 4 | 0.5602 | 1.142 | 0.1248 | 0.1692 | 0.02088 |
-| qaoa_p2 | quantum_simulated | 4 | 0.5602 | 1.142 | 0.1248 | 0.1692 | 0.3188 |
+| greedy_local_search | classical_baseline | 4 | 0.5564 | 1.292 | 0.126 | 0.1725 | 0.00771 |
+| exact_qubo_enumeration | classical_exact | 4 | 0.5602 | 1.142 | 0.1248 | 0.1692 | 0.003299 |
+| simulated_bifurcation | quantum_inspired | 4 | 0.5602 | 1.142 | 0.1248 | 0.1692 | 0.04913 |
+| qaoa_p1 | quantum_simulated | 4 | 0.5602 | 1.142 | 0.1248 | 0.1692 | 0.6967 |
 | max_sharpe_full_universe (reference, no cardinality limit) | reference | 4 | 0.5932 | n/a | n/a | n/a | 0 |
 
 ### Sharpe-ratio improvement of quantum / quantum-inspired selection over classical baselines
@@ -21,23 +21,15 @@
 | simulated_bifurcation | top_k_standalone_sharpe | -5.564 | 0.3377 |
 | simulated_bifurcation | greedy_local_search | 0.6889 | -11.61 |
 | simulated_bifurcation | equal_weight_all_assets | -5.564 | -11.67 |
-| qaoa_p2 | top_k_standalone_sharpe | -5.564 | 0.3377 |
-| qaoa_p2 | greedy_local_search | 0.6889 | -11.61 |
-| qaoa_p2 | equal_weight_all_assets | -5.564 | -11.67 |
+| qaoa_p1 | top_k_standalone_sharpe | -5.564 | 0.3377 |
+| qaoa_p1 | greedy_local_search | 0.6889 | -11.61 |
+| qaoa_p1 | equal_weight_all_assets | -5.564 | -11.67 |
 
-QAOA (p=2): approximation ratio 0.9914, probability of the exact optimum 0.001249, found exact optimum: yes.
+QAOA (p=1): approximation ratio 0.985, probability of the exact optimum 9.182e-04, found exact optimum: yes.
 
-Agreement with exact QUBO optimum: equal_weight_all_assets=False, top_k_standalone_sharpe=False, greedy_local_search=False, simulated_bifurcation=True, qaoa_p2=True
+Agreement with exact QUBO optimum: equal_weight_all_assets=False, top_k_standalone_sharpe=False, greedy_local_search=False, simulated_bifurcation=True, qaoa_p1=True
 
 Reading the table honestly: on universes this small the exact classical optimum is available instantly, so the quantum methods can at best tie it. The value of the pipeline is the validated workflow (encoding, constraint handling, weight optimisation, out-of-sample scoring) that transfers to larger universes and real hardware.
-
-### Quantum-inspired scale test (100 assets, pick 20; beyond the QAOA simulator limit)
-
-| Method | # assets | Budget met | QUBO energy | Sharpe (in) | Sharpe (out) | Time (s) |
-|---|---|---|---|---|---|---|
-| top_k_standalone_sharpe | 20 | yes | 22.67 | 0.6655 | 0.7714 | 0.01252 |
-| greedy_local_search | 20 | yes | 17.83 | 0.5771 | 0.7663 | 0.01398 |
-| simulated_bifurcation | 20 | yes | 16.21 | 0.5802 | 0.7663 | 0.2099 |
 
 ## 2. Credit-default risk by quantum amplitude estimation
 
@@ -51,9 +43,9 @@ Reading the table honestly: on universes this small the exact classical optimum 
 
 Classical Monte Carlo reference (300,000 samples): EL 0.4029, VaR 3.482, CVaR 4.337.
 
-**Expected loss -- equal-budget comparison** (60 repeated estimates, 13,300 oracle queries each): RMSE amplitude estimation 2.576e-04 vs classical Monte Carlo 0.00143 => **5.551x lower error**; classical MC would need ~5.08e+05 samples to match.
+**Expected loss -- equal-budget comparison** (20 repeated estimates, 13,300 oracle queries each): RMSE amplitude estimation 1.854e-04 vs classical Monte Carlo 0.001208 => **6.516x lower error**; classical MC would need ~9.809e+05 samples to match.
 
-**Tail probability -- equal-budget comparison** (60 repeated estimates, 13,300 oracle queries each): RMSE amplitude estimation 1.367e-04 vs classical Monte Carlo 0.001016 => **7.434x lower error**; classical MC would need ~5.395e+05 samples to match.
+**Tail probability -- equal-budget comparison** (20 repeated estimates, 13,300 oracle queries each): RMSE amplitude estimation 1.606e-04 vs classical Monte Carlo 0.001159 => **7.215x lower error**; classical MC would need ~3.907e+05 samples to match.
 
 Notes:
 

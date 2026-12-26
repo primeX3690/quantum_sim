@@ -37,7 +37,31 @@ from dataclasses import dataclass, replace, asdict, field
 import numpy as np
 
 CLASSICAL_FIDELITY_LIMIT = 2.0 / 3.0          # best average fidelity of a measure-and-prepare single-qubit memory
-C_FIBER_KM_S = 299792.458 / 1.468            # group velocity in SMF-28
+C_FIBER_KM_S = 299792.458 / 1.468            # group velocity in ITU-T G.652 SMF-28 (n_g = 1.468 at 1550 nm)
+FIBER_ATTENUATION_DB_KM = 0.20               # ITU-T G.652.D standard single-mode fiber attenuation at 1550 nm (dB/km)
+# Micius LEO satellite benchmark reference (Yin et al., Science 356, 1140 (2017); Liao et al., Nature 549, 43 (2017)):
+#   altitude ~500 km, wavelength 810 nm (downlink), onboard/ground telescopes ~0.3 m / 1.0 m, total link loss ~64-72 dB dual-downlink.
+MICIUS_LEO_ALTITUDE_KM = 500.0
+MICIUS_WAVELENGTH_NM = 810.0
+
+# Peer-reviewed experimental citations for the platform presets below:
+#   nv_diamond / nv_diamond_cavity:
+#     - Hensen et al., Nature 526, 682 (2015) — loophole-free Bell test with NV centres (Delft)
+#     - Bradley et al., Phys. Rev. X 9, 031045 (2019) — 10-qubit NV-13C register, T2 ~ 1 s (nuclear spin), T1 ~ minutes-hours
+#     - Pompili et al., Science 372, 259 (2021) — 3-node NV quantum network, attempt-induced dephasing ~ 2e-4 per attempt
+#     - Hermans et al., Nature 605, 663 (2022) — qubit teleportation between non-neighbouring NV network nodes
+#   trapped_ion_cavity / trapped_ion_cavity_projected:
+#     - Stephenson et al., Phys. Rev. Lett. 124, 110501 (2020) — high-rate, high-fidelity ion-ion entanglement (Oxford)
+#     - Wang et al., Nature Photonics 15, 738 (2021) — 171Yb+ hyperfine clock-state coherence > 1 h with dynamical decoupling
+#     - Krutyanskiy et al., Phys. Rev. Lett. 130, 050803 (2023) — 40Ca+ telecom-converted ion-cavity entanglement over 230 m / 50 km (Innsbruck)
+#   neutral_atom_cavity:
+#     - Daiss et al., Science 371, 614 (2021) — quantum logic gate between distant single 87Rb atoms in cavities (MPQ)
+#     - Langenfeld et al., Phys. Rev. Lett. 126, 130502 (2021) — multi-second cavity-coupled Rb memory
+#   rare_earth_afc / rare_earth_eit:
+#     - Zhong et al., Nature 517, 177 (2015) — 6-hour nuclear-spin coherence in Eu3+:Y2SiO5 (ZEFOZ + decoupling)
+#     - Ma et al., Nature Communications 12, 2381 (2021) — 1-hour optical storage in Eu3+:Y2SiO5 (USTC)
+#     - Lago-Rivera et al., Nature 594, 37 (2021) — telecom-heralded entanglement with multimode rare-earth AFC memory (Geneva/ICFO)
+#     - Liu et al., Nature 594, 41 (2021) — heralded entanglement between absorptive quantum memories (USTC)
 
 
 # ----------------------------------------------------------------------------------------------- platforms

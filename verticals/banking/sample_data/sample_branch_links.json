@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "network_name": "Reference Tier-1 Bank Inter-City Backbone (India)",
+    "schema_version": "1.0",
+    "fiber_standard": "ITU-T G.652.D SMF-28 (nominal attenuation 0.20 dB/km at 1550 nm; route factor ~1.25x great-circle)",
+    "description": "Inter-branch and DC-DR fiber distances connecting Mumbai, Delhi, Bengaluru, Pune, Ahmedabad, Hyderabad, and Chennai for decoy-state BB84 QKD readiness planning.",
+    "notes": "Distances are realistic dark-fiber route lengths (approximate great-circle x 1.25), not a live carrier OTDR survey."
+  },
+  "default_link_parameters": {
+    "alpha_db_per_km": 0.20,
+    "rep_rate_hz": 1000000000,
+    "n_tunnels": 200,
+    "key_bits": 256,
+    "rekey_interval_s": 600.0
+  },
+  "branch_links": [
+    {
+      "name": "Mumbai HQ (BKC) <-> Mumbai Primary DC (Navi Mumbai)",
+      "src": "Mumbai_BKC",
+      "dst": "Navi_Mumbai_DC",
+      "km": 28,
+      "tier": "metro_dc",
+      "attenuation_db_per_km": 0.22,
+      "sla_tunnels": 250
+    },
+    {
+      "name": "Mumbai HQ <-> Pune Regional Clearing Hub",
+      "src": "Mumbai",
+      "dst": "Pune",
+      "km": 150,
+      "tier": "regional",
+      "attenuation_db_per_km": 0.20,
+      "sla_tunnels": 120
+    },
+    {
+      "name": "Mumbai HQ <-> Ahmedabad Treasury Hub",
+      "src": "Mumbai",
+      "dst": "Ahmedabad",
+      "km": 530,
+      "tier": "regional",
+      "attenuation_db_per_km": 0.20,
+      "sla_tunnels": 100
+    },
+    {
+      "name": "Mumbai HQ <-> Hyderabad DR Operations",
+      "src": "Mumbai",
+      "dst": "Hyderabad",
+      "km": 780,
+      "tier": "backbone",
+      "attenuation_db_per_km": 0.20,
+      "sla_tunnels": 150
+    },
+    {
+      "name": "Mumbai HQ <-> Bengaluru Core-Banking DC",
+      "src": "Mumbai",
+      "dst": "Bengaluru",
+      "km": 1060,
+      "tier": "backbone",
+      "attenuation_db_per_km": 0.20,
+      "sla_tunnels": 300
+    },
+    {
+      "name": "Bengaluru DC <-> Chennai Payment Gateway",
+      "src": "Bengaluru",
+      "dst": "Chennai",
+      "km": 350,
+      "tier": "regional",
+      "attenuation_db_per_km": 0.20,
+      "sla_tunnels": 120
+    },
+    {
+      "name": "Mumbai HQ <-> Delhi-NCR Regulatory & DR Site",
+      "src": "Mumbai",
+      "dst": "Delhi",
+      "km": 1440,
+      "tier": "backbone",
+      "attenuation_db_per_km": 0.20,
+      "sla_tunnels": 300
+    },
+    {
+      "name": "Delhi-NCR <-> Bengaluru Core-Banking DC",
+      "src": "Delhi",
+      "dst": "Bengaluru",
+      "km": 2175,
+      "tier": "backbone",
+      "attenuation_db_per_km": 0.20,
+      "sla_tunnels": 200
+    }
+  ]
+}

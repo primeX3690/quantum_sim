@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "institution": "Reference Tier-1 Commercial Bank (illustrative CBOM template)",
+    "schema_version": "1.0",
+    "description": "Industry-standard cryptographic bill of materials (CBOM) covering RSA-2048/3072/4096, ECC P-256/P-384, TLS 1.2/1.3, X25519, AES-128/256, SHA-256/384, and legacy 3DES for Mosca / HNDL / TNFL risk assessment.",
+    "notes": "Realistic template modeled after a multi-branch retail + corporate bank operating across India (RTGS/NEFT/UPI/SWIFT gateways). Replace with discovery-scanner output (e.g. CBOMkit / CycloneDX CBOM) for a live audit."
+  },
+  "inventory": [
+    {
+      "asset": "Internet banking & mobile API gateway (TLS 1.3 ECDHE-P256)",
+      "protocol": "TLS 1.3",
+      "algorithm": "ECDH",
+      "bits": 256,
+      "purpose": "key_exchange",
+      "shelf_life_years": 10,
+      "migration_years": 3,
+      "exposure": "internet",
+      "criticality": 5
+    },
+    {
+      "asset": "Corporate banking portal (TLS 1.2 RSA-2048 + ECDHE)",
+      "protocol": "TLS 1.2",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "purpose": "signature",
+      "shelf_life_years": 5,
+      "migration_years": 2,
+      "exposure": "internet",
+      "criticality": 5
+    },
+    {
+      "asset": "SWIFT / RTGS / NEFT payment-messaging PKI signatures",
+      "protocol": "XMLDSig / PKCS#7",
+      "algorithm": "RSA",
+      "bits": 2048,
+      "purpose": "signature",
+      "shelf_life_years": 10,
+      "migration_years": 4,
+      "exposure": "partner",
+      "criticality": 5
+    },
+    {
+      "asset": "UPI switch mutual-TLS certificates (ECC P-256)",
+      "protocol": "TLS 1.3 mTLS",
+      "algorithm": "ECDSA",
+      "bits": 256,
+      "purpose": "signature",
+      "shelf_life_years": 7,
+      "migration_years": 3,
+      "exposure": "partner",
+      "criticality": 5
+    },
+    {
+      "asset": "Payment HSM master keys & EMV card-PIN key wrapping",
+      "protocol": "TR-31 / PKCS#11",
+      "algorithm": "RSA",
+      "bits": 3072,
+      "purpose": "key_transport",
+      "shelf_life_years": 15,
+      "migration_years": 5,
+      "exposure": "internal",
+      "criticality": 5
+    },
+    {
+      "asset": "Inter-city DC-DR site-to-site IPsec VPN (IKEv2 ECDH P-384)",
+      "protocol": "IKEv2 / IPsec",
+      "algorithm": "ECDH",
+      "bits": 384,
+      "purpose": "key_exchange",
+      "shelf_life_years": 15,
+      "migration_years": 2,
+      "exposure": "wan",
+      "criticality": 5
+    },
+    {
+      "asset": "Internal Enterprise Root & Issuing CA (offline root)",
+      "protocol": "X.509v3",
+      "algorithm": "RSA",
+      "bits": 4096,
+      "purpose": "signature",
+      "shelf_life_years": 20,
+      "migration_years": 4,
+      "exposure": "internal",
+      "criticality": 5
+    },
+    {
+      "asset": "ATM / POS / Mobile-banking firmware & code signing",
+      "protocol": "CMS / ECDSA",
+      "algorithm": "ECDSA",
+      "bits": 256,
+      "purpose": "signature",
+      "shelf_life_years": 12,
+      "migration_years": 3,
+      "exposure": "internet",
+      "criticality": 4
+    },
+    {
+      "asset": "Mobile banking SDK session agreement (TLS 1.3 X25519)",
+      "protocol": "TLS 1.3",
+      "algorithm": "X25519",
+      "bits": 256,
+      "purpose": "key_exchange",
+      "shelf_life_years": 8,
+      "migration_years": 3,
+      "exposure": "internet",
+      "criticality": 4
+    },
+    {
+      "asset": "Core banking database encryption at rest (TDE AES-256-GCM)",
+      "protocol": "AES-256-GCM",
+      "algorithm": "AES",
+      "bits": 256,
+      "purpose": "encryption",
+      "shelf_life_years": 15,
+      "migration_years": 1,
+      "exposure": "internal",
+      "criticality": 5
+    },
+    {
+      "asset": "KYC, Aadhaar-vault & loan document archive (AES-128-CBC)",
+      "protocol": "AES-128-CBC",
+      "algorithm": "AES",
+      "bits": 128,
+      "purpose": "encryption",
+      "shelf_life_years": 25,
+      "migration_years": 2,
+      "exposure": "archive",
+      "criticality": 4
+    },
+    {
+      "asset": "Legacy ATM switch ISO-8583 PIN block encryption (3DES)",
+      "protocol": "ISO-8583 / TDEA",
+      "algorithm": "3DES",
+      "bits": 112,
+      "purpose": "encryption",
+      "shelf_life_years": 5,
+      "migration_years": 2,
+      "exposure": "wan",
+      "criticality": 3
+    },
+    {
+      "asset": "Immutable audit-log & regulatory-ledger integrity hashing",
+      "protocol": "SHA-256",
+      "algorithm": "SHA",
+      "bits": 256,
+      "purpose": "hash",
+      "shelf_life_years": 10,
+      "migration_years": 1,
+      "exposure": "internal",
+      "criticality": 3
+    },
+    {
+      "asset": "Pilot hybrid TLS 1.3 gateway (X25519 + ML-KEM-768)",
+      "protocol": "TLS 1.3 Hybrid",
+      "algorithm": "ML-KEM",
+      "bits": 768,
+      "purpose": "key_exchange",
+      "shelf_life_years": 10,
+      "migration_years": 1,
+      "exposure": "internet",
+      "criticality": 4
+    }
+  ]
+}

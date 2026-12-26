@@ -1,7 +1,7 @@
 {
   "report": "Quantum-Safe Migration & QKD Inter-Branch Link Readiness Report",
   "institution": "Sample Bank (illustrative inventory)",
-  "generated_utc": "2026-12-20T19:06:27Z",
+  "generated_utc": "2026-12-23T08:02:25Z",
   "disclaimer": "These results come from a classical simulation of quantum algorithms and from published resource-estimation models. They are decision-support evidence for a pilot, not a certification, not investment/medical/legal advice and not a claim of quantum advantage on production data.",
   "calibration": {
     "overhead_factor": 1.795283660563277,
@@ -915,16 +915,16 @@
         "link": "Mumbai HQ <-> Mumbai data centre (metro)",
         "fiber_km": 28.0,
         "loss_db": 5.6000000000000005,
-        "unrelayed_key_rate_bps": 5329865.843860347,
+        "unrelayed_key_rate_bps": 5329865.843860346,
         "trusted_node_hops": 1,
         "trusted_nodes_required": 0,
         "span_km": 28.0,
-        "end_to_end_key_rate_bps": 5329865.843860347,
+        "end_to_end_key_rate_bps": 5329865.843860346,
         "demand_bps": 85.33333333333333,
-        "coverage_ratio": 62459.36535773844,
+        "coverage_ratio": 62459.36535773843,
         "status": "READY",
         "needs_trusted_nodes": false,
-        "keys_per_minute_256bit": 1249187.3071547688
+        "keys_per_minute_256bit": 1249187.3071547686
       },
       {
         "link": "Mumbai HQ <-> Pune regional hub",
@@ -949,12 +949,12 @@
         "trusted_node_hops": 3,
         "trusted_nodes_required": 2,
         "span_km": 176.66666666666666,
-        "end_to_end_key_rate_bps": 3736.027434108768,
+        "end_to_end_key_rate_bps": 3736.027434108767,
         "demand_bps": 85.33333333333333,
-        "coverage_ratio": 43.781571493462124,
+        "coverage_ratio": 43.78157149346212,
         "status": "READY",
         "needs_trusted_nodes": true,
-        "keys_per_minute_256bit": 875.6314298692425
+        "keys_per_minute_256bit": 875.6314298692423
       },
       {
         "link": "Mumbai HQ <-> Bengaluru operations",
@@ -964,12 +964,12 @@
         "trusted_node_hops": 6,
         "trusted_nodes_required": 5,
         "span_km": 176.66666666666666,
-        "end_to_end_key_rate_bps": 3736.027434108768,
+        "end_to_end_key_rate_bps": 3736.027434108767,
         "demand_bps": 85.33333333333333,
-        "coverage_ratio": 43.781571493462124,
+        "coverage_ratio": 43.78157149346212,
         "status": "READY",
         "needs_trusted_nodes": true,
-        "keys_per_minute_256bit": 875.6314298692425
+        "keys_per_minute_256bit": 875.6314298692423
       },
       {
         "link": "Mumbai HQ <-> Delhi disaster-recovery site",
@@ -979,12 +979,12 @@
         "trusted_node_hops": 8,
         "trusted_nodes_required": 7,
         "span_km": 180.0,
-        "end_to_end_key_rate_bps": 2959.6376169215036,
+        "end_to_end_key_rate_bps": 2959.6376169215046,
         "demand_bps": 85.33333333333333,
-        "coverage_ratio": 34.68325332329887,
+        "coverage_ratio": 34.683253323298885,
         "status": "READY",
         "needs_trusted_nodes": true,
-        "keys_per_minute_256bit": 693.6650664659774
+        "keys_per_minute_256bit": 693.6650664659776
       }
     ],
     "summary": {
@@ -998,13 +998,6 @@
       "QKD protects key distribution only; national agencies (NSA, NCSC, ANSSI, BSI) recommend PQC as the primary migration path and QKD only as a complement on selected high-assurance links.",
       "QKD needs authenticated classical channels (information-theoretic MAC or PQC signatures) and dark/dedicated fiber or DWDM isolation."
     ],
-    "monte_carlo_cross_check": {
-      "link_km": 30.0,
-      "analytic_key_per_pulse": 0.004857417237813397,
-      "monte_carlo_key_per_pulse": 0.0043946753119462525,
-      "qber_signal": 0.014374748693204664,
-      "aborted": false
-    },
     "failover_simulation": {
       "topology": "6-site mesh, 14 dB links",
       "baseline_ok": true,
@@ -1029,7 +1022,7 @@
         5
       ],
       "success": true,
-      "seconds": 0.001,
+      "seconds": 0.12,
       "counting_qubits": 8,
       "work_qubits": 4,
       "state_bytes": 65536
@@ -1041,7 +1034,7 @@
         7
       ],
       "success": true,
-      "seconds": 0.001,
+      "seconds": 0.004,
       "counting_qubits": 10,
       "work_qubits": 5,
       "state_bytes": 524288
@@ -1053,7 +1046,7 @@
         7
       ],
       "success": true,
-      "seconds": 0.005,
+      "seconds": 0.031,
       "counting_qubits": 12,
       "work_qubits": 6,
       "state_bytes": 4194304
@@ -1065,7 +1058,7 @@
         11
       ],
       "success": true,
-      "seconds": 0.004,
+      "seconds": 0.031,
       "counting_qubits": 12,
       "work_qubits": 6,
       "state_bytes": 4194304
@@ -1077,7 +1070,7 @@
         11
       ],
       "success": true,
-      "seconds": 0.051,
+      "seconds": 0.363,
       "counting_qubits": 14,
       "work_qubits": 7,
       "state_bytes": 33554432
@@ -1089,7 +1082,7 @@
         13
       ],
       "success": true,
-      "seconds": 0.049,
+      "seconds": 0.298,
       "counting_qubits": 14,
       "work_qubits": 7,
       "state_bytes": 33554432
@@ -1231,5 +1224,5 @@
       "total": 4
     }
   ],
-  "seconds": 0.22865056991577148
+  "seconds": 0.9818172454833984
 }

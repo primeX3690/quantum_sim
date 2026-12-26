@@ -14,7 +14,7 @@
         "vqe_error_mHa": 1.9895196601282805e-10,
         "n_params": 26,
         "iterations": 4,
-        "seconds": 0.02171945571899414
+        "seconds": 0.15483641624450684
       },
       "ligand": {
         "atoms": 3,
@@ -27,7 +27,7 @@
         "vqe_error_mHa": 0.0002937357237442484,
         "n_params": 26,
         "iterations": 7,
-        "seconds": 0.024626493453979492
+        "seconds": 0.16538763046264648
       },
       "target": {
         "atoms": 2,
@@ -40,7 +40,7 @@
         "vqe_error_mHa": -2.1316282072803006e-10,
         "n_params": 15,
         "iterations": 6,
-        "seconds": 0.012553215026855469
+        "seconds": 0.07679963111877441
       }
     },
     "binding_vqe_Ha": 0.01506113969989542,
@@ -52,7 +52,7 @@
     "vqe_vs_exact_kcal_mol": -0.00018432169091475714,
     "correlation_contribution_kcal_mol": 16.94472914457754,
     "chemical_accuracy_vqe_vs_exact": true,
-    "seconds": 0.06356406211853027,
+    "seconds": 0.5555636882781982,
     "size_consistent": false,
     "headline_note": "The Hartree-Fock binding energy is the physically meaningful number here. The CAS/VQE value adds correlation computed in DIFFERENT active spaces for complex, ligand and target, so the correlation increment is not size-consistent (it is dominated by how much correlation each active space captures). Use the VQE-vs-exact difference per system to validate the quantum solver, not the absolute CAS binding energy to predict affinity.",
     "caveats": [
@@ -72,174 +72,62 @@
     ],
     "points": [
       {
-        "R_angstrom": 0.4,
-        "qubits": 4,
-        "e_hf": -0.9043613941635389,
-        "e_exact": -0.9141497046270843,
-        "e_vqe": -0.9141497046270839,
-        "vqe_error_mHa": 4.440892098500626e-13,
-        "iterations": 3,
-        "circuit_gates": 142,
-        "circuit_two_qubit_gates": 48,
-        "e_noisy": -0.584039313826654,
-        "e_zne": -0.7358888659947811,
-        "e_zne_richardson": -0.866611389079304,
-        "noisy_error_mHa": 330.11039080043037,
-        "zne_error_mHa": 178.26083863230323
-      },
-      {
         "R_angstrom": 0.5,
         "qubits": 4,
         "e_hf": -1.042996274540095,
         "e_exact": -1.0551597944706248,
-        "e_vqe": -1.0551597944706228,
-        "vqe_error_mHa": 1.9984014443252818e-12,
+        "e_vqe": -1.055159794470624,
+        "vqe_error_mHa": 8.881784197001252e-13,
         "iterations": 3,
         "circuit_gates": 142,
         "circuit_two_qubit_gates": 48,
-        "e_noisy": -0.7682908621134629,
-        "e_zne": -0.9001117545206014,
-        "e_zne_richardson": -1.0135988038862616,
-        "noisy_error_mHa": 286.86893235716195,
-        "zne_error_mHa": 155.04803995002337
-      },
-      {
-        "R_angstrom": 0.6,
-        "qubits": 4,
-        "e_hf": -1.1011282422677013,
-        "e_exact": -1.11628600686954,
-        "e_vqe": -1.1162860068695397,
-        "vqe_error_mHa": 2.220446049250313e-13,
-        "iterations": 3,
-        "circuit_gates": 142,
-        "circuit_two_qubit_gates": 48,
-        "e_noisy": -0.8660073409754349,
-        "e_zne": -0.980853324502311,
-        "e_zne_richardson": -1.0797698961625615,
-        "noisy_error_mHa": 250.27866589410507,
-        "zne_error_mHa": 135.43268236722895
+        "e_noisy": -0.7682908621134626,
+        "e_zne": -0.9001117545206017,
+        "e_zne_richardson": -1.0135988038862611,
+        "noisy_error_mHa": 286.8689323571622,
+        "zne_error_mHa": 155.04803995002314
       },
       {
         "R_angstrom": 0.735,
         "qubits": 4,
         "e_hf": -1.1169989967540035,
         "e_exact": -1.137306035753399,
-        "e_vqe": -1.1373060357534004,
-        "vqe_error_mHa": -1.3322676295501878e-12,
+        "e_vqe": -1.1373060357533988,
+        "vqe_error_mHa": 2.220446049250313e-13,
         "iterations": 3,
         "circuit_gates": 142,
         "circuit_two_qubit_gates": 48,
         "e_noisy": -0.9265998101608056,
-        "e_zne": -1.0230408395541988,
-        "e_zne_richardson": -1.1062170264337265,
+        "e_zne": -1.0230408395541994,
+        "e_zne_richardson": -1.1062170264337268,
         "noisy_error_mHa": 210.70622559259346,
-        "zne_error_mHa": 114.26519619920028
+        "zne_error_mHa": 114.26519619919961
       },
       {
-        "R_angstrom": 0.9,
+        "R_angstrom": 1.5,
         "qubits": 4,
-        "e_hf": -1.091914041020057,
-        "e_exact": -1.1205602812999886,
-        "e_vqe": -1.1205602812999882,
-        "vqe_error_mHa": 4.440892098500626e-13,
+        "e_hf": -0.9108735545943865,
+        "e_exact": -0.9981493534714101,
+        "e_vqe": -0.9981493534711556,
+        "vqe_error_mHa": 2.544631172440859e-10,
         "iterations": 3,
         "circuit_gates": 142,
         "circuit_two_qubit_gates": 48,
-        "e_noisy": -0.9459171484490879,
-        "e_zne": -1.0254801788817858,
-        "e_zne_richardson": -1.0943480538344514,
-        "noisy_error_mHa": 174.6431328509007,
-        "zne_error_mHa": 95.08010241820286
-      },
-      {
-        "R_angstrom": 1.1,
-        "qubits": 4,
-        "e_hf": -1.0365388750291795,
-        "e_exact": -1.0791929449690745,
-        "e_vqe": -1.0791929449690751,
-        "vqe_error_mHa": -6.661338147750939e-13,
-        "iterations": 3,
-        "circuit_gates": 142,
-        "circuit_two_qubit_gates": 48,
-        "e_noisy": -0.9355354960652342,
-        "e_zne": -1.000379659878035,
-        "e_zne_richardson": -1.0570241730413426,
-        "noisy_error_mHa": 143.65744890384025,
-        "zne_error_mHa": 78.81328509103946
-      },
-      {
-        "R_angstrom": 1.4,
-        "qubits": 4,
-        "e_hf": -0.9414806547077981,
-        "e_exact": -1.0154682492882445,
-        "e_vqe": -1.015468249288245,
-        "vqe_error_mHa": -4.440892098500626e-13,
-        "iterations": 3,
-        "circuit_gates": 142,
-        "circuit_two_qubit_gates": 48,
-        "e_noisy": -0.9006003732905238,
-        "e_zne": -0.951232096428428,
-        "e_zne_richardson": -0.9966757689444764,
-        "noisy_error_mHa": 114.86787599772074,
-        "zne_error_mHa": 64.23615285981654
-      },
-      {
-        "R_angstrom": 1.8,
-        "qubits": 4,
-        "e_hf": -0.8288481479269775,
-        "e_exact": -0.9618169527925807,
-        "e_vqe": -0.9618169527925589,
-        "vqe_error_mHa": 2.1871393585115584e-11,
-        "iterations": 3,
-        "circuit_gates": 142,
-        "circuit_two_qubit_gates": 48,
-        "e_noisy": -0.8632262944853236,
-        "e_zne": -0.9048028474790135,
-        "e_zne_richardson": -0.9442046854034075,
-        "noisy_error_mHa": 98.5906583072571,
-        "zne_error_mHa": 57.01410531356721
-      },
-      {
-        "R_angstrom": 2.2,
-        "qubits": 4,
-        "e_hf": -0.746401349991159,
-        "e_exact": -0.9412240336932618,
-        "e_vqe": -0.94122403369326,
-        "vqe_error_mHa": 1.7763568394002505e-12,
-        "iterations": 3,
-        "circuit_gates": 142,
-        "circuit_two_qubit_gates": 48,
-        "e_noisy": -0.8459169632821232,
-        "e_zne": -0.8845851000999935,
-        "e_zne_richardson": -0.9231070486935085,
-        "noisy_error_mHa": 95.30707041113861,
-        "zne_error_mHa": 56.63893359326833
-      },
-      {
-        "R_angstrom": 2.8,
-        "qubits": 4,
-        "e_hf": -0.671668859751728,
-        "e_exact": -0.9341510956709365,
-        "e_vqe": -0.934151095670936,
-        "vqe_error_mHa": 4.440892098500626e-13,
-        "iterations": 3,
-        "circuit_gates": 142,
-        "circuit_two_qubit_gates": 48,
-        "e_noisy": -0.837179704035022,
-        "e_zne": -0.8751918278196507,
-        "e_zne_richardson": -0.9148743782866393,
-        "noisy_error_mHa": 96.9713916359145,
-        "zne_error_mHa": 58.9592678512858
+        "e_noisy": -0.889270234847032,
+        "e_zne": -0.9367670610000062,
+        "e_zne_richardson": -0.9799307212307886,
+        "noisy_error_mHa": 108.87911862437805,
+        "zne_error_mHa": 61.38229247140392
       }
     ],
-    "seconds": 0.5103225708007812,
-    "equilibrium_bond_angstrom": 0.7355655256632692,
-    "dissociation_energy_exact_kcal_mol": 127.4816496044667,
-    "dissociation_energy_vqe_kcal_mol": 127.48164960446782,
-    "max_vqe_error_mHa": 2.1871393585115584e-11,
-    "rows_with_noise": 10,
-    "mean_abs_noisy_error_mHa": 180.20017927510622,
-    "mean_abs_zne_error_mHa": 99.3748604275936
+    "seconds": 2.126654863357544,
+    "equilibrium_bond_angstrom": 0.9463645819879895,
+    "dissociation_energy_exact_kcal_mol": 87.3221365111368,
+    "dissociation_energy_vqe_kcal_mol": 87.32213651129634,
+    "max_vqe_error_mHa": 2.544631172440859e-10,
+    "rows_with_noise": 3,
+    "mean_abs_noisy_error_mHa": 202.15142552471124,
+    "mean_abs_zne_error_mHa": 110.23184287354222
   },
   "noise_sweep": {
     "system": "H2",
@@ -254,97 +142,44 @@
       {
         "profile": "ideal",
         "e_noisy": -1.1373060357533882,
-        "e_zne": -1.1373060357533882,
+        "e_zne": -1.1373060357533893,
         "noisy_error_mHa": 1.0880185641326534e-11,
-        "zne_error_mHa": 1.0880185641326534e-11,
+        "zne_error_mHa": 9.769962616701378e-12,
         "chemical_accuracy_after_zne": true
       },
       {
         "profile": "ionq_forte_enterprise",
         "e_noisy": -0.9265998101608056,
-        "e_zne": -1.0230408395541988,
+        "e_zne": -1.0230408395541994,
         "noisy_error_mHa": 210.70622559259346,
-        "zne_error_mHa": 114.26519619920028,
+        "zne_error_mHa": 114.26519619919961,
         "chemical_accuracy_after_zne": false
       },
       {
         "profile": "ibm_fez",
-        "e_noisy": -0.9709321311579224,
-        "e_zne": -1.0573134866370109,
-        "noisy_error_mHa": 166.37390459547663,
-        "zne_error_mHa": 79.9925491163882,
+        "e_noisy": -0.9709321311579225,
+        "e_zne": -1.0573134866370115,
+        "noisy_error_mHa": 166.37390459547652,
+        "zne_error_mHa": 79.99254911638754,
         "chemical_accuracy_after_zne": false
       },
       {
         "profile": "ibm_sherbrooke",
         "e_noisy": -0.6972061740245206,
-        "e_zne": -0.78335276941144,
+        "e_zne": -0.7833527694114406,
         "noisy_error_mHa": 440.0998617288785,
-        "zne_error_mHa": 353.953266341959,
+        "zne_error_mHa": 353.95326634195845,
         "chemical_accuracy_after_zne": false
       },
       {
         "profile": "noisy_nisq",
         "e_noisy": -0.17294002857359767,
-        "e_zne": -0.18052968987044934,
+        "e_zne": -0.1805296898704495,
         "noisy_error_mHa": 964.3660071798014,
-        "zne_error_mHa": 956.7763458829497,
+        "zne_error_mHa": 956.7763458829496,
         "chemical_accuracy_after_zne": false
       }
     ]
   },
-  "dissociation_LiH_noiseless": {
-    "system": "LiH",
-    "basis": "sto-3g",
-    "noise_profile": null,
-    "fold_scales": [
-      1,
-      3,
-      5
-    ],
-    "points": [
-      {
-        "R_angstrom": 1.0,
-        "qubits": 10,
-        "e_hf": -7.767362135748571,
-        "e_exact": -7.78402132044817,
-        "e_vqe": -7.784021320447645,
-        "vqe_error_mHa": 5.24913446042774e-10,
-        "iterations": 10
-      },
-      {
-        "R_angstrom": 1.595,
-        "qubits": 10,
-        "e_hf": -7.8620238601271195,
-        "e_exact": -7.88217450576729,
-        "e_vqe": -7.882174505767202,
-        "vqe_error_mHa": 8.79296635503124e-11,
-        "iterations": 9
-      },
-      {
-        "R_angstrom": 2.3,
-        "qubits": 10,
-        "e_hf": -7.795804483817637,
-        "e_exact": -7.837724037354429,
-        "e_vqe": -7.837724037354278,
-        "vqe_error_mHa": 1.509903313490213e-10,
-        "iterations": 13
-      },
-      {
-        "R_angstrom": 3.0,
-        "qubits": 10,
-        "e_hf": -7.710829900217227,
-        "e_exact": -7.798504222561987,
-        "e_vqe": -7.798504222561523,
-        "vqe_error_mHa": 4.6362913508346537e-10,
-        "iterations": 16
-      }
-    ],
-    "seconds": 0.27100706100463867,
-    "equilibrium_bond_angstrom": 1.6594652613126362,
-    "dissociation_energy_exact_kcal_mol": 52.50389540887053,
-    "dissociation_energy_vqe_kcal_mol": 52.503895409106285,
-    "max_vqe_error_mHa": 5.24913446042774e-10,
-    "rows_with_noise": 0
-  }
+  "dissociation_LiH_noiseless": null
 }

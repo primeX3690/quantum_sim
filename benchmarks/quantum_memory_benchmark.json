@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-12-20T19:04:05Z",
+  "generated_utc": "2026-12-26T04:34:26Z",
   "backend": {
     "available": true,
-    "status": "C++ core loaded (OpenMP, 1 thread(s))",
-    "threads": 1,
+    "status": "C++ core loaded (OpenMP, 8 thread(s))",
+    "threads": 8,
     "features": [
       "statevector",
       "pauli",
@@ -47,7 +47,7 @@
     {
       "check": "BBPSSW/DEJMPS density-matrix simulation equals closed forms",
       "pass": true,
-      "detail": "max |error| = 7.77e-16"
+      "detail": "max |error| = 6.66e-16"
     },
     {
       "check": "Ideal distillation reaches F_out > 0.98 from F_in in [0.6, 0.9]",
@@ -77,17 +77,17 @@
     {
       "check": "Nested-swapping Monte Carlo equals exact two-segment mean time",
       "pass": true,
-      "detail": "MC 0.19341 s +- 0.00343 vs exact 0.20219 s (z = 2.56)"
+      "detail": "MC 0.18891 s +- 0.00536 vs exact 0.20219 s (z = 2.48)"
     },
     {
       "check": "Latency grows with nesting level (3/2 per level) and stays finite with p_bsm = 1",
       "pass": true,
-      "detail": "1 seg: 0.0099 s, 2 seg: 0.0154 s, 4 seg: 0.0219 s, 8 seg: 0.0276 s"
+      "detail": "1 seg: 0.0101 s, 2 seg: 0.0146 s, 4 seg: 0.0217 s, 8 seg: 0.0273 s"
     },
     {
       "check": "Repeater chain exceeds the PLOB bound (1 GHz repeaterless reference clock)",
       "pass": true,
-      "detail": "3 of 6 configurations exceed it; longest: 1435 km on trapped_ion_cavity_projected"
+      "detail": "1 of 2 configurations exceed it; longest: 600 km on trapped_ion_cavity_projected"
     },
     {
       "check": "Logical error falls with code distance below threshold",
@@ -107,7 +107,7 @@
     {
       "check": "Surface-code model agrees with fresh circuit-level Monte Carlo (d=3)",
       "pass": true,
-      "detail": "MC 2.68e-03 vs model 2.88e-03 per round (ratio 0.93, 2500 shots)"
+      "detail": "MC 2.09e-03 vs model 2.88e-03 per round (ratio 0.73, 800 shots)"
     },
     {
       "check": "Above threshold the code does not help (reported honestly)",
@@ -117,7 +117,7 @@
     {
       "check": "Delhi-Mumbai and Mumbai-Bengaluru (projected ion nodes) exceed PLOB with positive key",
       "pass": true,
-      "detail": "Mumbai-Bengaluru 1057 km: 6.56 bit/s, F=0.957; Delhi-Mumbai 1435 km: 4.74 bit/s, F=0.943"
+      "detail": "Mumbai-Bengaluru 1057 km: 6.62 bit/s, F=0.958; Delhi-Mumbai 1435 km: 4.80 bit/s, F=0.943"
     },
     {
       "check": "Satellite dual-downlink Delhi-Gorakhpur gives positive peak key rate above PLOB",
@@ -130,8 +130,8 @@
       "detail": "11.1 dB vs 13.3 dB"
     }
   ],
-  "quick": false,
-  "trials": 60,
+  "quick": true,
+  "trials": 25,
   "decay": {
     "platforms": {
       "nv_diamond": {
@@ -180,7 +180,7 @@
           },
           {
             "t_s": 0.0509585339491897,
-            "coherence_analytic": 0.9503180756530448,
+            "coherence_analytic": 0.9503180756530449,
             "coherence_kraus": 0.9503180756530446,
             "coherence_lindblad": 0.9503180757270612
           },
@@ -278,7 +278,7 @@
           },
           {
             "t_s": 0.509585339491897,
-            "coherence_analytic": 0.9503180756530448,
+            "coherence_analytic": 0.9503180756530449,
             "coherence_kraus": 0.9503180756530446,
             "coherence_lindblad": 0.9503180757270612
           },
@@ -327,7 +327,7 @@
         ],
         "T1_population_error": 0.0,
         "T_classical_limit_s": 99.12341599840734,
-        "T_F90_s": 3.5667239628654763,
+        "T_F90_s": 3.5667239628654768,
         "lindblad_backend": "cpp"
       },
       "neutral_atom_cavity": {
@@ -351,14 +351,14 @@
             "coherence_lindblad": 0.9980763851931824
           },
           {
-            "t_s": 0.01112227331501667,
+            "t_s": 0.011122273315016671,
             "coherence_analytic": 0.9962994395744211,
             "coherence_kraus": 0.9962994395744209,
             "coherence_lindblad": 0.9962994395744211
           },
           {
             "t_s": 0.0214155739017825,
-            "coherence_analytic": 0.9928868941129666,
+            "coherence_analytic": 0.9928868941129667,
             "coherence_kraus": 0.9928868941129664,
             "coherence_lindblad": 0.9928868941129706
           },
@@ -383,7 +383,7 @@
           {
             "t_s": 0.2943569768894129,
             "coherence_analytic": 0.9065410259372122,
-            "coherence_kraus": 0.906541025937212,
+            "coherence_kraus": 0.9065410259372119,
             "coherence_lindblad": 0.9065410278408668
           },
           {
@@ -395,7 +395,7 @@
           {
             "t_s": 1.0913062497153643,
             "coherence_analytic": 0.695051906979269,
-            "coherence_kraus": 0.6950519069792688,
+            "coherence_kraus": 0.6950519069792689,
             "coherence_lindblad": 0.6950520106405307
           },
           {
@@ -474,7 +474,7 @@
           },
           {
             "t_s": 0.0509585339491897,
-            "coherence_analytic": 0.9503180756530448,
+            "coherence_analytic": 0.9503180756530449,
             "coherence_kraus": 0.9503180756530446,
             "coherence_lindblad": 0.9503180757270612
           },
@@ -487,7 +487,7 @@
           {
             "t_s": 0.1889249141051478,
             "coherence_analytic": 0.8278486641188791,
-            "coherence_kraus": 0.8278486641188789,
+            "coherence_kraus": 0.8278486641188788,
             "coherence_lindblad": 0.8278487118024365
           },
           {
@@ -523,7 +523,7 @@
         ],
         "T1_population_error": 0.0,
         "T_classical_limit_s": 9.912341599840733,
-        "T_F90_s": 0.3566723962865476,
+        "T_F90_s": 0.3566723962865477,
         "lindblad_backend": "cpp"
       },
       "rare_earth_eit": {
@@ -572,7 +572,7 @@
           },
           {
             "t_s": 0.00509585339491897,
-            "coherence_analytic": 0.9503180756530448,
+            "coherence_analytic": 0.9503180756530449,
             "coherence_kraus": 0.9503180756530446,
             "coherence_lindblad": 0.9503180757270612
           },
@@ -583,7 +583,7 @@
             "coherence_lindblad": 0.9065410278408668
           },
           {
-            "t_s": 0.01889249141051478,
+            "t_s": 0.018892491410514783,
             "coherence_analytic": 0.8278486641188791,
             "coherence_kraus": 0.8278486641188789,
             "coherence_lindblad": 0.8278487118024366
@@ -621,7 +621,7 @@
         ],
         "T1_population_error": 0.0,
         "T_classical_limit_s": 0.9912341599840734,
-        "T_F90_s": 0.035667239628654764,
+        "T_F90_s": 0.03566723962865477,
         "lindblad_backend": "cpp"
       }
     },
@@ -631,8 +631,8 @@
     "stretched_envelope_error": 1.1102230246251565e-16,
     "backend": {
       "available": true,
-      "status": "C++ core loaded (OpenMP, 1 thread(s))",
-      "threads": 1,
+      "status": "C++ core loaded (OpenMP, 8 thread(s))",
+      "threads": 8,
       "features": [
         "statevector",
         "pauli",
@@ -664,7 +664,7 @@
         "F_in": 0.6,
         "F_out": 0.9802774417441469,
         "rounds": 6,
-        "raw_pairs_per_output": 628.2148113007978,
+        "raw_pairs_per_output": 628.2148113007953,
         "target_reached": true
       },
       {
@@ -680,7 +680,7 @@
         "F_in": 0.7,
         "F_out": 0.9969639152714196,
         "rounds": 5,
-        "raw_pairs_per_output": 112.68721398541201,
+        "raw_pairs_per_output": 112.68721398541173,
         "target_reached": true
       },
       {
@@ -696,7 +696,7 @@
         "F_in": 0.75,
         "F_out": 0.9899132619697499,
         "rounds": 4,
-        "raw_pairs_per_output": 40.27231304625952,
+        "raw_pairs_per_output": 40.27231304625941,
         "target_reached": true
       },
       {
@@ -712,7 +712,7 @@
         "F_in": 0.8,
         "F_out": 0.9879735634422484,
         "rounds": 3,
-        "raw_pairs_per_output": 15.503518706439975,
+        "raw_pairs_per_output": 15.503518706439943,
         "target_reached": true
       },
       {
@@ -726,9 +726,9 @@
       {
         "protocol": "dejmps",
         "F_in": 0.9,
-        "F_out": 0.9887635446044234,
+        "F_out": 0.9887635446044233,
         "rounds": 2,
-        "raw_pairs_per_output": 5.2634703874128,
+        "raw_pairs_per_output": 5.263470387412794,
         "target_reached": true
       }
     ],
@@ -759,99 +759,53 @@
         "rounds": 0
       }
     ],
-    "max_density_matrix_vs_closed_form_error": 7.771561172376096e-16
+    "max_density_matrix_vs_closed_form_error": 6.661338147750939e-16
   },
   "swap": {
     "two_segment": {
-      "mc_mean_s": 0.1934135577262209,
-      "mc_sem_s": 0.0034282607735235315,
+      "mc_mean_s": 0.18890902191229653,
+      "mc_sem_s": 0.005361049758460493,
       "exact_s": 0.20219209508877506,
-      "z_score": 2.560638744389233,
+      "z_score": 2.477700035429809,
       "analytic_mean_field_s": 0.20231523755989483
     },
     "latency_vs_segments_deterministic_bsm": {
-      "1": 0.009886812120835996,
-      "2": 0.015393724304317142,
-      "4": 0.021856303378746052,
-      "8": 0.02756274136597651
+      "1": 0.010138050076196219,
+      "2": 0.01464675729015707,
+      "4": 0.021749217674177087,
+      "8": 0.02725612985765823
     }
   },
   "plob": {
     "rows": [
       {
         "memory": "trapped_ion_cavity",
-        "length_km": 200,
+        "length_km": 300,
         "feasible": true,
-        "seconds": 0.9162018299102783,
-        "plan": {
-          "segment_km": 50,
-          "purification_rounds": 2,
-          "swap_purification_rounds": 1,
-          "tau_cutoff_s": null,
-          "n_segments": 4
-        },
-        "key_rate_bps": 0.7476570416103763,
-        "fidelity": 0.952642577658592,
-        "latency_s": 0.8815130764863272,
-        "memory_utilisation": 0.013148923286020001,
-        "plob_bps_1GHz": 144276.71804503523,
-        "plob_ratio": 5.182104581676158e-06,
-        "exceeds_plob": false,
-        "direct_decoy_bb84_bps": 245.84737290218595,
-        "bits_per_channel_use": 1.634120659050571e-05,
-        "plob_bits_per_use": 0.00014427671804503523
-      },
-      {
-        "memory": "trapped_ion_cavity",
-        "length_km": 400,
-        "feasible": true,
-        "seconds": 1.6367638111114502,
+        "seconds": 1.7783396244049072,
         "plan": {
           "segment_km": 50,
           "purification_rounds": 1,
           "swap_purification_rounds": 1,
-          "tau_cutoff_s": null,
-          "n_segments": 8
-        },
-        "key_rate_bps": 0.20794354966116552,
-        "fidelity": 0.8933456792900303,
-        "latency_s": 1.678991462476015,
-        "memory_utilisation": 0.01483628407344593,
-        "plob_bps_1GHz": 14.426950481024388,
-        "plob_ratio": 0.01441354844425864,
-        "exceeds_plob": false,
-        "direct_decoy_bb84_bps": 0.0,
-        "bits_per_channel_use": 3.1994861232190666e-06,
-        "plob_bits_per_use": 1.4426950481024389e-08
-      },
-      {
-        "memory": "trapped_ion_cavity",
-        "length_km": 600,
-        "feasible": true,
-        "seconds": 2.861635446548462,
-        "plan": {
-          "segment_km": 50,
-          "purification_rounds": 0,
-          "swap_purification_rounds": 1,
           "tau_cutoff_s": 3.0,
-          "n_segments": 12
+          "n_segments": 6
         },
-        "key_rate_bps": 0.0,
-        "fidelity": 0.7680791284893984,
-        "latency_s": 3.8384443170511404,
-        "memory_utilisation": 0.017453040779154928,
-        "plob_bps_1GHz": 0.0014426950408896848,
-        "plob_ratio": 0.0,
+        "key_rate_bps": 0.31404921218768733,
+        "fidelity": 0.9215008595926949,
+        "latency_s": 1.535431484830678,
+        "memory_utilisation": 0.014327346162703435,
+        "plob_bps_1GHz": 1442.695762236965,
+        "plob_ratio": 0.00021768221714378632,
         "exceeds_plob": false,
         "direct_decoy_bb84_bps": 0.0,
-        "bits_per_channel_use": 0.0,
-        "plob_bits_per_use": 1.4426950408896848e-12
+        "bits_per_channel_use": 7.172861239192319e-06,
+        "plob_bits_per_use": 1.442695762236965e-06
       },
       {
         "memory": "trapped_ion_cavity_projected",
         "length_km": 600,
         "feasible": true,
-        "seconds": 9.979527235031128,
+        "seconds": 24.370768785476685,
         "plan": {
           "segment_km": 50,
           "purification_rounds": 2,
@@ -859,76 +813,22 @@
           "tau_cutoff_s": null,
           "n_segments": 12
         },
-        "key_rate_bps": 8.662959945206838,
-        "fidelity": 0.9762341443578714,
-        "latency_s": 0.08886820349860501,
-        "memory_utilisation": 0.0003313228573770986,
+        "key_rate_bps": 8.652320136827418,
+        "fidelity": 0.9760551100544099,
+        "latency_s": 0.08879095377786989,
+        "memory_utilisation": 0.0003369468693657124,
         "plob_bps_1GHz": 0.0014426950408896848,
-        "plob_ratio": 6004.706261320855,
+        "plob_ratio": 5997.331308140966,
         "exceeds_plob": true,
         "direct_decoy_bb84_bps": 0.0,
-        "bits_per_channel_use": 0.0002235976708682876,
+        "bits_per_channel_use": 0.00022527938459338928,
         "plob_bits_per_use": 1.4426950408896848e-12
-      },
-      {
-        "memory": "trapped_ion_cavity_projected",
-        "length_km": 1000,
-        "feasible": true,
-        "seconds": 8.173776626586914,
-        "plan": {
-          "segment_km": 50,
-          "purification_rounds": 2,
-          "swap_purification_rounds": 0,
-          "tau_cutoff_s": null,
-          "n_segments": 20
-        },
-        "key_rate_bps": 6.1034349585940415,
-        "fidelity": 0.9595673991255147,
-        "latency_s": 0.10603297948250806,
-        "memory_utilisation": 0.0003508865390001538,
-        "plob_bps_1GHz": 1.4426950408889634e-11,
-        "plob_ratio": 423057873328.04663,
-        "exceeds_plob": true,
-        "direct_decoy_bb84_bps": 0.0,
-        "bits_per_channel_use": 0.00010947350449607824,
-        "plob_bits_per_use": 1.4426950408889633e-20
-      },
-      {
-        "memory": "trapped_ion_cavity_projected",
-        "length_km": 1435,
-        "feasible": true,
-        "seconds": 40.805012702941895,
-        "plan": {
-          "segment_km": 50,
-          "purification_rounds": 2,
-          "swap_purification_rounds": 0,
-          "tau_cutoff_s": null,
-          "n_segments": 29
-        },
-        "key_rate_bps": 4.693371227421157,
-        "fidelity": 0.9425082878124195,
-        "latency_s": 0.11425625260733854,
-        "memory_utilisation": 0.00035506114408536587,
-        "plob_bps_1GHz": 2.8785550470782407e-20,
-        "plob_ratio": 1.6304608217185118e+20,
-        "exceeds_plob": true,
-        "direct_decoy_bb84_bps": 0.0,
-        "bits_per_channel_use": 6.539969858531538e-05,
-        "plob_bits_per_use": 2.8785550470782404e-29
       }
     ],
     "not_exceeding": [
       [
         "trapped_ion_cavity",
-        200
-      ],
-      [
-        "trapped_ion_cavity",
-        400
-      ],
-      [
-        "trapped_ion_cavity",
-        600
+        300
       ]
     ]
   },
@@ -982,7 +882,7 @@
         "physical_qubits": 97,
         "T2_logical_s": 2.1806300672157475,
         "coherence_gain": 43.612601344314946,
-        "orders_of_magnitude": 1.6396119916444873
+        "orders_of_magnitude": 1.6396119916444876
       },
       {
         "distance": 9,
@@ -1009,10 +909,10 @@
     "monte_carlo_spot_check": {
       "p": 0.004,
       "d": 3,
-      "shots": 2500,
-      "mc_logical_error_per_round": 0.002681016673140968,
+      "shots": 800,
+      "mc_logical_error_per_round": 0.0020920746775217047,
       "model": 0.0028775782392226382,
-      "ratio": 0.9316920167790919
+      "ratio": 0.7270261670059289
     }
   },
   "network": {
@@ -1047,21 +947,21 @@
           "tau_cutoff_s": null,
           "n_segments": 22
         },
-        "secret_key_rate_bps": 6.558342865915004,
-        "end_to_end_fidelity": 0.9571442279950377,
-        "latency_s": 0.09623487065247713,
-        "latency_p95_s": 0.13717931204425754,
-        "entanglement_rate_hz": 10.391243768708277,
-        "memory_utilisation": 0.00031230951525805127,
-        "memory_utilisation_peak": 0.001540677877498094,
-        "key_fraction_per_pair": 0.6311412773959266,
-        "bits_per_channel_use": 0.00011165734424620329,
+        "secret_key_rate_bps": 6.620565023553979,
+        "end_to_end_fidelity": 0.9575481812214952,
+        "latency_s": 0.09581249743529963,
+        "latency_p95_s": 0.13211896333104586,
+        "entanglement_rate_hz": 10.437051812320007,
+        "memory_utilisation": 0.00030337285638804766,
+        "memory_utilisation_peak": 0.0015392704517523076,
+        "key_fraction_per_pair": 0.6343328693395001,
+        "bits_per_channel_use": 0.00011022138169052386,
         "plob": 1.0622210352958406e-12,
         "exceeds_plob": true,
-        "plob_ratio": 6174179053127.518,
+        "plob_ratio": 6232756463639.488,
         "speedup_vs_direct_decoy": null,
         "classical_latency_s": 0.005174110276245393,
-        "seconds": 9.472222566604614
+        "seconds": 22.95350170135498
       },
       {
         "src": "Delhi",
@@ -1093,21 +993,21 @@
           "tau_cutoff_s": null,
           "n_segments": 29
         },
-        "secret_key_rate_bps": 4.737950030238508,
-        "end_to_end_fidelity": 0.9425706987360414,
-        "latency_s": 0.11325169653155043,
-        "latency_p95_s": 0.1543997638170676,
-        "entanglement_rate_hz": 8.82988979967654,
-        "memory_utilisation": 0.0003508493770566155,
-        "memory_utilisation_peak": 0.0017970847085330237,
-        "key_fraction_per_pair": 0.5365808790062216,
-        "bits_per_channel_use": 6.734564032593243e-05,
+        "secret_key_rate_bps": 4.804504965428254,
+        "end_to_end_fidelity": 0.9426942019807494,
+        "latency_s": 0.11186559052634286,
+        "latency_p95_s": 0.14693172695014542,
+        "entanglement_rate_hz": 8.93929934392572,
+        "memory_utilisation": 0.00035150702942231184,
+        "memory_utilisation_peak": 0.0017704907552032613,
+        "key_fraction_per_pair": 0.5374587851443782,
+        "bits_per_channel_use": 6.774292081277297e-05,
         "plob": 2.862877155059756e-20,
         "exceeds_plob": true,
-        "plob_ratio": 1.6549609967947137e+20,
+        "plob_ratio": 1.6782085661401602e+20,
         "speedup_vs_direct_decoy": null,
         "classical_latency_s": 0.007027375225109887,
-        "seconds": 40.85273718833923
+        "seconds": 96.2575170993805
       }
     ],
     "fiber_route_mumbai_bengaluru_demonstrated_class_ion_nodes": {
@@ -1141,12 +1041,12 @@
         "n_segments": 22
       },
       "secret_key_rate_bps": 0.0,
-      "end_to_end_fidelity": 0.6508871326711887,
-      "latency_s": 18.260204546623804,
-      "latency_p95_s": 54.945456336708304,
-      "entanglement_rate_hz": 0.05476389913632669,
-      "memory_utilisation": 0.015593450081105732,
-      "memory_utilisation_peak": 0.2916226237765525,
+      "end_to_end_fidelity": 0.6561641002617867,
+      "latency_s": 19.475146081447246,
+      "latency_p95_s": 52.571732733918836,
+      "entanglement_rate_hz": 0.051347496743690026,
+      "memory_utilisation": 0.015545537733979688,
+      "memory_utilisation_peak": 0.28934191737851733,
       "key_fraction_per_pair": 0.0,
       "bits_per_channel_use": 0.0,
       "plob": 1.0622210352958406e-12,
@@ -1154,9 +1054,9 @@
       "plob_ratio": 0.0,
       "speedup_vs_direct_decoy": null,
       "classical_latency_s": 0.005174110276245393,
-      "seconds": 26.506130695343018
+      "seconds": 38.8104293346405
     },
-    "honest_negative_result": "With today's-class ion parameters Mumbai-Bengaluru (1057 km) yields 0 bit/s (F=0.651): swap-chain error accumulation, not loss, is the limit.",
+    "honest_negative_result": "With today's-class ion parameters Mumbai-Bengaluru (1057 km) yields 0 bit/s (F=0.656): swap-chain error accumulation, not loss, is the limit.",
     "satellite_dual_downlink": {
       "Delhi-Gorakhpur@500km": {
         "scenario": "satellite_dual_downlink",
@@ -1175,11 +1075,11 @@
           "length_km": 640.869608757276,
           "p_attempt": 0.0033046377158267672,
           "n_modes": 100,
-          "p_round": 0.28180273767345815,
+          "p_round": 0.2818027376734581,
           "t_round_s": 0.00200436660295489,
           "F0": 0.9107552566337302,
           "eta_channel": 0.012833716068771501,
-          "mean_generation_time_s": 0.007112658377639577,
+          "mean_generation_time_s": 0.0071126583776395785,
           "duty_cycle": 0.010416666666666666,
           "protocol": "entangled-pair source on satellite, dual downlink",
           "T_A_mean": 0.11340205798816021,
@@ -1225,8 +1125,8 @@
           "direct_transmittance": 1.5226771299934803e-13,
           "direct_loss_db": 128.1739217514552,
           "reference_clock_hz": 1000000000.0,
-          "plob_bits_per_use": 2.1967587443168006e-13,
-          "plob_bound_bps_at_clock": 0.00021967587443168007,
+          "plob_bits_per_use": 2.1967587443168011e-13,
+          "plob_bound_bps_at_clock": 0.0002196758744316801,
           "direct_decoy_bb84_bps_at_clock": 0.0
         },
         "exceeds_plob": true,
@@ -1269,7 +1169,7 @@
         },
         "channel_pdt": {
           "mean": 0.03355723376908051,
-          "std": 0.029384297385094973,
+          "std": 0.029384297385094977,
           "p05": 0.000348425537164208,
           "p50": 0.02612582279268397,
           "p95": 0.08841206774972304,
@@ -1386,6 +1286,6 @@
       "turbulence_model_loss_db": 11.135465791892035
     }
   },
-  "seconds": 141.83731532096863,
+  "seconds": 189.73519682884216,
   "all_passed": true
 }

@@ -1,10 +1,10 @@
 {
   "banking": {
-    "profile": "standard",
-    "seconds": 1.3087387084960938
+    "profile": "quick",
+    "seconds": 14.03441047668457
   },
   "biopharma": {
-    "profile": "standard",
-    "seconds": 7.917534112930298
+    "profile": "quick",
+    "seconds": 12.165397644042969
   }
 }

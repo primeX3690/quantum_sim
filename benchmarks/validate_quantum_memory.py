@@ -8,9 +8,14 @@ Checks (each is PASS/FAIL, exit code 1 on any failure):
      stretched/free-induction envelopes, trace preservation, classical-fidelity-limit storage time
   2  Entanglement distillation: BBPSSW / DEJMPS closed forms vs exact density-matrix simulation; F_in -> F_out > 0.98; gate-noise ceiling
   3  Entanglement swapping: Bell-diagonal algebra vs closed form; nested-swapping Monte Carlo vs the EXACT two-segment mean time
-  4  PLOB bound: repeater secret-key rates vs the repeaterless bound (and practical decoy BB84) over distance
+  4  PLOB bound: repeater secret-key rates vs the repeaterless bound (Pirandola et al., Nat. Commun. 8, 15043 (2017)) and practical decoy BB84
+     over ITU-T G.652 0.20 dB/km fiber + Micius LEO satellite reference (Yin et al., Science 356, 1140 (2017))
   5  QEC logical memory: surface-code scaling (circuit-level Monte Carlo spot check) and coherence extension
   6  Network scenarios: Delhi-Mumbai-Bengaluru fiber backbone and satellite dual-downlink
+References for memory presets (see core_engine/quantum_memory.py):
+  Delft NV-diamond (Hensen 2015; Bradley 2019; Pompili 2021; Hermans 2022),
+  Oxford/Innsbruck trapped-ion cavity (Stephenson 2020; Wang 2021; Krutyanskiy 2023),
+  Geneva/USTC rare-earth AFC (Zhong 2015; Ma 2021; Lago-Rivera 2021; Liu 2021).
 Outputs: QUANTUM_MEMORY_REPORT.md (repo root) and benchmarks/quantum_memory_benchmark.json.
 """
 import argparse

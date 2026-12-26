@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "dataset": "Reference Multi-Asset Institutional Portfolio (Annualised Moments)",
+    "schema_version": "1.0",
+    "periods": 252,
+    "risk_free_rate": 0.065,
+    "currency": "INR/USD normalized annualised decimals",
+    "description": "Realistic 10-asset cross-asset expected returns and positive-definite covariance matrix spanning sovereign bonds, investment-grade credit, large-cap equities, gold, and global tech for portfolio_qaoa.py.",
+    "notes": "Representative institutional capital-market assumptions (CMAs), not live market quotes."
+  },
+  "names": [
+    "IN_GSEC_10Y",
+    "IN_CORP_AAA",
+    "NIFTY_FIN",
+    "NIFTY_IT",
+    "NIFTY_PHARMA",
+    "NIFTY_FMCG",
+    "US_SP500_HDG",
+    "US_TREAS_10Y",
+    "GOLD_SPOT",
+    "GLOBAL_ENERGY"
+  ],
+  "sectors": [
+    "fixed_income",
+    "fixed_income",
+    "equity_domestic",
+    "equity_domestic",
+    "equity_domestic",
+    "equity_domestic",
+    "equity_global",
+    "fixed_income",
+    "commodity",
+    "commodity"
+  ],
+  "rf": 0.065,
+  "periods": 252,
+  "mu": [
+    0.071,
+    0.079,
+    0.132,
+    0.145,
+    0.128,
+    0.112,
+    0.118,
+    0.048,
+    0.095,
+    0.121
+  ],
+  "sigma": [
+    [0.004900, 0.004200, 0.002100, 0.001400, 0.001100, 0.001300, 0.000800, 0.002400, 0.000400, 0.000600],
+    [0.004200, 0.006400, 0.003200, 0.002100, 0.001600, 0.001800, 0.001200, 0.002000, 0.000500, 0.000900],
+    [0.002100, 0.003200, 0.048400, 0.025600, 0.018500, 0.019200, 0.020500, -0.001800, 0.001500, 0.019800],
+    [0.001400, 0.002100, 0.025600, 0.052900, 0.021000, 0.016800, 0.028400, -0.001200, 0.002000, 0.014500],
+    [0.001100, 0.001600, 0.018500, 0.021000, 0.036100, 0.016500, 0.017200, -0.000500, 0.002400, 0.011000],
+    [0.001300, 0.001800, 0.019200, 0.016800, 0.016500, 0.028900, 0.014000, -0.000600, 0.001900, 0.009800],
+    [0.000800, 0.001200, 0.020500, 0.028400, 0.017200, 0.014000, 0.032400, -0.002500, 0.001800, 0.018200],
+    [0.002400, 0.002000, -0.001800, -0.001200, -0.000500, -0.000600, -0.002500, 0.008100, 0.003200, -0.001000],
+    [0.000400, 0.000500, 0.001500, 0.002000, 0.002400, 0.001900, 0.001800, 0.003200, 0.022500, 0.006800],
+    [0.000600, 0.000900, 0.019800, 0.014500, 0.011000, 0.009800, 0.018200, -0.001000, 0.006800, 0.062500]
+  ]
+}

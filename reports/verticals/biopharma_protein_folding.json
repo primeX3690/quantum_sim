@@ -1,49 +1,49 @@
 {
   "folding": {
     "module": "hp_protein_folding",
-    "sequence": "HPHPPHHPHH",
-    "residues": 10,
-    "qubits": 15,
+    "sequence": "HPHPPHHP",
+    "residues": 8,
+    "qubits": 11,
     "lattice": "2D square",
-    "overlap_penalty": 10.0,
-    "conformations_total": 32768,
-    "valid_conformations": 2748,
-    "ground_energy_vector": -4.0,
+    "overlap_penalty": 8.0,
+    "conformations_total": 2048,
+    "valid_conformations": 367,
+    "ground_energy_vector": -2.0,
     "exact_ground_state": {
-      "energy": -4.0,
-      "contacts": 4,
-      "moves": "RURULULDD",
+      "energy": -2.0,
+      "contacts": 2,
+      "moves": "RUULDLU",
       "degenerate_encodings": 3
     },
     "dfs_cross_check": {
-      "max_contacts": 4,
-      "ground_energy": -4.0,
-      "n_self_avoiding_walks": 4067,
-      "moves": "RURULULDD",
-      "seconds": 0.022017240524291992,
+      "max_contacts": 2,
+      "ground_energy": -2.0,
+      "n_self_avoiding_walks": 543,
+      "moves": "RUULDLU",
+      "seconds": 0.010565996170043945,
       "timeout": false,
       "agrees_with_vector": true
     },
     "classical_simulated_annealing": {
-      "energy": -3.0,
+      "energy": -1.0,
       "reached_optimum": false,
-      "seconds": 0.03825855255126953
+      "seconds": 0.14888906478881836
     },
     "qaoa": {
-      "p": 3,
-      "approximation_ratio": 0.9319779651734049,
-      "optimum_probability": 0.0003106561840138138,
-      "uniform_random_probability": 9.1552734375e-05,
-      "enhancement_over_random": 3.3931939459215505,
-      "expected_energy": 6.747481502602028,
-      "best_bitstring": "101101110101100",
-      "best_energy": -4.0,
+      "p": 1,
+      "approximation_ratio": 0.8670828639275953,
+      "optimum_probability": 0.007817499710126938,
+      "uniform_random_probability": 0.00146484375,
+      "enhancement_over_random": 5.33674646877999,
+      "expected_energy": 7.57003379721314,
+      "best_bitstring": "10110111010",
+      "best_energy": -2.0,
       "found_optimum": true,
-      "improvement_over_random": 0.6647052631745308,
+      "improvement_over_random": 0.42543887146187526,
       "valid_fold": true,
-      "contacts": 4,
-      "moves": "RUULDLLDR",
-      "seconds": 2.1209332942962646
+      "contacts": 2,
+      "moves": "RUULDLL",
+      "seconds": 0.19790220260620117
     },
     "best_fold": {
       "coords": [
@@ -78,46 +78,116 @@
         [
           -2,
           1
-        ],
-        [
-          -2,
-          0
-        ],
-        [
-          -1,
-          0
         ]
       ],
-      "ascii": "    P-P\n    | |\nP-H-H H\n|     |\nH-H H-P"
+      "ascii": "    P-P\n    | |\nP-H-H H\n      |\n    H-P"
     },
-    "seconds": 2.1846296787261963
+    "seconds": 0.35960888862609863
   },
   "docking_screen": [
     {
-      "ligand": "HHH-chain",
-      "sequence": "HHH",
-      "shape": "chain",
+      "ligand": "HPH-bent",
+      "sequence": "HPH",
+      "shape": "bent",
       "exact_energy": -3.0,
       "poses": 1456,
       "qubits": 11,
       "qaoa_energy": -3.0,
       "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.010026685943547267,
-      "uniform_probability": 0.001953125,
+      "qaoa_optimum_probability": 0.0004752276407928708,
+      "uniform_probability": 0.0009765625,
       "rank": 1
     },
     {
-      "ligand": "HHP-chain",
-      "sequence": "HHP",
+      "ligand": "HHH-bent",
+      "sequence": "HHH",
+      "shape": "bent",
+      "exact_energy": -3.0,
+      "poses": 1456,
+      "qubits": 11,
+      "qaoa_energy": -3.0,
+      "qaoa_found_optimum": true,
+      "qaoa_optimum_probability": 0.001138848493443519,
+      "uniform_probability": 0.0009765625,
+      "rank": 2
+    },
+    {
+      "ligand": "HP-chain",
+      "sequence": "HP",
       "shape": "chain",
       "exact_energy": -2.3,
       "poses": 1456,
       "qubits": 11,
       "qaoa_energy": -2.3,
       "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.0019222078309000812,
+      "qaoa_optimum_probability": 0.0009334099033780283,
       "uniform_probability": 0.0009765625,
-      "rank": 2
+      "rank": 3
+    },
+    {
+      "ligand": "HPH-chain",
+      "sequence": "HPH",
+      "shape": "chain",
+      "exact_energy": -2.3,
+      "poses": 1456,
+      "qubits": 11,
+      "qaoa_energy": -2.3,
+      "qaoa_found_optimum": true,
+      "qaoa_optimum_probability": 0.003748613759020948,
+      "uniform_probability": 0.001953125,
+      "rank": 4
+    },
+    {
+      "ligand": "HHP-bent",
+      "sequence": "HHP",
+      "shape": "bent",
+      "exact_energy": -2.3,
+      "poses": 1456,
+      "qubits": 11,
+      "qaoa_energy": -2.3,
+      "qaoa_found_optimum": true,
+      "qaoa_optimum_probability": 0.0010180061471155562,
+      "uniform_probability": 0.00048828125,
+      "rank": 5
+    },
+    {
+      "ligand": "PHP-bent",
+      "sequence": "PHP",
+      "shape": "bent",
+      "exact_energy": -2.3,
+      "poses": 1456,
+      "qubits": 11,
+      "qaoa_energy": -2.3,
+      "qaoa_found_optimum": true,
+      "qaoa_optimum_probability": 0.0010901502751054116,
+      "uniform_probability": 0.0009765625,
+      "rank": 6
+    },
+    {
+      "ligand": "HPPH-chain",
+      "sequence": "HPPH",
+      "shape": "chain",
+      "exact_energy": -2.3,
+      "poses": 1456,
+      "qubits": 11,
+      "qaoa_energy": -2.3,
+      "qaoa_found_optimum": true,
+      "qaoa_optimum_probability": 0.0025067138130204715,
+      "uniform_probability": 0.001953125,
+      "rank": 7
+    },
+    {
+      "ligand": "HPPH-bent",
+      "sequence": "HPPH",
+      "shape": "bent",
+      "exact_energy": -2.3,
+      "poses": 1456,
+      "qubits": 11,
+      "qaoa_energy": -2.3,
+      "qaoa_found_optimum": true,
+      "qaoa_optimum_probability": 0.0009155821904914187,
+      "uniform_probability": 0.0009765625,
+      "rank": 8
     },
     {
       "ligand": "HH-chain",
@@ -128,74 +198,35 @@
       "qubits": 11,
       "qaoa_energy": -2.0,
       "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.007557317235309084,
-      "uniform_probability": 0.00390625,
-      "rank": 3
+      "qaoa_optimum_probability": 0.0029014183150818983,
+      "uniform_probability": 0.001953125,
+      "rank": 9
     },
     {
-      "ligand": "HPH-bent",
-      "sequence": "HPH",
-      "shape": "bent",
-      "exact_energy": -2.0,
-      "poses": 1456,
-      "qubits": 11,
-      "qaoa_energy": -2.0,
-      "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.0006059169106416833,
-      "uniform_probability": 0.0009765625,
-      "rank": 4
-    },
-    {
-      "ligand": "HHP-bent",
+      "ligand": "HHP-chain",
       "sequence": "HHP",
-      "shape": "bent",
-      "exact_energy": -2.0,
-      "poses": 1456,
-      "qubits": 11,
-      "qaoa_energy": -2.0,
-      "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.002066627623734402,
-      "uniform_probability": 0.001953125,
-      "rank": 5
-    },
-    {
-      "ligand": "HHH-bent",
-      "sequence": "HHH",
-      "shape": "bent",
-      "exact_energy": -2.0,
-      "poses": 1456,
-      "qubits": 11,
-      "qaoa_energy": -2.0,
-      "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.008166879952091938,
-      "uniform_probability": 0.0048828125,
-      "rank": 6
-    },
-    {
-      "ligand": "HPH-chain",
-      "sequence": "HPH",
       "shape": "chain",
-      "exact_energy": -1.7,
+      "exact_energy": -2.0,
       "poses": 1456,
       "qubits": 11,
-      "qaoa_energy": -1.7,
+      "qaoa_energy": -2.0,
       "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.002321950671472992,
-      "uniform_probability": 0.001953125,
-      "rank": 7
+      "qaoa_optimum_probability": 0.001364299931909721,
+      "uniform_probability": 0.0009765625,
+      "rank": 10
     },
     {
-      "ligand": "HPPH-bent",
-      "sequence": "HPPH",
-      "shape": "bent",
-      "exact_energy": -1.7,
+      "ligand": "HHH-chain",
+      "sequence": "HHH",
+      "shape": "chain",
+      "exact_energy": -2.0,
       "poses": 1456,
       "qubits": 11,
-      "qaoa_energy": -1.7,
+      "qaoa_energy": -2.0,
       "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.0007290032815950602,
-      "uniform_probability": 0.00048828125,
-      "rank": 8
+      "qaoa_optimum_probability": 0.0024151644072030426,
+      "uniform_probability": 0.001953125,
+      "rank": 11
     },
     {
       "ligand": "PHP-chain",
@@ -206,47 +237,8 @@
       "qubits": 11,
       "qaoa_energy": -1.6,
       "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.0033054587502790757,
+      "qaoa_optimum_probability": 0.0021368087558647705,
       "uniform_probability": 0.001953125,
-      "rank": 9
-    },
-    {
-      "ligand": "HP-chain",
-      "sequence": "HP",
-      "shape": "chain",
-      "exact_energy": -1.3,
-      "poses": 1456,
-      "qubits": 11,
-      "qaoa_energy": -1.3,
-      "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.01310915377752719,
-      "uniform_probability": 0.00390625,
-      "rank": 10
-    },
-    {
-      "ligand": "PHP-bent",
-      "sequence": "PHP",
-      "shape": "bent",
-      "exact_energy": -1.3,
-      "poses": 1456,
-      "qubits": 11,
-      "qaoa_energy": -1.3,
-      "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.003498988008349507,
-      "uniform_probability": 0.00390625,
-      "rank": 11
-    },
-    {
-      "ligand": "HPPH-chain",
-      "sequence": "HPPH",
-      "shape": "chain",
-      "exact_energy": -1.3,
-      "poses": 1456,
-      "qubits": 11,
-      "qaoa_energy": -1.3,
-      "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.06481551352479248,
-      "uniform_probability": 0.0078125,
       "rank": 12
     },
     {
@@ -258,7 +250,7 @@
       "qubits": 11,
       "qaoa_energy": -0.6,
       "qaoa_found_optimum": true,
-      "qaoa_optimum_probability": 0.002990208809419358,
+      "qaoa_optimum_probability": 0.003188982952192541,
       "uniform_probability": 0.001953125,
       "rank": 13
     }
